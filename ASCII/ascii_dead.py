@@ -18,6 +18,7 @@ Pour l'utiliser dans une page :
 
 def ascii_dead() -> None:
     
+    
     import os
     import time
     import random
@@ -54,47 +55,41 @@ def ascii_dead() -> None:
         "            '-._________.-'"
     ]
 
-    # Âme et nuage : plusieurs positions
+    # Âme et nuage
     souls = [
-    [
-    " ",
-    " ",
-    " ",
-    " ",
-    ],
-    [
-    "             .-~~~~~-.",
-    "          .-'         '-.",
-    "         (    .---.      )",
-    "          '-.( o o ).-'",
-    ],
-    [
-    "                  .-~~~~~-.",
-    "               .-'         '-.",
-    "              (    .---.      )",
-    "               '-.( o o ).-'",
-    ],
-    [
-    "                        .-~~~~~-.",
-    "                     .-'         '-.",
-    "                    (    .---.      )",
-    "                     '-.( o o ).-'",
-    ],
-    [
-    "                              .-~~~~~-.",
-    "                           .-'         '-.",
-    "                          (    .---.      )",
-    "                           '-.( o o ).-'",
-    ],
-    [
-    "                                    .-~~~~~-.",
-    "                                 .-'         '-.",
-    "                                (    .---.      )",
-    "                                 '-.( o o ).-'",
-    ]
+        [" ", " ", " ", " "],
+        [
+            "             .-~~~~~-.",
+            "          .-'         '-.",
+            "         (    .---.      )",
+            "          '-.( o o ).-'"
+        ],
+        [
+            "                  .-~~~~~-.",
+            "               .-'         '-.",
+            "              (    .---.      )",
+            "               '-.( o o ).-'"
+        ],
+        [
+            "                        .-~~~~~-.",
+            "                     .-'         '-.",
+            "                    (    .---.      )",
+            "                     '-.( o o ).-'"
+        ],
+        [
+            "                              .-~~~~~-.",
+            "                           .-'         '-.",
+            "                          (    .---.      )",
+            "                           '-.( o o ).-'"
+        ],
+        [
+            "                                    .-~~~~~-.",
+            "                                 .-'         '-.",
+            "                                (    .---.      )",
+            "                                 '-.( o o ).-'"
+        ]
     ]
 
-    # Petites particules
     particles = ["*", ".", "+", "·"]
 
     def draw(frame):
@@ -105,7 +100,6 @@ def ascii_dead() -> None:
         print(color("          Your soul has left your body...", PURPLE))
         print()
 
-        # Affichage du nuage et de l'âme
         for line in souls[frame]:
             if line.strip():
                 print(color(line, PURPLE))
@@ -118,7 +112,6 @@ def ascii_dead() -> None:
 
         print()
 
-        # Tête
         for i, line in enumerate(head):
             if i < 5:
                 print(color(line, GRAY))
@@ -130,16 +123,23 @@ def ascii_dead() -> None:
         print()
         print(color("          Press any key to continue...", BLUE))
 
-    # Animation
-    try:
-        while True:
-            # Montée progressive de l'âme
-            for frame in range(len(souls)):
-                draw(frame)
-                time.sleep(0.55)
 
-            # L'âme disparaît dans le ciel
-            for i in range(4):
+    # Animation limitée à 6 secondes
+    try:
+        start = time.time()
+        duration = 6.0
+
+        while time.time() - start < duration:
+
+            elapsed = time.time() - start
+
+            # Première phase : montée de l'âme (4 secondes)
+            if elapsed < 4:
+                frame = min(int(elapsed / (4 / len(souls))), len(souls) - 1)
+                draw(frame)
+
+            # Deuxième phase : disparition de l'âme (2 secondes)
+            else:
                 clear()
                 print()
                 print(color("              G A M E   O V E R", RED))
@@ -150,8 +150,10 @@ def ascii_dead() -> None:
 
                 print()
                 print(color("               The soul is gone.", PURPLE))
-                time.sleep(0.4)
+
+            time.sleep(0.08)
+
+        clear()
 
     except KeyboardInterrupt:
         clear()
-
