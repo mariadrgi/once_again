@@ -10,7 +10,7 @@ def page8(gameState: dict) -> int:
 
    
 
-    if choix == 1 :
+    if choix == "1" :
         print ( " Tu ouvres le mail mystérieux et ce message s'affiche : ")
         print ( " Comme on se retrouve enfin... Cela faisait si longtemps..." \
         "Avant toute chose, je préfère tout de même m'assurer que c'est bien toi qui lis ce message. " \
@@ -39,16 +39,16 @@ def page8(gameState: dict) -> int:
                 "1) Tu t'empresses de rejoindre la maison de ton père" \
                 "2) C'est n'importe quoi ! Tu ferais mieux d'aller faire un tour au cimetière pour rendre visite à ta mère...")
 
-                if choix_2 == 1 :
+                if choix_2 == "1" :
                     choix_3 : str = input (" Choix>" )
                     res = 11
                     print (" Tu te connais; tu as toujours été un peu tête en l'air..." \
                     "Peut -être serait -il judicieux de noter l'emplacement de la clé pour ne pas oublier ??" \
                     "1) Oui" \
                     "2) Non")
-                    if choix_3 == 1 :
-                        gameState['poches'].append("note")
-                elif  choix_2 == 2 :
+                    if choix_3 == "1" :
+                        gameState['poches'][1]= "note"
+                elif  choix_2 == "2" :
           
                     res = 16 
 
@@ -62,7 +62,7 @@ def page8(gameState: dict) -> int:
 
 
 
-    elif choix == 2 :
+    elif choix == "2" :
         res = 13 
 
     else :
