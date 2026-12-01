@@ -9,11 +9,13 @@ def page1(gameState: dict) -> int:
         choix: str = input("Choix : ")
 
         print("Vous en verrez les effets dans quelques secondes... \n Voulez vous 1) aller au travail coûte que coûte ? Ou 2) prendre deux secondes de plus pour chercher un trucs à manger...")
+
+        choix_2: str = input("Choix : ")
         
-        if choix == "1":
+        if choix_2 == "1":
             res = 3
             gameState["tuto"] = False
-        elif choix == "2":
+        elif choix_2 == "2":
             res = 4
             gameState["tuto"] = False
         else:
