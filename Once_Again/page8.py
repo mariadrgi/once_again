@@ -53,6 +53,10 @@ def page8(gameState: dict) -> int:
           
                     res = 16 
 
+                else :
+                    res = -2 
+                    # trouver cmt recommencer seulement la boucle 
+
             else :
                 print ("Bon, c'était vraiment une perte de temps... Je peux enfin manger tranquillement!")
                 res = 13 
