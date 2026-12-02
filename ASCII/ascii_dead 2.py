@@ -64,6 +64,44 @@ $$.        $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
                               $$$$$$$$$$$$$$$$$$$$$$!
                             $$$$$$$$$$$$$$$$$$$$$$$`
                              $$$$$$$$$$$$$$$$$$$$ """
-    print( ascii_art)
+        # Couleurs ANSI
+    RESET = "\033[0m"
+    RED = "\033[91m"
+    DARK_RED = "\033[31m"
+    WHITE = "\033[97m"
+    GRAY = "\033[90m"
+
+    # Grand titre
+    title = r"""
+ _____ _   _   _____ ____    __  __  ___  ____ _____
+|_   _| | | | | ____|  _ \  |  \/  |/ _ \|  _ \_   _|
+  | | | | | | |  _| | | | | | |\/| | | | | |_) || |
+  | | | |_| | | |___| |_| | | |  | | |_| |  _ < | |
+  |_|  \___/  |_____|____/  |_|  |_|\___/|_| \_\|_|
+"""
+
+    couleurs = [RED, DARK_RED, WHITE, GRAY]
+
+    debut = time.monotonic()
+    duree = 5
+
+    while time.monotonic() - debut < duree:
+
+        os.system("cls" if os.name == "nt" else "clear")
+
+        temps_restant = duree - (time.monotonic() - debut)
+
+        couleur = random.choice(couleurs)
+
+        print(couleur + title + RESET)
+        print(couleur + ascii_art + RESET)
+
+        print("\n")
+        print(RED + "       TU ES MORT." + RESET)
+        print(WHITE + f"       Disparition dans : {temps_restant:.1f} s" + RESET)
+
+        time.sleep(0.15)
+
+    os.system("cls" if os.name == "nt" else "clear")
 
    

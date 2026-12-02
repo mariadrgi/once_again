@@ -1,32 +1,49 @@
 import time
-from OUTILS.combat import empocher
+from OUTILS.empocher import empocher
 def page5(gameState: dict) -> int:
     res: int = -2        # par défaut : cas non prévu
     print("Tu dors profondément... Tu es soudainement pris d'un malaise profond..."
           "Tu te jettes sur ton réveil :")
     time.sleep(3)
     print("7h07 !!!!!!")
-    gameState("fatigue") == 0
     time.sleep(2)
-    print("Tu soupires... Tu te lèves et... ''hhhaaa'' Tu te sens beaucoup mieux !!!"
-          f"Bonne nouvelle : ta fatigue a baissé de 5 à {gameState['fatigue']}"
-          "Tu descends dans la cuisine en vitesse et tu te souviens que tu as des plats que ton père t'avait cuisiné avant de partir.")
-    choix : str = input("En emmener un au travail ? "
-                        "1) Oui, 2) Non ")
+    ancienne_fatigue=gameState['fatigue']
+    gameState['fatigue']-=2
+    print("Tu soupires... Tu te lèves et... ''hhhaaa'' Tu te sens beaucoup mieux !!!",
+          f"Bonne nouvelle : ta fatigue a baissé de {ancienne_fatigue} à {gameState['fatigue']}",
+          "Tu descends dans la cuisine en vitesse et tu te souviens que tu as des plats dans le congélateur que ton père t'avait cuisiné avant de partir.\nQuel homme attentionné !")
+    choix : str = input("En emmener un au travail ? \n 1) Oui, 2) Non ")
     continuer=True
     if choix == "1":
-        print("Tu dois donc emporter une cuillère dans ta poche.."
-              f"Vos poches : Poche 1 --> {gameState['poches'[1]]} et Poche 2 --> {gameState['poches'[2]]}")
-        empocher(gameState)
-        if empocher(gameState) != 0  :
-            choix_continuer : str =input("Voulez vous continer ou partir sans le plat ? 1) Continuer, 2) Partir")
-            if choix_continuer == "1" and empocher(gameState) == 1 :
-                gameState['poches'[1]] = "une cuillère"
-                print(f"Votre poche gauche contient {gameState['poches'[1]]}.")
-            elif choix_continuer == "1" and empocher(gameState) == 2 :
-                gameState['poches'[2]] = "une cuillère"
-                print(f"Votre poche gauche contient {gameState['poches'[1]]}.")
+        print("Tu dois donc emporter une cuillère dans ta poche..",
+              f"Vos poches : Poche 1 --> {gameState['poches'][0]} et Poche 2 --> {gameState['poches'][1]}")
+        place = empocher(gameState)
+        if place != 0  :
+            choix_continuer : str =input("Veux-tu continer ou partir sans le plat ? 1) Continuer, 2) Partir")
+            if choix_continuer == "1" and place == 1 :
+                gameState['poches'][0] = "une cuillère"
+                print(f"Votre poche gauche contient {gameState['poches'][0]}.")
+                print("Tu prends la route du travail..")
+                res=8
+            elif choix_continuer == "1" and place == 2 :
+                gameState['poches'][1] = "une cuillère"
+                print(f"Votre poche droite contient {gameState['poches'][1]}.")
+                print("Tu prends la route du travail..")
+                res=8
             elif choix_continuer == "2":
+                print("Tu prends la route du travail..")
+                res=8
+            else :
+                print("Choix invalide")
+                res=5
+    elif choix == "2":
+        print("Tu prends la route du travail..")
+        res=8
+    return res
+        
+        
+      
+                
                 
             
                 

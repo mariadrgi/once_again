@@ -25,15 +25,13 @@ def page1(gameState: dict) -> int:
     else :
         print("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment")
         print("Tu as surement fait un mauvais rêve... Que fais-tu ?")  
-        print("Sur votre table de chevet, des cachets, 1) votre anti-staminique et 2) vos vitamine. \nL'un réduit votre fatigue et l'autre est votre dernier cachet d'anti staminique")
+        print("Sur ta table de chevet, des cachets, 1) ton anti-staminique et 2) tes vitamine. \nL'un réduit votre fatigue et l'autre est votre dernier cachet contyre t'es alergies..")
 
         choix: str = input("Choix : ")
         if choix== "1":
             print("Maladroit comme vous êtes, vous le faite tomber sous votre lit !!!")
-            print("Il vous reste toujours celui qui réduit la fatigue.. Glup.. Les effets commencent déjà")
-            gameState["fatigue"] += 2
             print(f"Fatigue : {gameState["fatigue"]}")
-        print("1--Tu te recouches 5 minutes, que cela va-t-il bien changer…") 
+        print("Maintenant :\n1--Tu te recouches 5 minutes, que cela va-t-il bien changer…") 
         print("2--Tu voies que tu as 5 appels manqués de Papa sur ton pc. Depuis quand a-t-il décidé de prendre des nouvelles ? Tu le rappelles…")
      
         choix_2: str = input("Choix : ")
