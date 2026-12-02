@@ -11,12 +11,13 @@ Pour les utiliser dans une page :
 
 def empocher(gameState: dict) -> int:
     res=1
-    if {gameState ['poches'[1]]} != "vide" and  {gameState ['poches'[2]]} != "vide" :
+    if gameState ['poches'][1] != "vide" and  gameState ['poches'][2] != "vide" :
         res=0
         print("Tes poches sont pleines !!")
-    elif {gameState ['poches'[1]]} != "vide" and  {gameState ['poches'[2]]} == "vide" :
+    elif gameState ['poches'][1] != "vide" and  gameState ['poches'][2] == "vide" :
         res=2
         print("Tu as de la place pour cet objet dans sa poche droite !")
-    print("Tu as de la place pour cette objet dans la poche gauche !")
+    else :
+        print("Tu as de la place pour cette objet dans la poche gauche !")
     return res
    
