@@ -48,6 +48,7 @@ def page8(gameState: dict) -> int:
                     "2) Non")
                     if choix_3 == "1" :
                         gameState['poches'][1]= "note"
+                        # coder avec fct empocher 
                 elif  choix_2 == "2" :
           
                     res = 16 

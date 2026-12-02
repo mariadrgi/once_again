@@ -16,7 +16,7 @@ def empocher(gameState: dict) -> int:
         print("Tes poches sont pleines !!")
     elif {gameState ['poches'[1]]} != "vide" and  {gameState ['poches'[2]]} == "vide" :
         res=2
-        print("Tu as de la place pour cet objet dans sa poche droite !")
+        print("Tu as de la place pour cet objet dans ta poche droite !")
     print("Tu as de la place pour cette objet dans la poche gauche !")
     return res
    
