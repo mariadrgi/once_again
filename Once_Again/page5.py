@@ -21,7 +21,7 @@ def page5(gameState: dict) -> int:
     )
 
     choix: str = input("En emmener un au travail ? \n 1) Oui, 2) Non ")
-    while choix not in ("1", "2"):
+    while choix not in ("1", "2", "1)", "2)"):
         print("Choix invalide")
         choix = input("En emmener un au travail ? \n 1) Oui, 2) Non ")
 
@@ -36,7 +36,7 @@ def page5(gameState: dict) -> int:
             choix_continuer: str = input(
                 "Veux-tu continuer ou partir sans le plat ? 1) Continuer, 2) Partir "
             )
-            while choix_continuer not in ("1", "2"):
+            while choix_continuer not in ("1", "2", "1)", "2)"):
                 print("Choix invalide")
                 choix_continuer = input(
                     "Veux-tu continuer ou partir sans le plat ? 1) Continuer, 2) Partir "
