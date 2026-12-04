@@ -5,8 +5,8 @@ def page8(gameState: dict) -> int:
     choix : str= input( "Choix > ")
 
     print (" Tu hésites entre :" \
-    "1) ouvrir ce mystérieux mail " \
-    "2)Le supprimer,  c'est sûrement un scam... Bon appétit ! ")
+    "1) Ouvrir ce mystérieux mail..." \
+    "2) Le supprimer, c'est sûrement un scam... Bon appétit !")
 
    
 
@@ -14,7 +14,7 @@ def page8(gameState: dict) -> int:
         print ( " Tu ouvres le mail mystérieux et ce message s'affiche : ")
         print ( " Comme on se retrouve enfin... Cela faisait si longtemps..." \
         "Avant toute chose, je préfère tout de même m'assurer que c'est bien toi qui lis ce message. " \
-        "Par conséquent, il ne s'affichera que si tu arrives à tr " \
+        "Par conséquent, il ne s'affichera que si tu arrives à trouver " \
         "" \
         "Sinon, il ne te concerne sûrement pas, ou alors tu m'auras fortement déçu...")
         
@@ -37,17 +37,18 @@ def page8(gameState: dict) -> int:
                 "Tu devrais peut -être aller vérifier que ton père va bien... Ou alors, c'est peut-être un piège ??!!" \
                 "Que faire ?" \
                 "1) Tu t'empresses de rejoindre la maison de ton père" \
-                "2) C'est n'importe quoi ! Tu ferais mieux d'aller faire un tour au cimetière pour rendre visite à ta mère...")
+                "2) C'est n'importe quoi ! Tu ferais mieux d'aller faire un tour au cimetière pour rendre visite à ta mère pour la Toussaint...")
 
                 if choix_2 == "1" :
                     choix_3 : str = input (" Choix>" )
                     res = 11
                     print (" Tu te connais; tu as toujours été un peu tête en l'air..." \
+                    f"Vos poches : Poche 1 --> {gameState['poches'][0]} et Poche 2 --> {gameState['poches'][1]}" \
                     "Peut -être serait -il judicieux de noter l'emplacement de la clé pour ne pas oublier ??" \
                     "1) Oui" \
                     "2) Non")
                     if choix_3 == "1" :
-                        gameState['poches'][1]= "note"
+                        gameState['poches'][1]= "vos notes"
                         # coder avec fct empocher 
                 elif  choix_2 == "2" :
           
