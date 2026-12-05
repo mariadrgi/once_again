@@ -1,5 +1,6 @@
 import time
 from OUTILS.empocher import empocher
+from OUTILS.choix_invalide import choix_invalide
 
 
 def page5(gameState: dict) -> int:
@@ -10,7 +11,7 @@ def page5(gameState: dict) -> int:
     )
     time.sleep(3)
     print("7h07 !!!!!!")
-    time.sleep(2)
+    time.sleep(1)
 
     ancienne_fatigue = gameState["fatigue"]
     gameState["fatigue"] -= 2
@@ -21,9 +22,7 @@ def page5(gameState: dict) -> int:
     )
 
     choix: str = input("En emmener un au travail ? \n 1) Oui, 2) Non ")
-    while choix not in ("1", "2", "1)", "2)"):
-        print("Choix invalide")
-        choix = input("En emmener un au travail ? \n 1) Oui, 2) Non ")
+    choix_invalide(choix,2)
 
     if choix == "1":
         print(
@@ -36,11 +35,7 @@ def page5(gameState: dict) -> int:
             choix_continuer: str = input(
                 "Veux-tu continuer ou partir sans le plat ? 1) Continuer, 2) Partir "
             )
-            while choix_continuer not in ("1", "2", "1)", "2)"):
-                print("Choix invalide")
-                choix_continuer = input(
-                    "Veux-tu continuer ou partir sans le plat ? 1) Continuer, 2) Partir "
-                )
+            choix_invalide(choix_continuer,2)
 
             if choix_continuer == "1" and place == 1:
                 gameState["poches"][0] = "une cuillère"

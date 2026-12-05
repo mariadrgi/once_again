@@ -10,7 +10,7 @@ def page4(gameState: dict) -> int:
         "comptoir de la cuisine. Tu la manges à cœur joie, juste pour réaliser "
         "qu'elle contient... des cacahuètes !!"
     )
-    time.sleep(7)
+    time.sleep(5)
     print(
         "Tu sens ta gorge gonfler, l'air commence à te manquer... Mais, "
         "normalement tu avais pris tes antistaminiques ce matin... À moins que "

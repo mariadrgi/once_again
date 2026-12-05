@@ -8,7 +8,7 @@ def page3(gameState: dict) -> int:
     print (" Tu roules largement au-delà de la vitesse autorisée, mais tant pis !! Et ce camion, pourquoi ne reste-t-il pas dans sa voie ??")
     print( "Mais que faire , tu dois accélérer? ou freiner? pourquoi ne ralentit-il pas?..." )
 
-    time.sleep(10)
+    time.sleep(7)
     ascii_dead()
     ascii_temps()
     res= 1 

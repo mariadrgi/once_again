@@ -1,15 +1,17 @@
+from OUTILS.choix_invalide import choix_invalide
+
 def page8(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
     print( "Tu arrives au travail, et après une dure matinée tu te prépares à engloutir ton repas quand soudain...")
     print( " Un nouveau mail !! De... expéditeur inconnu??? Mais que cela peut-il bien être??")
-    choix : str= input( "Choix > ")
+    
 
     print (" Tu hésites entre :" \
     "1) Ouvrir ce mystérieux mail..." \
     "2) Le supprimer, c'est sûrement un scam... Bon appétit !")
-
+    choix : str= input( "Choix > ")
    
-
+    choix_invalide(choix,2)
     if choix == "1" :
         print ( " Tu ouvres le mail mystérieux et ce message s'affiche : ")
         print ( " Comme on se retrouve enfin... Cela faisait si longtemps..." \
@@ -18,7 +20,7 @@ def page8(gameState: dict) -> int:
         "" \
         "Sinon, il ne te concerne sûrement pas, ou alors tu m'auras fortement déçu...")
         
-        reponse : str = 
+        reponse : str = ""
         mdp : str = input( "Entrez votre réponse : ")
         trouve : bool = False 
         choix_2 : str = input( "Choix >")
