@@ -1,4 +1,5 @@
 from ASCII.ascii_dead import ascii_dead
+from ASCII.ascii_temps import ascii_temps
 import time
 def page3(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
@@ -9,6 +10,7 @@ def page3(gameState: dict) -> int:
 
     time.sleep(10)
     ascii_dead()
+    ascii_temps()
     res= 1 
 
     return res
