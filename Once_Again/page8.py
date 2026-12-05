@@ -65,11 +65,6 @@ def page8(gameState: dict) -> int:
                 res = 13 
 
 
-            
-
-
-
-
     elif choix == "2" :
         res = 13 
 
