@@ -37,4 +37,4 @@ def jeu_ttt(tictactoe : list )-> list :
 
 # if i same et y diff et "X " ou "O" -> victoire 
 
-def is_done(tictactoe)
+def is_done(tictactoe : list) -> None 
