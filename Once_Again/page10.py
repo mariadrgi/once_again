@@ -75,10 +75,3 @@ def page10(gameState: dict) -> int:
             return tictactoe
         
         jeu_ttt(tictactoe)
-
-
-    
-
-        
-               
-

@@ -1,4 +1,4 @@
-from ASCII.ascii_gameover import ascii_dead
+from ASCII.ascii_gameover import ascii_gameover
 from OUTILS.choix_invalide import choix_invalide
 
 def page1(gameState: dict) -> int:
@@ -26,8 +26,8 @@ def page1(gameState: dict) -> int:
             res = 1  
     
     else :
-        if gameState('jours')!= 0 :
-            gameState('jours') -=1
+        if gameState["jours"]!= 0 :
+            gameState["jours"] -=1
             print("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment")
             print("Tu as surement fait un mauvais rêve... Que fais-tu ?")  
             print("Sur ta table de chevet, des cachets, 1) ton anti-staminique et 2) tes vitamine. \nL'un réduit votre fatigue et l'autre est votre dernier cachet contyre t'es alergies..")
@@ -49,6 +49,6 @@ def page1(gameState: dict) -> int:
                 res = 1
                 print("Choix invalide")
         else :
-            ascii_dead()
+            ascii_gameover()
 
     return res
