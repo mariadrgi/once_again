@@ -6,24 +6,22 @@ def page1(gameState: dict) -> int:
     
     if gameState["tuto"] == True :
         print("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment...")
-        print(f"Fatigue : {gameState['fatigue']}" )
-        print("Sur votre table de chevet, des cachets, 1) bleus et 2) verts. \nL'un réduit votre fatigue et l'autre est votre dernier cachet d'anti staminique")
+        print(f"Fatigue : {gameState['fatigue']}%"
+              f"Energie : {gameState['energie']}%" )
+        print("\nSur votre table de chevet, des cachets, \n\n1) bleus \n2) verts \nL'un réduit votre fatigue et l'autre est votre dernier cachet d'anti staminique")
         
         choix: str = input("Choix : ")
         choix_invalide(choix,2)
-        print("Vous en verrez les effets dans quelques secondes... \n Voulez vous 1) aller au travail coûte que coûte ? Ou 2) prendre deux secondes de plus pour chercher un trucs à manger...")
+        print("Vous en verrez les effets dans quelques minutes... \n Voulez vous : \n\n1) aller au travail coûte que coûte ? \n2) prendre deux secondes de plus pour chercher un trucs à manger...")
 
         choix_2: str = input("Choix : ")
-        
+        choix_invalide(choix_2,2)
         if choix_2 == "1":
             res = 3
             gameState["tuto"] = False
         elif choix_2 == "2":
             res = 4
             gameState["tuto"] = False
-        else:
-            print("Choix invalide.")
-            res = 1  
     
     else :
         if gameState["jours"]!= 0 :
@@ -35,7 +33,7 @@ def page1(gameState: dict) -> int:
             choix: str = input("Choix : ")
             if choix== "1":
                 print("Maladroit comme vous êtes, vous le faite tomber sous votre lit !!!")
-                print(f"Fatigue : {gameState["fatigue"]}")
+                print(f"Fatigue : {gameState["fatigue"]}%")
             print("Maintenant :\n1--Tu te recouches 5 minutes, que cela va-t-il bien changer…") 
             print("2--Tu voies que tu as 5 appels manqués de Papa sur ton pc. Depuis quand a-t-il décidé de prendre des nouvelles ? Tu le rappelles…")
         

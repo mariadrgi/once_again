@@ -1,6 +1,7 @@
 import time
-from OUTILS.empocher import empocher
+from OUTILS.poches_libres import poches_libres
 from OUTILS.choix_invalide import choix_invalide
+from OUTILS.afficher_poches import afficher_poches
 
 
 def page5(gameState: dict) -> int:
@@ -26,10 +27,9 @@ def page5(gameState: dict) -> int:
 
     if choix == "1":
         print(
-            "Tu dois donc emporter une cuillère dans ta poche..",
-            f"Vos poches : Poche 1 --> {gameState['poches'][0]} et Poche 2 --> {gameState['poches'][1]}",
-        )
-        place = empocher(gameState)
+            "Tu dois donc emporter une cuillère dans ta poche..",)
+        afficher_poches(gameState)
+        place = poches_libres(gameState)
 
         if place != 0:
             choix_continuer: str = input(

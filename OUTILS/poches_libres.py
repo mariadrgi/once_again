@@ -9,7 +9,7 @@ Pour les utiliser dans une page :
 """
 
 
-def empocher(gameState: dict) -> int:
+def poches_libres(gameState: dict) -> int:
     res=1
     if gameState ['poches'][1] != "vide" and  gameState ['poches'][2] != "vide" :
         res=0

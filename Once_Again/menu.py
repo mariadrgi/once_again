@@ -7,8 +7,9 @@ def menu() -> dict:
         "jours": 3,
         "tuto": True,
         "nom": nom,
-        "fatigue": 5,
+        "fatigue": 50,
         "poches": ["vide", "vide"],
+        "energie": 50
         }
     print(f"A présent {nom}, vous vous sentez ainsi : \nFatigue : {gameState['fatigue']}, \nVous avez deux poches, elles sont vides.\n")
     return gameState

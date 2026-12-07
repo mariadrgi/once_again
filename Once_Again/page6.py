@@ -1,15 +1,41 @@
+import time
+from OUTILS.choix_invalide import choix_invalide
 def page6(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
     essais : int= 0 
-    secret : int= 
+    secret : int= 2121
     trouve : bool= False
 
-    print (" Les 5 appels en absence te préoccupent énormément...")
-    print (" Tu remarques que suite à une mise à jour, ton téléphone te redemande d'entrer ton code PIN... Pourquoi fallait-il que ca tombe aujourd'hui??")
+    print (" Les 5 appels manqués te préoccupent énormément...")
+    time.sleep(1)
+    print (" Tu remarques que suite à une mise à jour, ton téléphone te redemande d'entrer ton code PIN... \nPourquoi fallait-il que ca tombe aujourd'hui??")
+    time.sleep(2)
     print (" Mais... Quel est ton code PIN, déjà ?? 1234? Non, trop simple... Arghhhh !!!")
-    print (" Tu sais seulement que le code est  Mais attention, au bout de 3 tentatives, le téléphone est bloqué !")
+    time.sleep(1)
+    print (" Tu sais seulement que les chiffres du code sont compris entre 0 et 5 ! \nMais attention, au bout de 3 tentatives, le téléphone est bloqué !")
+    time.sleep(3)
+    print("Tu te rappelles que dans ta coque de téléphone tu avais écris des indices pour t'en souvenir !")
+    time.sleep(2)
+    print("Les voici :" )
+    """ +======================================================================+
+        |                              Codes PIN                               |
+        | Chiffre 1 : # | Chiffre 2 : ¤ | Chiffre 3 : & | Chiffre 4 : @        |
+        +======================================================================+
+        | VERI | CIBLE             | CONDITION LOGIQUE                         |
+        +------+-------------------+-------------------------------------------+
+        |  [A] | Somme totale      | # + ¤ + & + @ == 6                        |
+        |  [B] | # vs ¤            | # > ¤  (# strictement plus grand)       |
+        |  [C] | & (parité)        | & % 2 == 0  (& est un chiffre pair)       |
+        |  [D] | @ vs ¤            | @ == ¤  (@ est egal a #)                  |
+        +------+-------------------+-------------------------------------------+
+        | AIDE RAPIDE :                                                        |
+        |  Somme = 6 => au - 2 chiffres égaux à 1 ex : {3,1,1,1} / {2,2,1,1}   |
+        +======================================================================+"""
 
-    mdp : str = input ( "Code PIN : ")
+    mdp : str = input("Code PIN : ")
+    while mdp not in int :
+        print("T'as déjà vu un PIN de téléphone avec autre chose que des chiffres ??!")
+        mdp=input("Code PIN : ")
     while essais< 3 and not trouve :
         essais +=1 
         print ( "PIN erroné")
