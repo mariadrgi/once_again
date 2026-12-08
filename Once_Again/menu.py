@@ -7,7 +7,7 @@ def menu() -> dict:
         "jours": 3,
         "tuto": True,
         "nom": nom,
-        "fatigue": 50,
+        "fatigue": 70,
         "poches": ["vide", "vide"],
         "energie": 50
         }

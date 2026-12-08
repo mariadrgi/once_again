@@ -15,7 +15,7 @@ def page5(gameState: dict) -> int:
     time.sleep(1)
 
     ancienne_fatigue = gameState["fatigue"]
-    gameState["fatigue"] -= 2
+    gameState["fatigue"] -= 10
     print(
         "Tu soupires... Tu te lèves et... ''hhhaaa'' Tu te sens beaucoup mieux !!!",
         f"Bonne nouvelle : ta fatigue a baissé de {ancienne_fatigue} à {gameState['fatigue']}",
@@ -53,7 +53,7 @@ def page5(gameState: dict) -> int:
 
     elif choix == "2":
         print("Tu prends la route du travail..")
-        res = 8
+        res = 9
 
     return res
         

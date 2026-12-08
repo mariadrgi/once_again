@@ -1,5 +1,5 @@
 """
-ascii_temps : vue depuis une fenêtre en accéléré (couleurs ANSI 24-bit).
+ascii_remonter_temps : vue depuis une fenêtre en accéléré (couleurs ANSI 24-bit).
 Démarre et s'arrête la nuit : soleil et lune tournent dans le sens horaire,
 passent derrière la montagne, se bloquent au milieu de l'animation, puis
 repartent en sens inverse avec le message "comme une impression de déjà vu" (~4,8 s).
@@ -234,7 +234,7 @@ def ease_in_out(t: float) -> float:
     return t * t * (3.0 - 2.0 * t)
 
 
-def ascii_temps(duree_totale: float = 4.8) -> None:
+def ascii_remonter_temps(duree_totale: float = 4.8) -> None:
     """
     Durée totale ~4,8 s :
     - Démarre la nuit (angle_initial = pi/2)
@@ -308,4 +308,4 @@ def ascii_temps(duree_totale: float = 4.8) -> None:
 
 
 if __name__ == "__main__":
-    ascii_temps()
+    ascii_remonter_temps()

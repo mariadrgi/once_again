@@ -30,17 +30,20 @@ def page6(gameState: dict) -> int:
         +------+-------------------+-------------------------------------------+
         | AIDE RAPIDE :                                                        |
         |  Somme = 6 => au - 2 chiffres égaux à 1 ex : {3,1,1,1} / {2,2,1,1}   |
-        +======================================================================+"""
+        +======================================================================+""" 
+    # Turing machine généré par IA mais pas le code autour !
 
     mdp : str = input("Code PIN : ")
-    while mdp not in int :
+    while not mdp.isdigit() :
         print("T'as déjà vu un PIN de téléphone avec autre chose que des chiffres ??!")
         mdp=input("Code PIN : ")
     while essais< 3 and not trouve :
         essais +=1 
-        print ( "PIN erroné")
         if mdp == secret:
-            trouve=True
+                    trouve=True
+        else :
+            print ("PIN erroné")
+        
             
 
     if trouve == True :

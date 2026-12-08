@@ -1,5 +1,5 @@
 from ASCII.ascii_dead import ascii_dead
-from ASCII.ascii_remonter_temps import ascii_temps
+from ASCII.ascii_remonter_temps import ascii_remonter_temps
 import time
 
 def page4(gameState: dict) -> int:
@@ -22,6 +22,6 @@ def page4(gameState: dict) -> int:
     )
     time.sleep(1)
     ascii_dead()
-    ascii_temps()
+    ascii_remonter_temps()
     res = 1
     return res

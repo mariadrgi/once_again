@@ -1,5 +1,5 @@
 from ASCII.ascii_dead import ascii_dead
-from ASCII.ascii_remonter_temps import ascii_temps
+from ASCII.ascii_remonter_temps import ascii_remonter_temps
 import time
 def page3(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
@@ -12,7 +12,7 @@ def page3(gameState: dict) -> int:
     print( "Mais que faire , tu dois accélérer? ou freiner? pourquoi ne ralentit-il pas?..." )
     time.sleep(3)
     ascii_dead()
-    ascii_temps()
+    ascii_remonter_temps()
     res= 1 
 
     return res

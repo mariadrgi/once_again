@@ -33,7 +33,10 @@ def page1(gameState: dict) -> int:
             choix: str = input("Choix : ")
             if choix== "1":
                 print("Maladroit comme vous êtes, vous le faite tomber sous votre lit !!!")
-                print(f"Fatigue : {gameState["fatigue"]}%")
+                print(f"Fatigue --> {gameState["fatigue"]}%")
+            if choix== "2" :
+                gameState['fatigue'] += 20
+                print(f"Fatigue --> {gameState["fatigue"]}%")
             print("Maintenant :\n1--Tu te recouches 5 minutes, que cela va-t-il bien changer…") 
             print("2--Tu voies que tu as 5 appels manqués de Papa sur ton pc. Depuis quand a-t-il décidé de prendre des nouvelles ? Tu le rappelles…")
         
