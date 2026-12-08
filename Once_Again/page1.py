@@ -8,13 +8,12 @@ def page1(gameState: dict) -> int:
     
     if gameState["tuto"] == True :
         print("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment...")
-        print(f"Fatigue : {gameState['fatigue']}%"
-              f"Energie : {gameState['energie']}%" )
+        print(f"Fatigue : {gameState['fatigue']}%\nEnergie : {gameState['energie']}%" )
         print("\nSur votre table de chevet, des cachets, \n\n1) bleus \n2) verts \nL'un réduit votre fatigue et l'autre est votre dernier cachet d'anti staminique")
         
         choix: str = input("Choix : ")
         choix_invalide(choix,2)
-        print("Vous en verrez les effets dans quelques minutes... \n Voulez vous : \n\n1) aller au travail coûte que coûte ? \n2) prendre deux secondes de plus pour chercher un trucs à manger...")
+        print("Vous en verrez les effets dans quelques minutes... \n Voulez vous : \n\n1) aller au travail coûte que coûte ? \n2) chercher un truc à manger ?")
 
         choix_2: str = input("Choix : ")
         choix_invalide(choix_2,2)
@@ -30,14 +29,15 @@ def page1(gameState: dict) -> int:
             gameState["jours"] -=1
             print("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment")
             print("Tu as surement fait un mauvais rêve... Que fais-tu ?")  
-            print("Sur ta table de chevet, des cachets, 1) ton anti-staminique et 2) tes vitamine. \nL'un réduit votre fatigue et l'autre est votre dernier cachet contyre t'es alergies..")
+            print("Sur ta table de chevet, des cachets, 1) ton anti-staminique et 2) tes vitamines \nL'un réduit votre fatigue et l'autre est votre dernier cachet contyre t'es alergies..")
 
             choix: str = input("Choix : ")
+            choix_invalide(choix,2)
             if choix== "1":
                 print("Maladroit comme vous êtes, vous le faite tomber sous votre lit !!!")
                 print(f"Fatigue --> {gameState["fatigue"]}%")
             if choix== "2" :
-                gameState['fatigue'] += 20
+                gameState['fatigue'] -= 20
                 print(f"Fatigue --> {gameState["fatigue"]}%")
             print("Maintenant :\n1--Tu te recouches 5 minutes, que cela va-t-il bien changer…") 
             print("2--Tu voies que tu as 5 appels manqués de Papa sur ton pc. Depuis quand a-t-il décidé de prendre des nouvelles ? Tu le rappelles…")
@@ -53,5 +53,4 @@ def page1(gameState: dict) -> int:
                 print("Choix invalide")
         else :
             ascii_gameover()
-    res = 6
     return res

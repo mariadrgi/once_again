@@ -15,9 +15,9 @@ def page4(gameState: dict) -> int:
         "Tu sens ta gorge gonfler, l'air commence à te manquer... " )
     time.sleep(1)
     print("Mais,")
-    time.sleep(0.5)
+    time.sleep(1)
     print("normalement tu avais pris tes antistaminiques ce matin... À moins que ")
-    time.sleep(0.5)
+    time.sleep(1)
     print("tu te sois trompé de boîte de cachets ??!"
     )
     time.sleep(1)

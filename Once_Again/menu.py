@@ -11,5 +11,5 @@ def menu() -> dict:
         "poches": ["vide", "vide"],
         "energie": 50
         }
-    print(f"A présent {nom}, vous vous sentez ainsi : \nFatigue : {gameState['fatigue']}, \nVous avez deux poches, elles sont vides.\n")
+    print(f"A présent {nom}, vous êtes le seul maître de votre destin, \nVous avez deux poches, elles sont vides.\n")
     return gameState

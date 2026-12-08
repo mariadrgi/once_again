@@ -18,7 +18,7 @@ def page5(gameState: dict) -> int:
     gameState["fatigue"] -= 10
     print(
         "Tu soupires... Tu te lèves et... ''hhhaaa'' Tu te sens beaucoup mieux !!!",
-        f"Bonne nouvelle : ta fatigue a baissé de {ancienne_fatigue} à {gameState['fatigue']}",
+        f"Bonne nouvelle : ta fatigue a baissé de {ancienne_fatigue}% à {gameState['fatigue']}%",
         "Tu descends dans la cuisine en vitesse et tu te souviens que tu as des plats dans le congélateur que ton père t'avait cuisiné avant de partir.\nQuel homme attentionné !",
     )
 
