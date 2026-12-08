@@ -1,4 +1,5 @@
-
+from OUTILS.tictactoe import jouer_a_ttt
+from OUTILS.choix_invalide import choix_invalide
 def page10(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
     print ("Tu es enfin au cimetière.")
@@ -19,6 +20,7 @@ def page10(gameState: dict) -> int:
         "2) Non, c'est juste une visite rapide, je vendrai orner sa tombe comme il se doit plus tard. ")
 
         choix_1 : str = input("Choix >")
+        choix_invalide(choix_1,2)
         if choix_1 == "1" :
             i=0
             for i in range (len(gameState['poches'])) : 
@@ -34,44 +36,14 @@ def page10(gameState: dict) -> int:
     "2) Tu refuses d'obtempérer et essayes de négocier l'entrée avec le gardien.")
 
     choix_2 : str = input("Choix >")
-
+    choix_invalide(choix_2,2)
     if choix_2 == "1":
         res = 11
 
     elif choix_2 == "2" :
         print (" Tu tentes de discuter avec le gardien pour qu'il te laisse entrer, et il te propose alors cet accord :" \
         "Gardien : Soit, c'est bien pour votre défunte maman que je vais vous aider... A condition que vous me battiez au morpion!")
-
-        tictactoe : list = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
-        for l in range (len(tictactoe)) :
-            for c in range(len(tictactoe[l])):
-                if c < len(tictactoe[l])-1  :
-                    print (tictactoe[l][c]," | ",end="",sep="")
-                else :
-                    print (tictactoe[l][c],end="",sep="")      
-            print ("")
-            if l< len(tictactoe) -1 :
-                print("-----------")
-
-        import random
-        def jeu_ttt(tictactoe : list )-> list :
-            i = int(input ("jouer la case n°... "))
-            ligne = (i-1)//3
-            col = (i-1)%3
-            tictactoe[ligne][col]= "O"
-
-            cases_vides : list = []
-            for a in range (len(tictactoe)):
-                for b in range (len(tictactoe[a])):
-                    if tictactoe[a][b] not in ("X", "O") :
-                        cases_vides.append(tictactoe[a][b])
-
-            if cases_vides :
-                play = random.choice(cases_vides)
-                ligne_2 = (play-1)//3
-                col_2 = (play-1)%3
-                tictactoe[ligne_2][col_2]= "X"
-
-            return tictactoe
+        jouer_a_ttt()
         
-        jeu_ttt(tictactoe)
+
+        

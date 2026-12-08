@@ -3,7 +3,7 @@ from OUTILS.choix_invalide import choix_invalide
 def page6(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
     essais : int= 0 
-    secret : int= 2121
+    secret : str = "2121"
     trouve : bool= False
 
     print (" Les 5 appels manqués te préoccupent énormément...")
@@ -16,7 +16,7 @@ def page6(gameState: dict) -> int:
     time.sleep(3)
     print("Tu te rappelles que dans ta coque de téléphone tu avais écris des indices pour t'en souvenir !")
     time.sleep(2)
-    print("Les voici :" )
+    print("Les voici :" 
     """ +======================================================================+
         |                              Codes PIN                               |
         | Chiffre 1 : # | Chiffre 2 : ¤ | Chiffre 3 : & | Chiffre 4 : @        |
@@ -24,25 +24,28 @@ def page6(gameState: dict) -> int:
         | VERI | CIBLE             | CONDITION LOGIQUE                         |
         +------+-------------------+-------------------------------------------+
         |  [A] | Somme totale      | # + ¤ + & + @ == 6                        |
-        |  [B] | # vs ¤            | # > ¤  (# strictement plus grand)       |
+        |  [B] | # vs ¤            | # > ¤  (# strictement plus grand)         |
         |  [C] | & (parité)        | & % 2 == 0  (& est un chiffre pair)       |
-        |  [D] | @ vs ¤            | @ == ¤  (@ est egal a #)                  |
+        |  [D] | @ vs ¤            | @ == ¤  (@ est egal a ¤)                  |
         +------+-------------------+-------------------------------------------+
         | AIDE RAPIDE :                                                        |
         |  Somme = 6 => au - 2 chiffres égaux à 1 ex : {3,1,1,1} / {2,2,1,1}   |
-        +======================================================================+""" 
-    # Turing machine généré par IA mais pas le code autour !
+        +======================================================================+""")
 
-    mdp : str = input("Code PIN : ")
-    while not mdp.isdigit() :
-        print("T'as déjà vu un PIN de téléphone avec autre chose que des chiffres ??!")
-        mdp=input("Code PIN : ")
+   
+    
     while essais< 3 and not trouve :
+        
+        mdp : str = input("Code PIN : ")
         essais +=1 
+        if  not mdp.isdigit():
+            print("T'as déjà vu un PIN de téléphone avec autre chose que des chiffres ??!")
+            mdp=input("Code PIN : ")
         if mdp == secret:
-                    trouve=True
-        else :
-            print ("PIN erroné")
+            trouve=True
+            print ("Téléphone dévérouillé")
+        else:
+            print ( "PIN erroné")
         
             
 
