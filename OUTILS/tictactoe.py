@@ -1,3 +1,4 @@
+
 tictactoe : list = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 def affichage(tictactoe : list)-> None :
     for l in range (len(tictactoe)) :
@@ -37,4 +38,63 @@ def jeu_ttt(tictactoe : list )-> list :
 
 # if i same et y diff et "X " ou "O" -> victoire 
 
-def is_done(tictactoe : list) -> None 
+
+def is_done(tictactoe : list, state :int  ) -> bool :
+    state = 0 
+    tours : int = 0
+    win: bool =False 
+    gagnant : str = ""
+    while tours < 9 :
+        for l in range (len(tictactoe)):
+            if tictactoe[l][0]== tictactoe[l][1]== tictactoe[l][2]  :     
+                gagnant = tictactoe[l][0]   
+                    
+        for c in range (len(tictactoe)):
+            if tictactoe[0][c]== tictactoe[1][c]== tictactoe[2][c]  :
+                
+                gagnant= tictactoe[0][c]
+                
+
+        if tictactoe[0][0]== tictactoe[1][1]== tictactoe[2][2]  :
+            
+            gagnant = tictactoe[0][0]
+            
+        elif tictactoe[0][2]== tictactoe[1][1]== tictactoe[2][0]  :
+            
+            gagnant = tictactoe[0][2]
+
+    
+    if gagnant == "X":
+        state =1 
+        print ("perdu")
+        win = True 
+
+    elif gagnant == "O":
+        state =2 
+        print ("gagné")
+        win = True 
+
+    else :
+        
+        print ( "Ex aeco ! tu veux : \n" "1 :rejouer \n"  "2: abandonner lâchement ?")
+        choix : str =input("Choix >")
+        if choix == "1":
+            win = False 
+            tours = 0
+        elif choix == "2":
+            win = True 
+            print ("Dommage ! Tu n'auras donc pas accès au cimetière...")
+    return win
+
+
+def jouer_a_ttt(tictactoe : list)-> None :
+    affichage(tictactoe)
+    while not is_done(tictactoe):
+        jeu_ttt(tictactoe)
+        affichage(tictactoe)
+    return is_done
+    
+
+jouer_a_ttt(tictactoe)
+
+       
