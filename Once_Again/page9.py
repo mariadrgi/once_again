@@ -61,11 +61,6 @@ def page9(gameState: dict) -> int:
                 print("Rendons nous maintenant au cimetière...")
                 res=10
     elif choix == "2" :
-        print("Sur la route pour la pharmacie tu te rends compte que tu manques d'argent...")
-        time.sleep(1)
-        print("Et tes anti-staminiques ne sont pas remboursés par la Sécurité Sociale !")
-        time.sleep(1)
-        print("Il va falloir négocier...")
         res = 12
     return res
 
