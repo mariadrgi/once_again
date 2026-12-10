@@ -1,22 +1,22 @@
-from OUTILS.choix_invalide import choix_invalide
 def page6(gameState: dict) -> int:
-    res: int = -2                     # par défaut : cas non prévu
-    essais : int= 0 
-    secret : str = "2121"
-    trouve : bool= False
+    res: int = -2  # par défaut : cas non prévu
+    essais: int = 0
+    secret: str = "2121"
+    trouve: bool = False
 
-    print (" Les 5 appels manqués te préoccupent énormément...")
+    print(" Les 5 appels manqués te préoccupent énormément...")
     input("")
-    print (" Tu remarques que suite à une mise à jour, ton téléphone te redemande d'entrer ton code PIN... \nPourquoi fallait-il que ca tombe aujourd'hui??")
+    print(" Tu remarques que suite à une mise à jour, ton téléphone te redemande d'entrer ton code PIN... \nPourquoi fallait-il que ca tombe aujourd'hui??")
     input("")
-    print (" Mais... Quel est ton code PIN, déjà ?? 1234? Non, trop simple... Arghhhh !!!")
+    print(" Mais... Quel est ton code PIN, déjà ?? 1234? Non, trop simple... Arghhhh !!!")
     input("")
-    print (" Tu sais seulement que les chiffres du code sont compris entre 0 et 5 ! \nMais attention, au bout de 3 tentatives, le téléphone est bloqué !")
+    print(" Tu sais seulement que les chiffres du code sont compris entre 0 et 5 ! \nMais attention, au bout de 3 tentatives, le téléphone est bloqué !")
     input("")
     print("Tu te rappelles que dans ta coque de téléphone tu avais écris des indices pour t'en souvenir !")
     input("")
-    print("Les voici :" 
-    """ +======================================================================+
+    print(
+        "Les voici :"
+        """ +======================================================================+
         |                              Codes PIN                               |
         | Chiffre 1 : # | Chiffre 2 : ¤ | Chiffre 3 : & | Chiffre 4 : @        |
         +======================================================================+
@@ -29,28 +29,25 @@ def page6(gameState: dict) -> int:
         +------+-------------------+-------------------------------------------+
         | AIDE RAPIDE :                                                        |
         |  Somme = 6 => au - 2 chiffres égaux à 1 ex : {3,1,1,1} / {2,2,1,1}   |
-        +======================================================================+""")
+        +======================================================================+"""
+    )
 
-   
-    
-    while essais< 3 and not trouve :
-        
-        mdp : str = input("Code PIN : ")
-        essais +=1 
-        if  not mdp.isdigit():
+    while essais < 3 and not trouve:
+        mdp: str = input("Code PIN : ")
+        while not mdp.isdigit():
             print("T'as déjà vu un PIN de téléphone avec autre chose que des chiffres ??!")
-            mdp=input("Code PIN : ")
-        if mdp == secret:
-            trouve=True
-            print ("Téléphone dévérouillé")
-        else:
-            print ( "PIN erroné")
-        
-            
+            mdp = input("Code PIN : ")
 
-    if trouve == True :
-        res= 7
-    else :
-        res= 11 
+        essais += 1
+        if mdp == secret:
+            trouve = True
+            print("Téléphone dévérouillé")
+        else:
+            print("PIN erroné")
+
+    if trouve:
+        res = 7
+    else:
+        res = 11
 
     return res

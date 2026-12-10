@@ -1,7 +1,7 @@
 from OUTILS.choix_invalide import choix_invalide
 from OUTILS.afficher_poches import afficher_poches
 from OUTILS.chronomètre import chronomètre
-from ASCII.ascii_horloge import ascii_horloge
+from OUTILS.poches_libres import poches_libres
 from ASCII.ascii_dead import ascii_dead
 from ASCII.ascii_remonter_temps import ascii_remonter_temps
 import time
@@ -43,28 +43,28 @@ def page12(gameState: dict) -> int:
     print("Tu comptes tes pièces :")
     input("")
     print(r"""
-        .-.           .-.            .---.             .-----.
-    1 x ( 1 )     2 x ( 2 )      1 x /  5  \       2 x / 10c \
-        '-'           '-'          \       /         \       /
-                                        '---'             '-----'
+        .-.           .-.           .-----.           .-------.
+    1 x  ( 1 )    2 x  ( 2 )    1 x  /   5   \    2 x  /  10c  \
+        '-'           '-'          \         /        \         /
+                                    '-----'           '-------'
 
-        .-------.       .-------.       .=========.         .==========-.
-    3 x /  20c  \   1 x /  50c  \   2 x // .-----. \\   3 x //  .-----.  \\
-        |       |       |       |       || | 1 € | ||       ||  | 2 € |   ||
-        \       /       \       /       \\ '-----' //       \\  '-----'   //
-        '-------'       '-------'       '========='         '==========-'
+        .---------.     .---------.     .==============.     .==============.
+    3 x  /   20c   \ 1 x /   50c   \ 2 x //  .------.  \\ 3 x //  .------.  \\
+        |           |   |           |    ||  | 1 €  |  ||     ||  | 2 €  |  ||
+        \         /     \         /     \\  '------'  //     \\  '------'  //
+        '---------'     '---------'     '=============='     '=============='
     """)
     input("")
     print("\nLe pharmacien s'impatiente.. Tu as désormais 10 secondes de réflexion pour former les 7€45 avec 7 pièces seulement, par ordre croissant de valeur !")
-    input("")
+    time.sleep(4)
     print("\nPour écrire votre réponse rapidement, suivez le schéma suivant : 2€ + 2€ + 50c --> 2,2,0.5")
-    input("")
-    print("Tu devras être rapide, tu n'auras que 13 secondes pour entrer ta réponse !!")
-    input("")
+    time.sleep(4)
+    print("Tu devras être rapide, tu n'auras que 20 secondes pour entrer ta réponse !!")
+    time.sleep(3)
     print("Prêt ??")
-    input("")
+    time.sleep(2)
     print("Cogitez !")
-    input("")
+    time.sleep(0.5)
     chronomètre(10)
     debut = time.time()
     réponse : str = ""
@@ -81,7 +81,7 @@ def page12(gameState: dict) -> int:
             input("")
             print("La manger ? \n1) Oui \n2) Non")
             choix : str = input("Choix : ")
-            choix_invalide(choix,2)
+            choix = choix_invalide(choix,2)
             if choix == "1" :
                 print("Glups..")
                 input("")
@@ -115,26 +115,41 @@ def page12(gameState: dict) -> int:
         print("'Aurevoir !'")
         input("")
         print("Attendez ? Pourquoi a-t-il dit cela ? Bref, cela n'a pas d'importance.. Hop les cachets sont avalés")
-        gameState['anti staminique']=True
         input("")
-        print("Et en reprenant la route pour te rendre au cimetière, tu vois une barre de céréals sans doute laissée par ton père entre les sièges avants.")
-        input("")
-        print("La manger ? \n1) Oui \n2) Non")
-        choix : str = input("Choix : ")
-        choix_invalide(choix,2)
-        if choix == "1" :
-            print("Glups..")
+        if gameState["anti staminique"] == True :
+            res = 1
+            print("A peine arrivé sur le trottoir, tu sens ton coeur s'emballer et une douleur horrible dans la poitrine..")
             input("")
-            print("'Miamm, ça fait un bien fou !'")
+            print("TU FAIS UNE OVERDOSE !!")
             input("")
-            gameState['energie']+=30
-            print(f"Ta fatigue est à {gameState['fatigue']}% et ton énergie à {gameState['energie']}%")
-            input("")
-            print("Direction le cimetière !")
-            input("")
-            res=10
+            if gameState['jours'] > 0 :
+                ascii_dead()
+                ascii_remonter_temps()
         else :
-            print("Pas le temps ! Direction le cimetière !")
+            gameState['anti staminique']=True
+            poches_libres(gameState)
+            if poches_libres(gameState) in ("1","2") :
+                gameState['poches'][poches_libres(gameState)] = "anti-staminiques"
+                afficher_poches(gameState)
             input("")
-            res=10
+            print("Et en reprenant la route pour te rendre au cimetière, tu vois une barre de céréals sans doute laissée par ton père entre les sièges avants.")
+            input("")
+            print("La manger ? \n1) Oui \n2) Non")
+            choix : str = input("Choix : ")
+            choix = choix_invalide(choix,2)
+            if choix == "1" :
+                print("Glups..")
+                input("")
+                print("'Miamm, ça fait un bien fou !'")
+                input("")
+                gameState['energie']+=30
+                print(f"Ta fatigue est à {gameState['fatigue']}% et ton énergie à {gameState['energie']}%")
+                input("")
+                print("Direction le cimetière !")
+                input("")
+                res=10
+            else :
+                print("Pas le temps ! Direction le cimetière !")
+                input("")
+                res=10
     return res

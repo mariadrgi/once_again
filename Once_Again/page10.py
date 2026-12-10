@@ -21,7 +21,7 @@ def page10(gameState: dict) -> int:
         "2) Non, c'est juste une visite rapide, je vendrai orner sa tombe comme il se doit plus tard. ")
 
         choix_1 : str = input("Choix >")
-        choix_invalide(choix_1,2)
+        choix_1 = choix_invalide(choix_1,2)
         if choix_1 == "1" :
             i=0
             for i in range (len(gameState['poches'])) : 
@@ -38,7 +38,7 @@ def page10(gameState: dict) -> int:
     "2) Tu refuses d'obtempérer et essayes de négocier l'entrée avec le gardien.")
 
     choix_2 : str = input("Choix >")
-    choix_invalide(choix_2,2)
+    choix_2 = choix_invalide(choix_2,2)
     if choix_2 == "1":
         res = 11
 

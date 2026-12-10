@@ -22,7 +22,7 @@ def page5(gameState: dict) -> int:
     )
 
     choix: str = input("En emmener un au travail ? \n 1) Oui, 2) Non ")
-    choix_invalide(choix,2)
+    choix = choix_invalide(choix, 2)
 
     if choix == "1":
         print(
@@ -35,7 +35,7 @@ def page5(gameState: dict) -> int:
             choix_continuer: str = input(
                 "Veux-tu continuer ou partir sans le plat ? 1) Continuer, 2) Partir "
             )
-            choix_invalide(choix_continuer,2)
+            choix_continuer = choix_invalide(choix_continuer, 2)
 
             if choix_continuer == "1" and place == 1:
                 gameState["poches"][0] = "une cuillère"

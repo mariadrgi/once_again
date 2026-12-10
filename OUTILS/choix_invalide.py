@@ -9,8 +9,9 @@ Pour les utiliser dans une page :
 """
 
 
-def choix_invalide(choix : str, nombre_de_rep_poss : int) ->None:
-    i=0
-    while choix not in (str(i) for i in range(1,nombre_de_rep_poss+1)):
+def choix_invalide(choix: str, nombre_de_rep_poss: int) -> str:
+    valides = {str(i) for i in range(1, nombre_de_rep_poss + 1)}
+    while choix not in valides:
         print("Choix invalide")
-        choix=input("Nouveau choix :")
+        choix = input("Nouveau choix :")
+    return choix
