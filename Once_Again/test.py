@@ -1,28 +1,66 @@
-import time
+from ASCII.ascii_gameover import ascii_gameover
+from OUTILS.choix_invalide import choix_invalide
+from Once_Again.menu import menu
+def page1(gameState: dict) -> int:
+    
+    res: int = -2  # par défaut : cas non prévu
+    
+    if gameState["tuto"] == True:
+        print("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment...")
+        input("")
+        print(f"Fatigue : {gameState['fatigue']}%\nEnergie : {gameState['energie']}%.")
+        input("")
+        print("\nSur votre table de chevet, des cachets : \n\n1) bleus \n2) verts \nL'un est vos vitamines et l'autre est votre dernier cachet d'anti-staminiques.")
+        
+        choix: str = input("\nChoix : ")
+        choix_invalide(choix, 2)
+        
+        print("Vous en verrez les effets dans quelques minutes... \n\nVoulez vous : \n\n1) aller au travail coûte que coûte ? \n2) chercher un truc à manger ?")
 
-def chronomètre (sec : int) -> str: 
-    for i in range(sec, 0, -1):
-        temps : str = str(i)
-        réaffichage_chrono : str = f"Temps restant --> {temps}s"
-        print(f"\r{réaffichage_chrono} ",end="",flush=True)
-        time.sleep(1)
+        choix_2: str = input("\nChoix : ")
+        choix_invalide(choix_2, 2)
+        if choix_2 == "1":
+            res = 3
+            gameState["tuto"] = False
+        elif choix_2 == "2":
+            res = 4
+            gameState["tuto"] = False
+    
+    else:
+        if gameState["jours"] != 0:
+            gameState["jours"] -= 1
+            print("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment")
+            input("")
+            print("Tu as surement fait un mauvais rêve... Que fais-tu ?")
+            input("")
+            print("Sur ta table de chevet, des cachets, 1) ton anti-staminique et 2) tes vitamines \nL'un réduit votre fatigue et l'autre est votre dernier cachet contyre t'es alergies..")
 
-    print("\rTemps écoulé !          ")
+            choix: str = input("Choix : ")
+            choix_invalide(choix, 2)
+            if choix == "1":
+                print("Maladroit comme vous êtes, vous le faite tomber sous votre lit !!!")
+                input("")
+                print(f"Fatigue --> {gameState['fatigue']}%")
+                input("")
+            if choix == "2":
+                gameState['fatigue'] -= 20
+                print(f"Fatigue --> {gameState['fatigue']}%")
+                input("")
+            print("Maintenant :\n1--Tu te recouches 5 minutes, que cela va-t-il bien changer…")
+            input("")
+            print("2--Tu voies que tu as 5 appels manqués de Papa sur ton pc. Depuis quand a-t-il décidé de prendre des nouvelles ? Tu le rappelles…")
+        
+            choix_2: str = input("Choix : ")
 
-
-print("\nLe pharmacien s'impatiente.. Tu as désormais 10 secondes de réflexion pour former les 7€46 avec 8 pièces seulement")
-time.sleep(6)
-print("\nPour écrire votre réponse rapidement, suivez le schéma suivant : 2€ + 1€ + 50c --> 2,1,0.5")
-time.sleep(6)
-print("Tu devras être rapide, tu n'auras que 13 secondes pour entrer ta réponse !!")
-time.sleep(4)
-print("Prêt ??")
-time.sleep(2)
-print("Cogitez !")
-time.sleep(0.5)
-chronomètre(10)
-debut = time.time()
-réponse : str = ""
-réponse = input("Tu as 13 secondes : ")
-if time.time() - debut > 13:
-    print("Trop tard !")
+            if choix_2 == "1":
+                res = 5
+            elif choix_2 == "2":
+                res = 6
+            else: 
+                res = 1
+                print("Choix invalide")
+        else:
+            ascii_gameover()
+            
+    return res
+page1(menu)

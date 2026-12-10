@@ -1,4 +1,3 @@
-import time
 from OUTILS.poches_libres import poches_libres
 from OUTILS.choix_invalide import choix_invalide
 from OUTILS.afficher_poches import afficher_poches
@@ -10,9 +9,9 @@ def page5(gameState: dict) -> int:
         "Tu dors profondément... Tu es soudainement pris d'un malaise profond..."
         "Tu te jettes sur ton réveil :"
     )
-    time.sleep(3)
+    input("")
     print("7h07 !!!!!!")
-    time.sleep(1)
+    input("")
 
     ancienne_fatigue = gameState["fatigue"]
     gameState["fatigue"] -= 10
@@ -28,6 +27,7 @@ def page5(gameState: dict) -> int:
     if choix == "1":
         print(
             "Tu dois donc emporter une cuillère dans ta poche..",)
+        input("")
         afficher_poches(gameState)
         place = poches_libres(gameState)
 
@@ -40,11 +40,13 @@ def page5(gameState: dict) -> int:
             if choix_continuer == "1" and place == 1:
                 gameState["poches"][0] = "une cuillère"
                 print(f"Votre poche gauche contient {gameState['poches'][0]}.")
+                input("")
                 print("Tu prends la route du travail..")
                 res = 8
             elif choix_continuer == "1" and place == 2:
                 gameState["poches"][1] = "une cuillère"
                 print(f"Votre poche droite contient {gameState['poches'][1]}.")
+                input("")
                 print("Tu prends la route du travail..")
                 res = 8
             elif choix_continuer == "2":
@@ -56,10 +58,3 @@ def page5(gameState: dict) -> int:
         res = 9
 
     return res
-        
-      
-                
-                
-            
-                
-                

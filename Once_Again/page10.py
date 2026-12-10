@@ -3,6 +3,7 @@ from OUTILS.choix_invalide import choix_invalide
 def page10(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
     print ("Tu es enfin au cimetière.")
+    input("")
 
     trouve : bool = False 
     i = 0
@@ -26,6 +27,7 @@ def page10(gameState: dict) -> int:
             for i in range (len(gameState['poches'])) : 
                 gameState['poches'][i]
                 print ("poche", i+1, gameState['poches'][i])  # finir de coder cette partie 
+                input("")
                
 
     
@@ -43,7 +45,5 @@ def page10(gameState: dict) -> int:
     elif choix_2 == "2" :
         print (" Tu tentes de discuter avec le gardien pour qu'il te laisse entrer, et il te propose alors cet accord :" \
         "Gardien : Soit, c'est bien pour votre défunte maman que je vais vous aider... A condition que vous me battiez au morpion!")
+        input("")
         jouer_a_ttt()
-        
-
-        

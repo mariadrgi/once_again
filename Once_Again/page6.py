@@ -1,4 +1,3 @@
-import time
 from OUTILS.choix_invalide import choix_invalide
 def page6(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
@@ -7,15 +6,15 @@ def page6(gameState: dict) -> int:
     trouve : bool= False
 
     print (" Les 5 appels manqués te préoccupent énormément...")
-    time.sleep(1)
+    input("")
     print (" Tu remarques que suite à une mise à jour, ton téléphone te redemande d'entrer ton code PIN... \nPourquoi fallait-il que ca tombe aujourd'hui??")
-    time.sleep(2)
+    input("")
     print (" Mais... Quel est ton code PIN, déjà ?? 1234? Non, trop simple... Arghhhh !!!")
-    time.sleep(1)
+    input("")
     print (" Tu sais seulement que les chiffres du code sont compris entre 0 et 5 ! \nMais attention, au bout de 3 tentatives, le téléphone est bloqué !")
-    time.sleep(3)
+    input("")
     print("Tu te rappelles que dans ta coque de téléphone tu avais écris des indices pour t'en souvenir !")
-    time.sleep(2)
+    input("")
     print("Les voici :" 
     """ +======================================================================+
         |                              Codes PIN                               |
@@ -54,4 +53,4 @@ def page6(gameState: dict) -> int:
     else :
         res= 11 
 
-    return res 
+    return res
