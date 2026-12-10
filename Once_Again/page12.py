@@ -6,8 +6,9 @@ from ASCII.ascii_dead import ascii_dead
 from ASCII.ascii_remonter_temps import ascii_remonter_temps
 import time
 
+
 def page12(gameState: dict) -> int:
-    res : int = -2
+    res: int = -2
     print("Après quelques minutes de trajet, tu entres dans la pharmacie.")
     input("")
     print("Comme d'habitude, tu prends ta boite de Tukrevpa et tu te rends au comptoire :")
@@ -28,13 +29,13 @@ def page12(gameState: dict) -> int:
     input("")
     print("\n'Bon. Je ne me suis pas trompé : je ne les ai pas.")
     input("")
-    print(" Monsieur,",end="", flush=True)
+    print(" Monsieur,", end="", flush=True)
     input("")
     print(" cela fait maintenant 8 ans que je viens dans cette pharmacie.")
     input("")
     print(" Êtes vous certain qu'il n'y a aucun moyen de s'arranger ?'")
     input("")
-    print("\n'Mmmhh,",end="", flush=True)
+    print("\n'Mmmhh,", end="", flush=True)
     input("")
     print(" à vrai dire il me faut exactement 7€46 en petite monnaie pour ma caisse du soir, ")
     input("")
@@ -56,100 +57,106 @@ def page12(gameState: dict) -> int:
     """)
     input("")
     print("\nLe pharmacien s'impatiente.. Tu as désormais 10 secondes de réflexion pour former les 7€45 avec 7 pièces seulement, par ordre croissant de valeur !")
-    time.sleep(4)
+    time.sleep(5)
     print("\nPour écrire votre réponse rapidement, suivez le schéma suivant : 2€ + 2€ + 50c --> 2,2,0.5")
+    time.sleep(5)
+    print("Tu devras être rapide, tu n'auras ensuite que 20 secondes pour entrer ta réponse !!")
     time.sleep(4)
-    print("Tu devras être rapide, tu n'auras que 20 secondes pour entrer ta réponse !!")
-    time.sleep(3)
     print("Prêt ??")
     time.sleep(2)
     print("Cogitez !")
     time.sleep(0.5)
+
     chronomètre(10)
     debut = time.time()
-    réponse : str = ""
-    réponse = input("Tu as 20 secondes : ")
-    if time.time() - debut > 20:
+    réponse: str = ""
+    while réponse == "" and time.time() - debut <= 20:
+        réponse = input("Tu as 20 secondes : ").strip()
+    temps_ecoule = time.time() - debut
+
+    solution_attendue = "2,2,2,1,0.2,0.2,0.05"
+
+    if temps_ecoule > 20:
         print("T'es salement lent !")
         input("")
         print("Le pharmacien s'énerve et t'envoie prendre la porte en t'expliquant qu'il n'a pas ton temps :)")
         input("")
-        if gameState['fatigue'] > 40 :
+        if gameState['fatigue'] > 40:
             print(f"Ta fatigue est à {gameState['fatigue']}% et ton énergie à {gameState['energie']}%")
             input("")
             print("Et en reprenant la route pour te rendre au cimetière, tu vois une barre de céréals sans doute laissée par ton père entre les sièges avants.")
             input("")
             print("La manger ? \n1) Oui \n2) Non")
-            choix : str = input("Choix : ")
-            choix = choix_invalide(choix,2)
-            if choix == "1" :
+            choix: str = input("Choix : ")
+            choix = choix_invalide(choix, 2)
+            if choix == "1":
                 print("Glups..")
                 input("")
                 print("Tu sens ta gorge se gonfler.. Tu fais vraiment n'importe quoi quand tu es fatigué..")
                 input("")
-                if gameState['jours'] > 0 :
+                if gameState['jours'] > 0:
                     ascii_dead()
                     ascii_remonter_temps()
-                res=1
-            else :
+                res = 1
+            else:
                 print("Comme un gros looser, il ne te reste plus qu'à te rendre au cimetière...")
                 input("")
-                res=10
-        else :
+                res = 10
+        else:
             print("Comme un gros looser, il ne te reste plus qu'à te rendre au cimetière...")
             input("")
-            res=10
-    elif réponse not in "2,2,2,1,0.2,0.2,0.05" :
+            res = 10
+    elif réponse != solution_attendue:
         print("Tu as tord.")
         input("")
-        print("Il fallait écrire '2,2,2,1,0.2,0.2,0.05,0.01'")
+        print(f"Il fallait écrire '{solution_attendue}'")
         input("")
         print("Le pharmacien s'énerve et t'envoie apprendre à compter :)")
         input("")
         print("Comme un gros looser, il ne te reste plus qu'à te rendre au cimetière...")
         input("")
-        res=10
-    else :
+        res = 10
+    else:
         print("'Je te remercie ! Voici votre boite de Tukrevpa ! Bonne dernière journée !'")
         input("")
         print("'Aurevoir !'")
         input("")
         print("Attendez ? Pourquoi a-t-il dit cela ? Bref, cela n'a pas d'importance.. Hop les cachets sont avalés")
         input("")
-        if gameState["anti staminique"] == True :
+        if gameState["anti staminique"] == True:
             res = 1
             print("A peine arrivé sur le trottoir, tu sens ton coeur s'emballer et une douleur horrible dans la poitrine..")
             input("")
             print("TU FAIS UNE OVERDOSE !!")
             input("")
-            if gameState['jours'] > 0 :
+            if gameState['jours'] > 0:
                 ascii_dead()
                 ascii_remonter_temps()
-        else :
-            gameState['anti staminique']=True
-            poches_libres(gameState)
-            if poches_libres(gameState) in ("1","2") :
-                gameState['poches'][poches_libres(gameState)] = "anti-staminiques"
+        else:
+            gameState['anti staminique'] = True
+            place = poches_libres(gameState)
+            if place in ("1", "2"):
+                gameState['poches'][int(place) - 1] = "anti-staminiques"
                 afficher_poches(gameState)
             input("")
             print("Et en reprenant la route pour te rendre au cimetière, tu vois une barre de céréals sans doute laissée par ton père entre les sièges avants.")
             input("")
             print("La manger ? \n1) Oui \n2) Non")
-            choix : str = input("Choix : ")
-            choix = choix_invalide(choix,2)
-            if choix == "1" :
+            choix: str = input("Choix : ")
+            choix = choix_invalide(choix, 2)
+            if choix == "1":
                 print("Glups..")
                 input("")
                 print("'Miamm, ça fait un bien fou !'")
                 input("")
-                gameState['energie']+=30
+                gameState['energie'] += 30
                 print(f"Ta fatigue est à {gameState['fatigue']}% et ton énergie à {gameState['energie']}%")
                 input("")
                 print("Direction le cimetière !")
                 input("")
-                res=10
-            else :
+                res = 10
+            else:
                 print("Pas le temps ! Direction le cimetière !")
                 input("")
-                res=10
+                res = 10
     return res

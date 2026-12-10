@@ -51,7 +51,7 @@ def page1(gameState: dict) -> int:
                 print(f"Fatigue : {gameState['fatigue']}%\nEnergie : {gameState['energie']}%.")
                 input("")
             print("Maintenant :\n1--Tu te recouches 5 minutes, que cela va-t-il bien changer…")
-            time.sleep(2)
+            time.sleep(0.5)
             print("2--Tu voies que tu as 5 appels manqués de Papa sur ton pc. Depuis quand a-t-il décidé de prendre des nouvelles ? Tu le rappelles…")
 
             choix_2: str = input("Choix : ")
