@@ -41,20 +41,23 @@ def page5(gameState: dict) -> int:
                 gameState["poches"][0] = "une cuillère"
                 print(f"Votre poche gauche contient {gameState['poches'][0]}.")
                 input("")
-                print("Tu prends la route du travail..")
+                gameState["poches"][poches_libres-1]= "clés de voiture"
+                print("Tu prends tes clés de voiture et direction le travail..")
                 res = 8
             elif choix_continuer == "1" and place == 2:
                 gameState["poches"][1] = "une cuillère"
                 print(f"Votre poche droite contient {gameState['poches'][1]}.")
                 input("")
-                print("Tu prends la route du travail..")
+                gameState["poches"][poches_libres-1]= "clés de voiture"
+                print("Tu prends tes clés de voiture et direction le travail..")
                 res = 8
             elif choix_continuer == "2":
-                print("Tu prends la route du travail..")
+                print("Tu prends tes clés de voiture et direction le travail..")
                 res = 8
 
     elif choix == "2":
-        print("Tu prends la route du travail..")
+        gameState["poches"][poches_libres-1]= "clés de voiture"
+        print("Tu prends tes clés de voiture et direction le travail..")
         res = 9
 
     return res

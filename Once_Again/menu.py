@@ -8,6 +8,7 @@ def menu() -> dict:
     input("")
     nom: str = input("Rafraichissez moi la mémoire, vous êtes ? ")
     gameState: dict = {
+        "meuble_page18" : [],
         "anti staminique": False,
         "jours": 3,
         "tuto": True,
