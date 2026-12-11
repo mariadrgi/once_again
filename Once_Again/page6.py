@@ -48,6 +48,7 @@ def page6(gameState: dict) -> int:
     if trouve:
         res = 7
     else:
+        print("Téléphone vérouillé pour les 2 prochaines heures.")
         res = 11
 
     return res

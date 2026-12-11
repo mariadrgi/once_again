@@ -43,6 +43,7 @@ def page19(gameState: dict) -> int:
         print("Tu dégringoles à travers tous les barreaux qui t'arraches le dos.")
         input("")
         print("Pendant que tu t'étouffes dans ton sang, la colonne en morceaux et un barreau dans le poumon, tu te demandes qui peut vouloir ta mort comme cela..")
+        input("")
         res=1
         if gameState['jours'] > 0:
             ascii_dead()
