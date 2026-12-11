@@ -22,11 +22,33 @@ def page18(gameState: dict) -> int:
     choix : str = input("Choix : ")
     choix=choix_invalide(choix,3)
     if choix == "1" or choix == "2" :
-        contenu : int = int(choix)
-        gameState["meuble_page18"].append(gameState["poches"][0])
-        afficher_poches(gameState)
+        numéro_poche : int = int(choix)-1
+        gameState["meuble_page18"].append(gameState["poches"][numéro_poche])
         input("")
         print(f"Le meuble contient {gameState['meuble_page18']}.")
-        
+        input("")
+        afficher_poches(gameState)
+    else :
+        print("Espérons que tu ais de la place si tu veux récupérer un/des objet/s..")
+    input("")
+    print("Le silence est presque pesant..")
+    input("")
+    print("Il est soudain rompu par un léger grincement..")
+    input("")
+    print("Exactement le même grincement que celui que tu faisais dans le couloir à l'étage, en haut des escaliers, quand tu allais discrètement aux toilettes.")
+    input("")
+    print("Un frisson glaçant te parcours le dos..")
+    input("")
+    print("Veux-tu :" \
+    "\n1) monter les escaliers ?" \
+    "\n2) continuer d'avancer dans la maison, vers la cuisine ?")
+    choix : str = input("\nChoix : ")
+    choix = choix_invalide(choix,1)
+    if choix == "1" :
+        res = 20
+    elif choix == "2" :
+        res = 21
+    return res
+    
 
     
