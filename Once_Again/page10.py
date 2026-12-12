@@ -34,8 +34,8 @@ def page10(gameState: dict) -> int:
     print (" Tu te diriges vers l'entrée du cimetière, quand soudainement, le gardien te barre la route !" \
     "Gardien : Stop ! Le cimetière est fermé aujourd'hui. Je vous prie de bien vouloir faire demi tour. " \
     "Mince ! Mais, tu avais vraiment envie de passer rendre visite à ta mère..." \
-    "1) Tu obéis et te rends chez ton père. De toute manière, as-tu le choix maintenant?" \
-    "2) Tu refuses d'obtempérer et essayes de négocier l'entrée avec le gardien.")
+    "1) Tu obéis et te rends chez ton père. De toute manière, as-tu le choix maintenant ?" \
+    "2) Tu essayes de négocier l'entrée avec le gardien..")
 
     choix_2 : str = input("Choix >")
     choix_2 = choix_invalide(choix_2,2)

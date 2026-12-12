@@ -6,6 +6,7 @@ from ASCII.ascii_dead import ascii_dead
 from ASCII.ascii_remonter_temps import ascii_remonter_temps
 import time
 
+# Pharmacie
 
 def page12(gameState: dict) -> int:
     res: int = -2

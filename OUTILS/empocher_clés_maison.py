@@ -1,0 +1,34 @@
+from OUTILS.poches_libres import poches_libres  
+from OUTILS.choix_invalide import choix_invalide  
+from OUTILS.afficher_poches import afficher_poches
+
+def empocher_clés_maison (gameState : dict) :
+    poche_libre : int = poches_libres(gameState)
+    input("")
+    if poche_libre == 0 :
+        choix : str = ("Quel objet veux-tu lâcher pour empocher la clé ?" \
+        f"\n1) {gameState['poches'][0]}"
+        f"\n2) {gameState['poches'][1]}")
+        choix = choix_invalide(choix,2)
+        if choix == "1" and gameState["poches"][0] == "clés de voiture" :
+            print("Tu retournes laisser tes clés sur le contact !")
+            gameState["poches"][0] = "clés de la maison"
+            afficher_poches(gameState)
+        elif choix == "2" and gameState["poches"][1] == "clés de voiture" :
+            print("Tu retournes laisser tes clés sur le contact !")
+            gameState["poches"][1] = "clés de la maison"
+            afficher_poches(gameState)
+        elif choix == "1" and gameState["poches"][0] != "clés de voiture" :
+            print(f"Tu laisse tomber {gameState["poches"][0]} par terre.")
+            gameState["poches"][0] = "clés de la maison"
+            afficher_poches(gameState)
+        elif choix == "2" and gameState["poches"][1] != "clés de voiture" :
+            print(f"Tu laisse tomber {gameState["poches"][1]} par terre.")
+            gameState["poches"][1] = "clés de la maison"
+            afficher_poches(gameState)
+    elif poche_libre == 1 :
+        gameState["poches"][0] = "clés de la maison"
+        afficher_poches(gameState)
+    elif poche_libre == 2 :
+        gameState["poches"][1] = "clés de la maison"
+        afficher_poches(gameState)

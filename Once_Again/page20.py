@@ -44,7 +44,7 @@ def page20(gameState: dict) -> int:
         print(" 'Coucou fiston ! J'ai décidé de rentrer enfin !!" \
         "\n Hâte de te revoir !" \
         "\n Mais pour l'instant, je suis bloqué à l'aéroport !" \
-        "\n J'aurais vraiment besoin de ton aide ?'")
+        "\n J'aurais vraiment besoin de ton aide !'")
         input("")
         print("Mais comment lui dire que tu es en train de chasser un cambrioleur dans sa maison !")
         input("")
@@ -92,11 +92,4 @@ def page20(gameState: dict) -> int:
         if gameState['jours'] > 0:
             ascii_dead()
             ascii_remonter_temps()
-
-                
-
-
-
-
-        
-
+    return res
