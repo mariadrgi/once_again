@@ -10,7 +10,7 @@ def menu() -> dict:
     gameState: dict = {
         "meuble_page18" : [],
         "anti staminique": False,
-        "jours": 3,
+        "jours": 5,
         "tuto": True,
         "nom": nom,
         "fatigue": 70,

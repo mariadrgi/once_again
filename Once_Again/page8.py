@@ -1,4 +1,6 @@
 from OUTILS.choix_invalide import choix_invalide
+from OUTILS.poches_libres import poches_libres
+from OUTILS.afficher_poches import afficher_poches
 
 
 def page8(gameState: dict) -> int:
@@ -19,15 +21,23 @@ def page8(gameState: dict) -> int:
     if choix == "1":
         print(" Tu ouvres le mail mystérieux et ce message s'affiche : ")
         input("")
-        print(
-            " Comme on se retrouve enfin... Cela faisait si longtemps..."
-            "Avant toute chose, je préfère tout de même m'assurer que c'est bien toi qui lis ce message. "
-            "Par conséquent, il ne s'affichera que si tu arrives à trouver "
-            ""
-            "Sinon, il ne te concerne sûrement pas, ou alors tu m'auras fortement déçu..."
-        )
+        print("Tu crois que l'univers est en train de te punir par hasard." \
+            "Regarde autour de toi : le même café froid, le même trajet, la même fin."
+            "Tu oublies à chaque réveil, mais moi je compte chaque seconde."
+            "Ce jour-là, c'est toi qui as tout fait basculer."
+            "Tu as eu droit à des centaines de matins."
+            "Elle, elle n'a eu qu'une seule fin.")
 
-        reponse: str = ""  # à remplacer par la bonne réponse attendue
+        input("")
+        print("Trouve la réponse à cette énigme pour lire la suite du message. ")
+        input("")
+        print(" Je n'ai ni voix ni visage, mais j'accompagne chaque départ."
+                "Je ne suis pas un lieu, pourtant tout le monde finit par m'atteindre."
+                "Pour toi, je suis une porte qui se referme toujours trop tôt ;"
+                "pour elle, j'ai été un silence sans lendemain."
+                    "Qui suis-je ? ")
+
+        reponse: str = "la mort"  
         essais: int = 0
         trouve: bool = False
 
@@ -42,8 +52,8 @@ def page8(gameState: dict) -> int:
 
         if trouve:
             print(
-                "Bien joué! Je savais que je pouvais compter sur toi. "
-                "Laisse moi donc te donner un conseil d'ami : devrais te dépêcher d'aller vérifier que tout va bien chez ton père..."
+                "Tu as trouvé ! Qui l'aurait cru... Tu as toujours été si tête en l'air... "
+                "Tu devrais te dépêcher d'aller vérifier que tout va bien chez ton père..."
                 "N'oublie pas que pour entrer tu auras besoin de la clé, sous le pot de fleurs à l'entrée. "
                 "A très vite..."
             )
@@ -61,18 +71,26 @@ def page8(gameState: dict) -> int:
 
             if choix_2 == "1":
                 res = 11
-                print(
-                    " Tu te connais; tu as toujours été un peu tête en l'air..."
-                    f"Vos poches : Poche 1 --> {gameState['poches'][0]} et Poche 2 --> {gameState['poches'][1]}"
-                    "Peut -être serait -il judicieux de noter l'emplacement de la clé pour ne pas oublier ??"
-                    "1) Oui"
+                print(" Tu te connais; tu vas oublier l'emplacement de la clé")
+                input("")
+               
+                print("Peut -être serait -il judicieux de noter l'emplacement de la clé pour ne pas oublier ??")
+                input("")
+                print("1) Oui"
                     "2) Non"
                 )
                 choix_3: str = input(" Choix > ")
                 choix_3 = choix_invalide(choix_3, 2)
                 if choix_3 == "1":
-                    gameState["poches"][1] = "vos notes"
-                    # coder avec fct empocher
+                    poches_libres()
+                    afficher_poches()
+                    print("ajouter la note dans votre poche gauche? "
+                    "1)Oui"
+                    "2)Non ")
+                    choix_4 : str = input ("Choix >")
+                    choix_invalide(choix_4, 2)
+                    if choix_4 =="1" :
+                        gameState['poches'][1]= "note"
             elif choix_2 == "2":
                 res = 16
 

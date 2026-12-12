@@ -38,9 +38,9 @@ def jeu_ttt(tictactoe : list )-> list :
 
 # if i same et y diff et "X " ou "O" -> victoire 
 
-
-def is_done(tictactoe : list, state :int  ) -> bool :
-    state = 0 
+state :int =0
+def is_done(tictactoe : list ) -> bool :
+    
     tours : int = 0
     win: bool =False 
     gagnant : str = ""
@@ -82,12 +82,13 @@ def is_done(tictactoe : list, state :int  ) -> bool :
             win = False 
             tours = 0
         elif choix == "2":
+            state =1
             win = True 
             print ("Dommage ! Tu n'auras donc pas accès au cimetière...")
     return win
 
 
-def jouer_a_ttt(tictactoe : list)-> None :
+def jouer_a_ttt(tictactoe : list, state :int)-> None :
     affichage(tictactoe)
     while not is_done(tictactoe):
         jeu_ttt(tictactoe)
