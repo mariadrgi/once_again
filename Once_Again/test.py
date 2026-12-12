@@ -1,66 +1,48 @@
-from ASCII.ascii_gameover import ascii_gameover
-from OUTILS.choix_invalide import choix_invalide
-from Once_Again.menu import menu
-def page1(gameState: dict) -> int:
-    
-    res: int = -2  # par défaut : cas non prévu
-    
-    if gameState["tuto"] == True:
-        print("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment...")
-        input("")
-        print(f"Fatigue : {gameState['fatigue']}%\nEnergie : {gameState['energie']}%.")
-        input("")
-        print("\nSur votre table de chevet, des cachets : \n\n1) bleus \n2) verts \nL'un est vos vitamines et l'autre est votre dernier cachet d'anti-staminiques.")
-        
-        choix: str = input("\nChoix : ")
-        choix_invalide(choix, 2)
-        
-        print("Vous en verrez les effets dans quelques minutes... \n\nVoulez vous : \n\n1) aller au travail coûte que coûte ? \n2) chercher un truc à manger ?")
+import random
+import time
 
-        choix_2: str = input("\nChoix : ")
-        choix_invalide(choix_2, 2)
-        if choix_2 == "1":
-            res = 3
-            gameState["tuto"] = False
-        elif choix_2 == "2":
-            res = 4
-            gameState["tuto"] = False
-    
-    else:
-        if gameState["jours"] != 0:
-            gameState["jours"] -= 1
-            print("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment")
-            input("")
-            print("Tu as surement fait un mauvais rêve... Que fais-tu ?")
-            input("")
-            print("Sur ta table de chevet, des cachets, 1) ton anti-staminique et 2) tes vitamines \nL'un réduit votre fatigue et l'autre est votre dernier cachet contyre t'es alergies..")
 
-            choix: str = input("Choix : ")
-            choix_invalide(choix, 2)
-            if choix == "1":
-                print("Maladroit comme vous êtes, vous le faite tomber sous votre lit !!!")
-                input("")
-                print(f"Fatigue --> {gameState['fatigue']}%")
-                input("")
-            if choix == "2":
-                gameState['fatigue'] -= 20
-                print(f"Fatigue --> {gameState['fatigue']}%")
-                input("")
-            print("Maintenant :\n1--Tu te recouches 5 minutes, que cela va-t-il bien changer…")
-            input("")
-            print("2--Tu voies que tu as 5 appels manqués de Papa sur ton pc. Depuis quand a-t-il décidé de prendre des nouvelles ? Tu le rappelles…")
-        
-            choix_2: str = input("Choix : ")
+def mini_jeu_serrure():
+    print("\n--- MINI-JEU : OUVRE LE TIROIR ! ---")
+    print("Aligne la clé (C) sur la serrure ([S]) !")
+    print("Commandes : 'q' (gauche), 'd' (droite), puis ENTRÉE.")
 
-            if choix_2 == "1":
-                res = 5
-            elif choix_2 == "2":
-                res = 6
-            else: 
-                res = 1
-                print("Choix invalide")
+    serrure = 5  # La serrure est au milieu (position 5)
+    cle = random.choice([1, 2, 8, 9])  # La clé démarre sur un côté
+    essais = 8  # Tu as 8 mouvements avant que le bruit ne se rapproche
+
+    while essais > 0:
+        # 1. On dessine la ligne de 0 à 10 dans le terminal
+        ligne = ["."] * 11
+        ligne[serrure] = "[S]"
+        ligne[cle] = "C"
+        print("\n" + " ".join(ligne))
+        print(f"Essais restants : {essais}")
+
+        # 2. On vérifie si la clé est dans la serrure
+        if cle == serrure:
+            print("\nCLIC !! La clé tourne dans la serrure !")
+            return True
+
+        # 3. Le joueur choisit un mouvement
+        choix = input("Action (q = gauche / d = droite) : ").lower()
+        if choix == "q":
+            cle -= 1
+        elif choix == "d":
+            cle += 1
         else:
-            ascii_gameover()
-            
-    return res
-page1(menu)
+            print("Tu paniques et appuies sur la mauvaise touche !")
+
+        # 4. Effet "main qui tremble" (décalage aléatoire de -1, 0 ou +1)
+        tremblement = random.choice([-1, 0, 0, 1])
+        cle += tremblement
+        if tremblement != 0:
+            print("*Ta main tremble et fait dévier la clé...*")
+
+        # On empêche la clé de sortir des limites (0 à 10)
+        cle = max(0, min(10, cle))
+        essais -= 1
+
+    # Si la boucle se termine sans succès
+    return False
+mini_jeu_serrure()

@@ -1,6 +1,9 @@
 from OUTILS.choix_invalide import choix_invalide
 from OUTILS.afficher_poches import afficher_poches
 from ASCII.ascii_parchemin_manuscrit import ascii_parchemin_manuscrit
+
+# Devant le maison du père
+
 def page11(gameState: dict) -> int:
     res: int = -2     
     print("Tu es arivé devant la maison de ton père..")

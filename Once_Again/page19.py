@@ -2,6 +2,9 @@ from OUTILS.choix_invalide import choix_invalide
 from ASCII.ascii_horloge_aprem import ascii_horloge
 from ASCII.ascii_dead import ascii_dead
 from ASCII.ascii_remonter_temps import ascii_remonter_temps
+
+
+
 def page19(gameState: dict) -> int:
     res: int = -2     
     ascii_horloge()
@@ -43,6 +46,7 @@ def page19(gameState: dict) -> int:
         print("Tu dégringoles à travers tous les barreaux qui t'arraches le dos.")
         input("")
         print("Pendant que tu t'étouffes dans ton sang, la colonne en morceaux et un barreau dans le poumon, tu te demandes qui peut vouloir ta mort comme cela..")
+        input("")
         res=1
         if gameState['jours'] > 0:
             ascii_dead()

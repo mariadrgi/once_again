@@ -71,12 +71,20 @@ def page8(gameState: dict) -> int:
 
             if choix_2 == "1":
                 res = 11
+<<<<<<< HEAD
                 print(" Tu te connais; tu vas oublier l'emplacement de la clé")
                 input("")
                
                 print("Peut -être serait -il judicieux de noter l'emplacement de la clé pour ne pas oublier ??")
                 input("")
                 print("1) Oui"
+=======
+                print(
+                    " Tu te connais; tu as toujours été un peu tête en l'air..."
+                    f"Vos poches : Poche 1 --> {gameState['poches'][0]} et Poche 2 --> {gameState['poches'][1]}"
+                    "Peut-être serait -il judicieux de noter l'emplacement de la clé pour ne pas oublier ??"
+                    "1) Oui"
+>>>>>>> 502169292d166aa85c4a4517d818801359269133
                     "2) Non"
                 )
                 choix_3: str = input(" Choix > ")
@@ -95,7 +103,7 @@ def page8(gameState: dict) -> int:
                 res = 16
 
         else:
-            print("Bon, c'était vraiment une perte de temps... Je peux enfin manger tranquillement!")
+            print("Bon, c'était vraiment une perte de temps... Je peux enfin manger tranquillement !")
             res = 13
 
     elif choix == "2":

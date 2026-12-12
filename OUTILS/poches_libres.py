@@ -20,4 +20,7 @@ def poches_libres(gameState: dict) -> int:
     else :
         print("Tu as de la place pour cette objet dans la poche gauche !")
     return res
+# 0 = aucune poche de libre
+# 1 = au moins la poche gauche de libre 
+# 2 = au moins la poche droite de libre
    
