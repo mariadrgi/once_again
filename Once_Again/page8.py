@@ -64,7 +64,7 @@ def page8(gameState: dict) -> int:
                 print(
                     " Tu te connais; tu as toujours été un peu tête en l'air..."
                     f"Vos poches : Poche 1 --> {gameState['poches'][0]} et Poche 2 --> {gameState['poches'][1]}"
-                    "Peut -être serait -il judicieux de noter l'emplacement de la clé pour ne pas oublier ??"
+                    "Peut-être serait -il judicieux de noter l'emplacement de la clé pour ne pas oublier ??"
                     "1) Oui"
                     "2) Non"
                 )
@@ -77,7 +77,7 @@ def page8(gameState: dict) -> int:
                 res = 16
 
         else:
-            print("Bon, c'était vraiment une perte de temps... Je peux enfin manger tranquillement!")
+            print("Bon, c'était vraiment une perte de temps... Je peux enfin manger tranquillement !")
             res = 13
 
     elif choix == "2":

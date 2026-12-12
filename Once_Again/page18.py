@@ -3,6 +3,9 @@ from OUTILS.afficher_poches import afficher_poches
 from ASCII.ascii_horloge_aprem import ascii_horloge
 from ASCII.ascii_dead import ascii_dead
 from ASCII.ascii_remonter_temps import ascii_remonter_temps
+
+# Entrée de la maison
+
 def page18(gameState: dict) -> int:
     res: int = -2   
     print("Tu entres et directement l'odeur de ton enfance te rempli les poumons.")

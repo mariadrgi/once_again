@@ -5,7 +5,7 @@ import time
 
 # Chasse à l'homme à l'étage
 
-def page19(gameState: dict) -> int:
+def page20(gameState: dict) -> int:
     res: int = -2    
     print("Tu commences ton ascension prudemment.")
     input("")
