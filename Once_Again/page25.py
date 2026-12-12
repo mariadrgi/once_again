@@ -7,5 +7,9 @@ import random
 
 def page25(gameState: dict) -> int:
     res: int = -2
+    print("Tu arrives transpirant après avoir passé tout le trajet à observer le comportement de chaque véhicule..")
+    input("")
+    print("Tu dois trouver une place de parking parmis toutes les allées du gigantesque parking..")
+    
     
 

@@ -48,6 +48,7 @@ def page22(gameState: dict) -> int:
         print("Quelqu'un en a décidément après toi !")
         input("")
         print("Tu enfonces ton pied droit direction l'aéroport !")
+        input("")
         res = 25
     return res
 
