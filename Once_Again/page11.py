@@ -19,7 +19,7 @@ def page11(gameState: dict) -> int:
     if choix == "1" :
         afficher_poches(gameState)
         input("")
-        if gameState["poches"][0] or gameState["poches"][1] == "vos notes" :
+        if gameState["poches"][0] or gameState["poches"][1] == "note" :
             print("Haaa mais oui !")
             input("")
             ascii_parchemin_manuscrit()
