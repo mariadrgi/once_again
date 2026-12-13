@@ -24,15 +24,15 @@ def page10(gameState: dict) -> int:
 
         choix_1 : str = input("Choix >")
         choix_1 = choix_invalide(choix_1,2)
-        if choix_1 == "1" :
+        if choix_1 == 1 :
             afficher_poches()
             poches_libres()
             
             chdg : str =input("Ajouter les fleurs dans la poche gauche(1) ou droite(2) ? ")
             choix_invalide(chdg, 2)
-            if chdg == "1":
+            if chdg == 1:
                 gameState['poches'][1]-1 == "fleurs"
-            elif chdg =="2":
+            elif chdg ==2:
                 gameState['poches'][2]-1 =="fleurs"
  
     print (" Tu te diriges vers l'entrée du cimetière, quand soudainement, le gardien te barre la route !")
@@ -45,18 +45,19 @@ def page10(gameState: dict) -> int:
 
     choix_2 : str = input("Choix >")
     choix_2 = choix_invalide(choix_2,2)
-    if choix_2 == "1":
+    if choix_2 == 1:
         res = 11
 
-    elif choix_2 == "2" :
+    elif choix_2 == 2 :
         print (" Tu tentes de discuter avec le gardien pour qu'il te laisse entrer, et il te propose alors cet accord :" \
         "Gardien : Soit, c'est bien pour votre défunte maman que je vais vous aider... A condition que vous me battiez au morpion!")
         input("")
+        
         jouer_a_ttt()
-        if jouer_a_ttt(state=2) :
+        if jouer_a_ttt(etat=2) :
             print ("Bravo ! Tu pénètres maintenant dans le cimetière suite à cette brillante victoire.")
             res=15
-        elif jouer_a_ttt(state= 1) :
+        elif jouer_a_ttt(etat= 1) :
             print ("Dommage, tu dois rebrousser chemin...")
             input("")
             print("Tu files donc directement chez ton père.")

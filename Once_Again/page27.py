@@ -52,7 +52,7 @@ def page27(gameState: dict) -> int:
     input("")
     print("L'effroi s'enpare de toi en un instant, ton corps est figé.")
     input("")
-    print("Devant toi un septuagénaire avec un corde autour du coup se tient debout sur un tabouret fébrile.")
+    print("Devant toi un septuagénaire avec une corde autour du coup se tient debout sur un tabouret fébrile.")
     input("")
     print("Le visage t'es très familier..")
     input("")

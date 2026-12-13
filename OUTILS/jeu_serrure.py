@@ -36,3 +36,4 @@ def jeu_serrure () -> bool :
         input("")
         print("Tu essais de faire volte face mais tout devient noir en 1 seconde..")
     return succès
+

@@ -1,5 +1,9 @@
 
+# fait à la main et aide de l'ia pour coder le redémarrage du jeu en cas d'égalité
+
+from choix_invalide import choix_invalide
 tictactoe : list = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+etat: list = [0]
 def affichage(tictactoe : list)-> None :
     for l in range (len(tictactoe)) :
         for c in range(len(tictactoe[l])):
@@ -18,6 +22,9 @@ def affichage(tictactoe : list)-> None :
 import random
 def jeu_ttt(tictactoe : list )-> list :
     i = int(input ("jouer la case n°... "))
+    while i < 1 or i > 9 or tictactoe[(i - 1) // 3][(i - 1) % 3] in ("X", "O"):
+        print("Case invalide ou déjà prise.")
+        i = int(input("jouer la case n°... "))
     ligne = (i-1)//3
     col = (i-1)%3
     tictactoe[ligne][col]= "O"
@@ -38,57 +45,68 @@ def jeu_ttt(tictactoe : list )-> list :
 
 # if i same et y diff et "X " ou "O" -> victoire 
 
-state :int =0
+
 def is_done(tictactoe : list ) -> bool :
-    
-    tours : int = 0
+    cases_vides : int = 0
     win: bool =False 
     gagnant : str = ""
-    while tours < 9 :
-        for l in range (len(tictactoe)):
-            if tictactoe[l][0]== tictactoe[l][1]== tictactoe[l][2]  :     
-                gagnant = tictactoe[l][0]   
-                    
-        for c in range (len(tictactoe)):
-            if tictactoe[0][c]== tictactoe[1][c]== tictactoe[2][c]  :
+   
+    for l in range (len(tictactoe)):
+        if tictactoe[l][0]== tictactoe[l][1]== tictactoe[l][2]  :     
+            gagnant = tictactoe[l][0]   
                 
-                gagnant= tictactoe[0][c]
-                
+    for c in range (len(tictactoe)):
+        if tictactoe[0][c]== tictactoe[1][c]== tictactoe[2][c]  :
+            
+            gagnant= tictactoe[0][c]
+            
 
-        if tictactoe[0][0]== tictactoe[1][1]== tictactoe[2][2]  :
-            
-            gagnant = tictactoe[0][0]
-            
-        elif tictactoe[0][2]== tictactoe[1][1]== tictactoe[2][0]  :
-            
-            gagnant = tictactoe[0][2]
+    if tictactoe[0][0]== tictactoe[1][1]== tictactoe[2][2]  :
+        
+        gagnant = tictactoe[0][0]
+        
+    elif tictactoe[0][2]== tictactoe[1][1]== tictactoe[2][0]  :
+        
+        gagnant = tictactoe[0][2]
 
+    for l in range(3):
+        for c in range(3):
+            if tictactoe[l][c] not in ("X", "O"):
+                cases_vides = cases_vides + 1
     
     if gagnant == "X":
-        state =1 
+        etat[0] = 1
         print ("perdu")
         win = True 
 
     elif gagnant == "O":
-        state =2 
+        etat[0] = 2
         print ("gagné")
         win = True 
+    
+  
 
-    else :
+    elif cases_vides ==0:
         
         print ( "Ex aeco ! tu veux : \n" "1 :rejouer \n"  "2: abandonner lâchement ?")
         choix : str =input("Choix >")
+        choix_invalide(choix, 2)
         if choix == "1":
             win = False 
-            tours = 0
+            compteur: int = 1
+            for l in range(3):
+                for c in range(3):
+                    tictactoe[l][c] = compteur
+                    compteur = compteur + 1
+            affichage(tictactoe)
         elif choix == "2":
-            state =1
+            etat[0] = 1
             win = True 
             print ("Dommage ! Tu n'auras donc pas accès au cimetière...")
     return win
 
 
-def jouer_a_ttt(tictactoe : list, state :int)-> None :
+def jouer_a_ttt(tictactoe : list, etat :list)-> None :
     affichage(tictactoe)
     while not is_done(tictactoe):
         jeu_ttt(tictactoe)
@@ -96,6 +114,6 @@ def jouer_a_ttt(tictactoe : list, state :int)-> None :
     return is_done
     
 
-jouer_a_ttt(tictactoe)
+
 
        

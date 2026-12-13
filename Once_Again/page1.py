@@ -3,7 +3,8 @@ import time
 
 
 def page1(gameState: dict) -> int:
-    res: int = -2  # par défaut : cas non prévu
+    res: int = -2 # par défaut : cas non prévu
+    
 
     if gameState["tuto"] == True:
         print("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment...")
@@ -64,5 +65,5 @@ def page1(gameState: dict) -> int:
                 res = 6
         else:
             res = -1
-
+    
     return res

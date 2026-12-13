@@ -29,7 +29,8 @@ def page8(gameState: dict) -> int:
             "Elle, elle n'a eu qu'une seule fin.")
 
         input("")
-        print("Trouve la réponse à cette énigme pour lire la suite du message. ")
+        print("Trouve la réponse à cette énigme pour lire la suite du message. " \
+        "Tu n'as que 3 essais.")
         input("")
         print(" Je n'ai ni voix ni visage, mais j'accompagne chaque départ."
                 "Je ne suis pas un lieu, pourtant tout le monde finit par m'atteindre."
