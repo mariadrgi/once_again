@@ -1,5 +1,5 @@
 import time
-def chronomètre (sec : int) -> str: 
+def chronomètre (sec : int) -> None: 
     for i in range(sec, 0, -1):
         temps : str = str(i)
         réaffichage_chrono : str = f"Temps restant --> {temps}s"

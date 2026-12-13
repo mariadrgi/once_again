@@ -2,7 +2,7 @@ from OUTILS.poches_libres import poches_libres
 from OUTILS.choix_invalide import choix_invalide  
 from OUTILS.afficher_poches import afficher_poches
 
-def empocher_clés_maison (gameState : dict) :
+def empocher_clés_maison (gameState : dict) -> None :
     poche_libre : int = poches_libres(gameState)
     input("")
     if poche_libre == 0 :

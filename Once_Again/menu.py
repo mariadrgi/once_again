@@ -15,7 +15,8 @@ def menu() -> dict:
         "nom": nom,
         "fatigue": 70,
         "poches": ["vide", "vide"],
-        "energie": 50
+        "energie": 50,
+        "page6" : False
         }
     print(f"A présent {nom}, vous êtes le seul maître de votre destin, \nVous avez deux poches, elles sont vides.\n")
     return gameState

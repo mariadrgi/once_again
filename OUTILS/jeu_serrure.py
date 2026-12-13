@@ -1,5 +1,7 @@
 import random
 
+# Fais à la main mais aide de l'IA pour régler des soucis d'affichage.
+
 def jeu_serrure () -> bool :
     clé : int = random.choice([1,2,3,12,13,14])
     serrure : int = 7

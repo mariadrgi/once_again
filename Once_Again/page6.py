@@ -3,6 +3,7 @@ def page6(gameState: dict) -> int:
     essais: int = 0
     secret: str = "2121"
     trouve: bool = False
+    gameState["page6"] = True
 
     print(" Les 5 appels manqués te préoccupent énormément...")
     input("")

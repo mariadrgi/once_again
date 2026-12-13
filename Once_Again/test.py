@@ -1,70 +1,41 @@
-print("Ton père n'est pas là et cela est normal, mais tu as bien entendu un bruit à l'étage..")
+import random
+import time
+
+print("Choisis ta voie : gauche ('q') ou doite ('d'), puis ENTRÉE. Il va falloir être rapide et te fier à ton ouïe !")
+print("Evite chaque voiture !")
 input("")
-print("Et cela te glace le sang..")
+print("Prêt.e ???")
 input("")
-print("Tu n'as pas de visuel sur l'entrée, dont le bas des escaliers..")
-input("")
-print("Soudain tu entends un bruit dans cette direction !!")
-input("")
-print("Tu cherches de quoi te défendre donc tu ouvres le tiroià couverts..")
-input("")
-print("Mais ! Il ne veux pas s'ouvrir !")
-input("")
-print("Tu souviens que la clé se trouve au dessus du meuble !")
-input("")
-print("Tu la saisis et essai de la faire rentrer dans la petite serrure..")
-input("")
-print("Mais avec la panique ta main tremble !!")
-tiroir_ouvert : bool = jeu_serrure()
-if tiroir_ouvert :
-    input("")
-    print("Tu te saisis d'un couteau et hurle :")
-    input("")
-    print(" 'JE SUIS ARMÉ !!'")
-    input("")
-    print("Tu entends alors la porte de l'entrée claquer !")
-    input("")
-    print("Tu cours par peur que l'intru t'ai enfermé.e !!")
-    input("")
-    if "clés de la maison" in gameState["meuble_entréé"] :
-        print("NOOOONNN !!")
-        input("")
-        print("Tu en entends le cliquetis de la serrure et te voilà bloqué.e à l'intérieur !!")
-        input("")
-        print("Dans la panique tu cherches par tous les moyens une possibilité de t'échapper !")
-        input("")
-        print("Tu te souviens de l'échelle posée derrière la maison devant une fenêtre qui ne ferme plus depuis que tu es petit !!")
-        input("")
-        print("Ton père disait que c'était pour se laisser une issue de secours en cas d'incendie !")
-        input("")
-        print("Tu fonce à l'étage et..")
-        input("")
-        print("Miracle !!")
-        input("")
-        print("L'échelle est bien là !")
-        res = 24
-    else :
-        print(f"Tu récupères en vitesse {gameState['meuble_entréé'][1]} et sors par la porte d'entrée avec ton couteau à la main !")
-        input("")
-        print("Personne.")
-        input("")
-        print("C'en est presque paranormal !")
-        input("")
-        print("Soudain, ton téléphone vibre : un message !")
-        input("")
-        print(" 'Coucou fiston ! J'ai décidé de rentrer enfin !!" \
-                "\n Hâte de te revoir !" \
-                "\n Mais pour l'instant, je suis bloqué à l'aéroport !" \
-                "\n J'aurais vraiment besoin de ton aide !'")
-        input("")
-        print("Tu te dépêche de monter dans ta voiture !")
-        if "clés de voiture" in gameState["meuble_entréé"][1] :
-            print("Tu enfonces les clés dans le contact, démarres et fonces vers l'aéroport tout raconter à ton père que tu n'as pas vu depuis si longtemps ..")
-        else :
-            print("Les clés étant restées sur le contact, tu n'as plus qu'à les tourner et foncer vers l'aéroport tout raconter à ton père que tu n'as pas vu depuis si longtemps ..")
-        res = 22
-elif not tiroir_ouvert :
-    res = 1
-    if gameState['jours'] > 0:
-        ascii_dead()
-        ascii_remonter_temps()
+km_a_survivre = 5
+km = 1
+mort = False
+while km <= km_a_survivre and not mort:
+    time.sleep(3)
+    voie_voiture = random.choice(["g","d"])
+    mort = False
+    if voie_voiture == "g" :
+        voie_voiture_texte : str = "GAUCHE" 
+    elif voie_voiture == "d" :
+        voie_voiture_texte : str = "DROITE"
+    print(f"\nTu entends une voiture arriver à {voie_voiture_texte} !")
+    debut = time.time()
+    choix = input(f"\nkm {km}/{km_a_survivre} : Quelle voie choisis-tu (q / d) ? ")
+    duree = time.time() - debut
+
+    if duree > 3 and voie_voiture != choix :
+        print(f"Trop lent ! Tu as mis {duree} secondes (+ que 3 sec) pour réagir. Mais heureusement pour toi, la voiture était du bon côté !")
+    elif duree > 3 and voie_voiture == choix :
+        print(f"Tu es trop lent !! (CRISSSEMENT DE PNEUS) La voiture te percute de plein fouet !")
+        mort = True
+    elif duree < 3 and voie_voiture != choix :
+        print(f"Tu as été rapide ! Tu as mis {duree} secondes pour réagir. La voiture passe à côté de toi !")
+    elif duree < 3 and voie_voiture == choix :
+        print(f"Tu es un suicidaire rapide ! Tu as mis {duree} secondes pour te jeter sous la voiture !")
+        mort = True
+
+    km = km + 1
+if not mort :
+    print("\nTu arrives enfin dans la fôret !")
+    res = 27
+elif mort :
+    print("tu as perdu")

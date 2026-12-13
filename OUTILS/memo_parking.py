@@ -1,9 +1,9 @@
 import random
-import time
+from OUTILS.chronomètre import chronomètre
 
 # Mini-jeu entièrement codé à la main (sans IA) en s'inspirant de la fonction jeu_tt dans le fichier tictactoe.py, notemment pour l'affichage des liste..
 
-def memo_parking () -> None :
+def memo_parking () -> int :
     abscisses : list = ["A","B","C","D","E","F","G","H","I","J"]
     ordonnées : list = ["1","2","3","4","5","6","7","8","9","10"]
     première_rangée : list = [" X"] *10
@@ -43,13 +43,16 @@ def memo_parking () -> None :
             print()
     coordonnées_place : list = [(abscisses[abscisse_random]), ordonnée_place]
     print()
-    time.sleep(4)
+    chronomètre(4)
     print("\n" * 1000)
     print("As-tu vu la place de parking ??")
     choix_abscisse : str = input("Entre l'abscisse de la place : ")
     choix_ordonnée : str = input("Entre l'ordonnée de la place : ")
     if choix_abscisse == coordonnées_place[0] and choix_ordonnée == coordonnées_place[1] :
         print("Bien joué !! Tu te gares enfin !")
+        succès : int = 1 
     else : 
         print("Ouvres tes yeux la prochaine fois, quelqu'un s'est garé dans la seul place disponible !!")
+        succès : int = 0
+    return succès
 

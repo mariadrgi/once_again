@@ -34,6 +34,8 @@ def page1(gameState: dict) -> int:
             gameState["anti staminique"] = False
             gameState["poches"][0] = "vide"
             gameState["poches"][1] = "vide"
+            gameState["meuble_entrée"] = "vide"
+            gameState["page6"] = False
             print("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment..")
             input("")
             print("Tu as surement fait un mauvais rêve..")
