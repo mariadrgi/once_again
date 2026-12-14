@@ -1,21 +1,15 @@
 from OUTILS.choix_invalide import choix_invalide
-from OUTILS.input import input
 from OUTILS.poches_libres import poches_libres
 from OUTILS.afficher_poches import afficher_poches
 
 
 def page7(gameState: dict) -> int:
     res: int = -2  # par défaut : cas non prévu
-    print("Tu as pu dévérouiller ton téléphone ! ")
-    input("")
-    print("Tu tentes désespérément de rappeler ton père, mais il ne décroche pas.")
-    input("")
-    print ("Tu tombes cependant sur un message qu'il t'a laissé sur ton répondeur:")
-    input("")
-    print(f" ' Bonjour {gameState['nom']}, j'espère que tu vas bien...' ")
-    input("")
-    print(" ' Cela fait si longtemps que nous ne nous sommes pas parlés...'")
-    input("")
+    input("Tu as pu dévérouiller ton téléphone ! ")
+    input("Tu tentes désespérément de rappeler ton père, mais il ne décroche pas.")
+    input("Tu tombes cependant sur un message qu'il t'a laissé sur ton répondeur:")
+    input(f" ' Bonjour {gameState['nom']}, j'espère que tu vas bien...' ")
+    input(" ' Cela fait si longtemps que nous ne nous sommes pas parlés...'")
     input(" ' Mais je vois que tu ne me réponds pas, ce n'est pas grave, je ne dois pas te manquer.")
     input("'J'ose au moins espérer que ta pauvre mère te manque...'")
     input(" 'Enfin bref, j'ai un service à te demander : '")
@@ -39,7 +33,7 @@ def page7(gameState: dict) -> int:
   +-------------------------+
     (O)               (O)
 """)
-
-input(" Les fils ont été sectionnés !!! Comment est-ce possible???")
-input(" Bon, peu importe... Tu tentes de les reconnecter. Pour cela, relie le bout d'un fil à l'autre morceau correspondant.")
-input( " A toi de jouer ! Mais attention, tu n'as que 3 essais, sinon le risque que le moteur prennes feu est très élevé... Bon courage!")
+    input(" Les fils ont été sectionnés !!! Comment est-ce possible???")
+    input(" Bon, peu importe... Tu tentes de les reconnecter. Pour cela, relie le bout d'un fil à l'autre morceau correspondant.")
+    input(" A toi de jouer ! Mais attention, tu n'as que 3 essais, sinon le risque que le moteur prennes feu est très élevé... Bon courage!")
+    return res

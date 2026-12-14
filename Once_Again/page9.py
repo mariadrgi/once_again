@@ -18,7 +18,7 @@ def page9(gameState: dict) -> int:
     time.sleep(2)
     print(f"Fatigue --> {gameState['fatigue']}%\nEnergie --> {gameState['energie']}%")
 
-    choix = input("Choix : ")
+    choix: str = input("Choix : ")
     choix = choix_invalide(choix, 3)
 
     while choix not in ("1", "2"):
@@ -27,51 +27,37 @@ def page9(gameState: dict) -> int:
         choix = choix_invalide(choix, 3)
 
     if choix == "1":
-        if gameState['fatigue'] > 40:
-            print("Tu te rends au Caribou City")
-            input("")
-            print("Tu te sens que tu as du mal à te concentrer.\nTu aurais peut être dû prendre tes vitamines ce matin..")
-            input("")
-            print("Ces sushis ont l'air vraiment bons !!")
-            input("")
-            print("Tu passes à la caisse et ne perds pas plus de temps !")
-            input("")
-            print("Miaaaammmm !")
-            input("")
-            print("Tu sens ta gorge gonfler, l'air commence à te manquer... ")
-            input("")
+        if gameState["fatigue"] > 40:
+            input("Tu te rends au Caribou City")
+            input("Tu te sens que tu as du mal à te concentrer.\nTu aurais peut être dû prendre tes vitamines ce matin..")
+            input("Ces sushis ont l'air vraiment bons !!")
+            input("Tu passes à la caisse et ne perds pas plus de temps !")
+            input("Miaaaammmm !")
+            input("Tu sens ta gorge gonfler, l'air commence à te manquer... ")
             res = 1
-            if gameState['jours'] > 0:
+            if gameState["jours"] > 0:
                 ascii_dead()
                 ascii_remonter_temps()
         else:
-            print("Tu te rends au Caribou City")
-            input("")
-            print("Tu te sens en forme ! Tu as bien fait de prendre tes vitamines !")
-            input("")
+            input("Tu te rends au Caribou City")
+            input("Tu te sens en forme ! Tu as bien fait de prendre tes vitamines !")
             print("Tu arrives au rayon des sandwichs et tu hésites entre deux sandwichs poulets crudités:\n1) l'un avec des noix et donc plus de calories\n2) l'autre sans")
-            choix: str = input("Choix : ")
+            choix = input("Choix : ")
             choix = choix_invalide(choix, 2)
             if choix == "1":
-                print("Tu passes à la caisse et ne perds pas plus de temps !")
-                input("")
-                print("Miaaaammmm !")
-                input("")
-                print("Tu sens ta gorge gonfler et tu manques d'air..")
+                input("Tu passes à la caisse et ne perds pas plus de temps !")
+                input("Miaaaammmm !")
+                input("Tu sens ta gorge gonfler et tu manques d'air..")
                 res = 1
-                if gameState['jours'] > 0:
+                if gameState["jours"] > 0:
                     ascii_dead()
                     ascii_remonter_temps()
             elif choix == "2":
-                print("Tu passes à la caisse et ne perds pas plus de temps !")
-                input("")
-                print("Miaaaammmm !")
-                input("")
-                gameState['energie'] += 20
-                print(f"Ça fait du bien !!\nEnergie --> {gameState['energie']}%")
-                input("")
-                print("Rendons nous maintenant au cimetière...")
-                input("")
+                input("Tu passes à la caisse et ne perds pas plus de temps !")
+                input("Miaaaammmm !")
+                gameState["energie"] += 20
+                input(f"Ça fait du bien !!\nEnergie --> {gameState['energie']}%")
+                input("Rendons nous maintenant au cimetière...")
                 res = 10
     elif choix == "2":
         res = 12

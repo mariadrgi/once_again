@@ -5,15 +5,13 @@ from OUTILS.afficher_poches import afficher_poches
 
 def page5(gameState: dict) -> int:
     res: int = -2  # par défaut : cas non prévu
-    print(
+    input(
         "Tu dors profondément... Tu es soudainement pris d'un malaise profond..."
         "Tu te jettes sur ton réveil :"
     )
-    input("")
-    print("7h07 !!!!!!")
-    input("")
+    input("7h07 !!!!!!")
 
-    ancienne_fatigue = gameState["fatigue"]
+    ancienne_fatigue: int = gameState["fatigue"]
     gameState["fatigue"] -= 10
     print(
         "Tu soupires... Tu te lèves et... ''hhhaaa'' Tu te sens beaucoup mieux !!!",
@@ -25,11 +23,9 @@ def page5(gameState: dict) -> int:
     choix = choix_invalide(choix, 2)
 
     if choix == "1":
-        print(
-            "Tu dois donc emporter une cuillère dans ta poche..",)
-        input("")
+        input("Tu dois donc emporter une cuillère dans ta poche..")
         afficher_poches(gameState)
-        place = poches_libres(gameState)
+        place: int = poches_libres(gameState)
 
         if place != 0:
             choix_continuer: str = input(
@@ -39,16 +35,18 @@ def page5(gameState: dict) -> int:
 
             if choix_continuer == "1" and place == 1:
                 gameState["poches"][0] = "une cuillère"
-                print(f"Votre poche gauche contient {gameState['poches'][0]}.")
-                input("")
-                gameState["poches"][poches_libres-1]= "clés de voiture"
+                input(f"Votre poche gauche contient {gameState['poches'][0]}.")
+                place_cles: int = poches_libres(gameState)
+                if place_cles != 0:
+                    gameState["poches"][place_cles - 1] = "clés de voiture"
                 print("Tu prends tes clés de voiture et direction le travail..")
                 res = 8
             elif choix_continuer == "1" and place == 2:
                 gameState["poches"][1] = "une cuillère"
-                print(f"Votre poche droite contient {gameState['poches'][1]}.")
-                input("")
-                gameState["poches"][poches_libres-1]= "clés de voiture"
+                input(f"Votre poche droite contient {gameState['poches'][1]}.")
+                place_cles = poches_libres(gameState)
+                if place_cles != 0:
+                    gameState["poches"][place_cles - 1] = "clés de voiture"
                 print("Tu prends tes clés de voiture et direction le travail..")
                 res = 8
             elif choix_continuer == "2":
@@ -56,7 +54,9 @@ def page5(gameState: dict) -> int:
                 res = 8
 
     elif choix == "2":
-        gameState["poches"][poches_libres-1]= "clés de voiture"
+        place_cles = poches_libres(gameState)
+        if place_cles != 0:
+            gameState["poches"][place_cles - 1] = "clés de voiture"
         print("Tu prends tes clés de voiture et direction le travail..")
         res = 9
 
