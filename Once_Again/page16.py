@@ -15,8 +15,9 @@ def page16(gameState: dict) -> int:
         print("La voiture te rentre dedans, et tu pars en tonneau jusque dans le fossé!!!")
         input("")
         print("Tu sens tous tes os se briser, et tu demandes pourquoi tu n'as pas obéi à ce maudit mail tandis que ton âme quitte ton corps...")
-        ascii_dead()
-        ascii_remonter_temps()
+        if gameState['jours'] > 0:
+            ascii_dead()
+            ascii_remonter_temps()
         res =1
     elif gameState["fatigue"] > 50 :
         print("Tu tentes de l'esquiver, mais elle va te rentrer dedans, c'est certain !")
@@ -28,4 +29,4 @@ def page16(gameState: dict) -> int:
         print("Ouf, heureusement que tu étais assez en forme pour réagir à temps ! Direction le cimetière maintenant...")
         res = 10
 
-        return res 
+    return res 

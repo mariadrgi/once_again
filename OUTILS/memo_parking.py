@@ -1,5 +1,5 @@
 import random
-from chronomètre import chronomètre
+from OUTILS.chronomètre import chronomètre
 
 # Mini-jeu entièrement codé à la main (sans IA) en s'inspirant de la fonction jeu_tt dans le fichier tictactoe.py, notemment pour l'affichage des liste..
 
