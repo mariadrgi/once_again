@@ -73,7 +73,7 @@ def page8(gameState: dict) -> int:
                 res = 11
                 input(" Tu te connais; tu vas oublier l'emplacement de la clé")
 
-                input("Peut -être serait -il judicieux de noter l'emplacement de la clé pour ne pas oublier ??")
+                input("Peut-être serait-il judicieux de noter l'emplacement de la clé pour ne pas oublier ?? Attention, tu perds une place dans tes poches.")
                 print(
                     "1) Oui"
                     "2) Non"

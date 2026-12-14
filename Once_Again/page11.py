@@ -2,12 +2,14 @@ from OUTILS.choix_invalide import choix_invalide
 from OUTILS.afficher_poches import afficher_poches
 from OUTILS.empocher_clés_maison import empocher_clés_maison
 from ASCII.ascii_parchemin_manuscrit import ascii_parchemin_manuscrit
+from ASCII.ascii_maison import jouer_maison_bois_jour
 
 # Devant le maison du père
 
 
 def page11(gameState: dict) -> int:
     res: int = -2
+    jouer_maison_bois_jour()
     input("Tu es arivé devant la vieille maison de ton père..")
     input("Tu ne te souviens plus de où est-ce qu'il avait caché les clés de l'entrée")
     print(

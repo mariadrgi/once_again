@@ -1,5 +1,6 @@
 from ASCII.ascii_dead import ascii_dead
 from ASCII.ascii_remonter_temps import ascii_remonter_temps
+from ASCII.ascii_barre_cereales import jouer_derriere_les_yeux
 
 
 def page4(gameState: dict) -> int:
@@ -14,6 +15,7 @@ def page4(gameState: dict) -> int:
     input("Mais,")
     input("normalement tu avais pris tes antistaminiques ce matin... À moins que ")
     input("tu te sois trompé de boîte de cachets ??!")
+    jouer_derriere_les_yeux()
     ascii_dead()
     ascii_remonter_temps()
     res = 1

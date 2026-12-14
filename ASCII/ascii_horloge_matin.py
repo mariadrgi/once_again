@@ -1,5 +1,6 @@
 """
-ascii_horloge : horloge analogique et numérique animée (couleurs ANSI 24-bit).
+ascii_horloge : horloge analogique et numérique animée (couleurs ANSI 24-bit)
+dans une ambiance sombre et macabre.
 Les aiguilles tournent de 8h00 à 13h00 en ~3 secondes.
 """
 
@@ -8,25 +9,31 @@ import os
 import sys
 import time
 
-LARGEUR = 72
-HAUTEUR_PX = 36  # 18 lignes demi-blocs "▀"
+# Palette macabre sombre : abîme, rouge sang, bordeaux, os blanc cassé
+FOND_ABIME = (10, 5, 7)
+ROUGE_SANG = (220, 28, 42)
+BORDEAUX = (105, 12, 20)
+ROUGE_PROFOND = (80, 10, 16)
+OS_CLAIR = (225, 215, 205)
+OS_DOUX = (185, 172, 158)
+OS_SOMBRE = (135, 118, 108)
+BOITIER_SOMBRE = (22, 10, 14)
 
 
 def couleurs_disponibles() -> bool:
     """True si le terminal gère les couleurs ANSI."""
-    res = False
-    if not os.environ.get("NO_COLOR") and sys.stdout.isatty():
-        if os.name == "nt":
-            os.system("")
-        res = True
-    return res
+    if os.environ.get("NO_COLOR") or not sys.stdout.isatty():
+        return False
+    if os.name == "nt":
+        os.system("")
+    return True
 
 
-def fg(c: tuple) -> str:
+def fg(c: tuple[int, int, int]) -> str:
     return f"\033[38;2;{c[0]};{c[1]};{c[2]}m"
 
 
-def bg(c: tuple) -> str:
+def bg(c: tuple[int, int, int]) -> str:
     return f"\033[48;2;{c[0]};{c[1]};{c[2]}m"
 
 
@@ -37,7 +44,9 @@ def lerp(a: float, b: float, t: float) -> float:
     return a + (b - a) * t
 
 
-def lerp_couleur(c1: tuple, c2: tuple, t: float) -> tuple:
+def lerp_couleur(
+    c1: tuple[int, int, int], c2: tuple[int, int, int], t: float
+) -> tuple[int, int, int]:
     t = max(0.0, min(1.0, t))
     return (
         int(lerp(c1[0], c2[0], t)),
@@ -50,13 +59,20 @@ def ease_in_out(t: float) -> float:
     return t * t * (3.0 - 2.0 * t)
 
 
+def effacer_ecran() -> None:
+    sys.stdout.write("\033[2J\033[H")
+    sys.stdout.flush()
+
+
 def tracer_segment(
-    pixels: list,
+    pixels: list[list[tuple[int, int, int]]],
     x0: float,
     y0: float,
     x1: float,
     y1: float,
-    couleur: tuple,
+    couleur: tuple[int, int, int],
+    largeur: int,
+    hauteur_px: int,
     epaisseur: float = 0.85,
 ) -> None:
     """Trace un segment anti-aliasé sur la grille de pixels."""
@@ -72,49 +88,47 @@ def tracer_segment(
             for ox in range(-1, 2):
                 ix = int(round(px + ox))
                 iy = int(round(py + oy))
-                if 0 <= ix < LARGEUR and 0 <= iy < HAUTEUR_PX:
+                if 0 <= ix < largeur and 0 <= iy < hauteur_px:
                     dist = math.hypot((px + ox) - px, (py + oy) - py)
                     if dist <= epaisseur:
                         force = max(0.0, 1.0 - (dist / (epaisseur + 0.35)))
                         pixels[iy][ix] = lerp_couleur(pixels[iy][ix], couleur, force)
 
 
-def dessiner_horloge(heures_dec: float) -> list:
+def dessiner_horloge(heures_dec: float, largeur: int, hauteur_px: int) -> list[str]:
     """
-    Dessine l'horloge pour une heure décimale entre 8.0 et 13.0.
+    Dessine l'horloge macabre pour une heure décimale entre 8.0 et 13.0.
     12h est en haut (-pi/2 en coordonnées écran).
     """
-    fond = (12, 14, 24)
-    cadre_externe = (210, 165, 65)
-    cadre_interne = (26, 32, 52)
-    cadran_centre = (18, 22, 38)
-    marque_heure = (235, 225, 195)
-    marque_minute = (85, 100, 135)
-    aiguille_h = (255, 215, 110)
-    aiguille_m = (75, 215, 235)
-    aiguille_s = (235, 70, 95)
-    pivot = (255, 245, 220)
+    cadre_externe = BORDEAUX
+    cadre_interne = BOITIER_SOMBRE
+    cadran_centre = FOND_ABIME
+    marque_heure = OS_CLAIR
+    marque_minute = ROUGE_PROFOND
+    aiguille_h = OS_DOUX
+    aiguille_m = ROUGE_SANG
+    aiguille_s = ROUGE_SANG
+    pivot = OS_CLAIR
 
-    pixels = [[fond for _ in range(LARGEUR)] for _ in range(HAUTEUR_PX)]
+    pixels = [[FOND_ABIME for _ in range(largeur)] for _ in range(hauteur_px)]
 
-    cx = LARGEUR * 0.5
-    cy = HAUTEUR_PX * 0.5
-    # Compensation du ratio des caractères demi-bloc (environ 2x plus hauts que larges)
-    rx = 22.0
-    ry = 14.5
+    cx = largeur * 0.5
+    cy = hauteur_px * 0.5
+    ry = max(8.0, hauteur_px * 0.40)
+    rx = min(largeur * 0.42, ry * 1.52)
 
-    # 1. Disque de l'horloge avec léger dégradé radial
-    for y in range(HAUTEUR_PX):
-        for x in range(LARGEUR):
-            nx = (x - cx) / rx
-            ny = (y - cy) / ry
+    # 1. Disque de l'horloge avec léger dégradé radial sombre
+    for y in range(hauteur_px):
+        for x in range(largeur):
+            nx = (x - cx) / max(1.0, rx)
+            ny = (y - cy) / max(1.0, ry)
             d = math.hypot(nx, ny)
             if d <= 1.08:
-                pixels[y][x] = cadre_externe
+                pixels[y][x] = lerp_couleur(cadre_externe, ROUGE_SANG, 0.25)
             elif d <= 1.0:
                 pixels[y][x] = cadre_interne
             if d < 0.95:
-                pixels[y][x] = lerp_couleur(cadran_centre, cadre_interne, d * 0.65)
+                pixels[y][x] = lerp_couleur(cadran_centre, ROUGE_PROFOND, d * 0.55)
 
     # 2. Graduations des 60 minutes et 12 heures
     for m in range(60):
@@ -133,6 +147,8 @@ def dessiner_horloge(heures_dec: float) -> list:
             x_out,
             y_out,
             marque_heure if est_heure else marque_minute,
+            largeur,
+            hauteur_px,
             epaisseur=0.8 if est_heure else 0.45,
         )
 
@@ -144,34 +160,32 @@ def dessiner_horloge(heures_dec: float) -> list:
     # Aiguille des heures (courte et épaisse)
     hx = cx + rx * 0.46 * math.cos(angle_h)
     hy = cy + ry * 0.46 * math.sin(angle_h)
-    tracer_segment(pixels, cx, cy, hx, hy, aiguille_h, epaisseur=1.05)
+    tracer_segment(pixels, cx, cy, hx, hy, aiguille_h, largeur, hauteur_px, epaisseur=1.05)
 
     # Aiguille des minutes (longue et vive)
     mx = cx + rx * 0.72 * math.cos(angle_m)
     my = cy + ry * 0.72 * math.sin(angle_m)
-    tracer_segment(pixels, cx, cy, mx, my, aiguille_m, epaisseur=0.75)
+    tracer_segment(pixels, cx, cy, mx, my, aiguille_m, largeur, hauteur_px, epaisseur=0.75)
 
     # Aiguille fine de balayage
     sx = cx + rx * 0.78 * math.cos(angle_s)
     sy = cy + ry * 0.78 * math.sin(angle_s)
-    tracer_segment(pixels, cx, cy, sx, sy, aiguille_s, epaisseur=0.45)
+    tracer_segment(pixels, cx, cy, sx, sy, aiguille_s, largeur, hauteur_px, epaisseur=0.45)
 
     # Centre de l'horloge
     for oy in range(-1, 2):
         for ox in range(-1, 2):
             ix, iy = int(round(cx + ox)), int(round(cy + oy))
-            if 0 <= ix < LARGEUR and 0 <= iy < HAUTEUR_PX:
+            if 0 <= ix < largeur and 0 <= iy < hauteur_px:
                 if ox * ox + oy * oy <= 1:
                     pixels[iy][ix] = pivot
 
     # Conversion en lignes demi-blocs "▀"
     lignes = []
-    for y in range(0, HAUTEUR_PX, 2):
-        ligne = ""
-        for x in range(LARGEUR):
-            haut = pixels[y][x]
-            bas = pixels[y + 1][x]
-            ligne += fg(haut) + bg(bas) + "▀"
+    for y in range(0, hauteur_px - 1, 2):
+        haut = pixels[y]
+        bas = pixels[y + 1]
+        ligne = "".join(fg(haut[x]) + bg(bas[x]) + "▀" for x in range(largeur))
         lignes.append(ligne + RESET)
 
     # Bandeau numérique 08:00 -> 13:00
@@ -179,13 +193,13 @@ def dessiner_horloge(heures_dec: float) -> list:
     hh = (total_minutes // 60) % 24
     mm = total_minutes % 60
     legende = f"08:00  >>>  {hh:02d}:{mm:02d}  >>>  13:00"
-    marge = max(0, (LARGEUR - len(legende)) // 2)
+    marge = max(0, (largeur - len(legende)) // 2)
     bandeau = (
-        bg((10, 12, 20))
+        bg(FOND_ABIME)
         + " " * marge
-        + fg((245, 220, 130))
+        + fg(ROUGE_SANG)
         + legende
-        + " " * max(0, LARGEUR - marge - len(legende))
+        + " " * max(0, largeur - marge - len(legende))
         + RESET
     )
     lignes.append(bandeau)
@@ -199,23 +213,46 @@ def ascii_horloge(duree_totale: float = 3.0) -> None:
         time.sleep(duree_totale)
         return
 
+    try:
+        cols, rows = os.get_terminal_size()
+    except OSError:
+        cols, rows = 80, 24
+
+    largeur = min(84, max(44, cols - 2))
+    hauteur_lignes_ansi = max(10, min(22, rows - 2))
+    hauteur_px = hauteur_lignes_ansi * 2
+
     heure_debut = 8.0
     heure_fin = 13.0
-    fps = 24
-    nb_frames = max(1, int(duree_totale * fps))
-    dt = duree_totale / nb_frames
-    nb_lignes = (HAUTEUR_PX // 2) + 1
+    cible_frame = 1.0 / 24.0
 
-    print()
-    for i in range(nb_frames + 1):
-        prog = ease_in_out(i / nb_frames)
-        heure_actuelle = lerp(heure_debut, heure_fin, prog)
-        lignes = dessiner_horloge(heure_actuelle)
-        if i > 0:
-            print(f"\033[{nb_lignes}A", end="")
-        print("\n".join(lignes))
-        time.sleep(dt)
-    print()
+    sys.stdout.write("\033[?25l")
+    effacer_ecran()
+    try:
+        debut = time.perf_counter()
+        while True:
+            maintenant = time.perf_counter()
+            ecoule = maintenant - debut
+            if ecoule >= duree_totale:
+                break
+
+            prog = ease_in_out(min(1.0, ecoule / max(0.001, duree_totale)))
+            heure_actuelle = lerp(heure_debut, heure_fin, prog)
+            lignes = dessiner_horloge(heure_actuelle, largeur, hauteur_px)
+            sys.stdout.write("\033[H" + "\n".join(lignes) + "\n")
+            sys.stdout.flush()
+
+            reste = cible_frame - (time.perf_counter() - maintenant)
+            if reste > 0:
+                time.sleep(reste)
+
+        # Frame finale exacte à 13:00
+        lignes_fin = dessiner_horloge(heure_fin, largeur, hauteur_px)
+        sys.stdout.write("\033[H" + "\n".join(lignes_fin) + "\n")
+        sys.stdout.flush()
+    finally:
+        sys.stdout.write("\033[?25h")
+        sys.stdout.flush()
 
 
 if __name__ == "__main__":

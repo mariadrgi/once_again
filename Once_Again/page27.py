@@ -111,57 +111,53 @@ def page27(gameState: dict) -> int:
         input("Tu sens la fraicheur du doux tissu végétal entre tes doigts.")
         
         input(" 'Regarde !! Je suis même passé au cimetière avant !'")
+
+        nom_fleurs : str = input("Souviens-toi vite du nom des fleurs préférées de ta mère : Ce sont les ")
+        if nom_fleurs in "Camélias" or nom_fleurs in "camélias" or nom_fleurs in "camelias" or nom_fleurs in "Camelias" :
         
-        input("Ton père semble hésiter.. Pourquoi un meurtrier irai-t-il orner la tombe de sa victime ?")
-        
-        input("Les secondes sont longues et pesantes..")
-        
-        input("Il fond en larmes..")
-        
-        input(" 'Viens par là fiston !")
-        
-        input("  Je n'aurais jamais du douter.'")
-        
-        input("Tu es figé sur place.")
-        
-        input("Ton père retire la corde de son cou et descend de son tabouret en manquant de se pendre..")
-        
-        ascii_saisons_fenetre()
-        
-        input("Un an s'est écoulé et tu sembles enfin avoir regagné la confiance de ton père.. ")
-        
-        input("Pauvre homme, tu ne pensais pas tes capacités de mensonges aussi bonnes...")
-        
-    input("Rien.")
-    input("Un silence. Ton père, ou plutôt ton meurtrier raté, semble pensif.")
-    input(" 'Je me suis peut-être emporté..")
-    input(" Aide moi à descendre.")
-    input("Cela semblait inespéré ! Que veux tu faire ?" \
-    "\n1) Faire confiance aux liens familiaux et lui tendre la main ?" \
-    "\n2) Il essayé de te tuer pendant les dernières heures ! L'achever ?")
-    choix : str = input("Choix : ")
-    choix = choix_invalide(choix,2)
-    if choix == "1" :
-        input("Tu lui tends la main fébrilement..")
-        input("Il la saisit fermement.")
-        input("Avant même que tu puisses réagir, tu te retrouves tiré vers l'avant avec la corde cette fois-ci autour de ton cou !!")
-        input("Ce qui était autrefois ton père se saisi de la corde retombant de l'arbre, tire, te soulève et l'attache au tronc.")
-        input("Et dans un effroyable ricanement il s'exclama :")
-        input(" 'Faire l'armée ça sert toujours !'")
-        input("Il reprend un air grave.")
-        input(" 'Tu iras t'expliquer avec ta mère sur ce que tu as fait.'")
-        input("Puis il tourne les talons et disparaît.")
-        input("Toi tu es là, sans moyen de t'en sortir.")
-        input("Ton cou te fais horriblement mal et le souffle vient petit à petit à te manquer..")
-        input("Ta vision se brouille..")
-        res = 1
-        if gameState['jours'] > 0:
-            ascii_dead()
-            ascii_remonter_temps()
-    if choix == "2" :
-        input("Sans prévenir, tu assènes un violent coup de pied dans le bois pourri du tabouret.")
-        input("Le poids de ton soi-disant père se transfert sur la corde.")
-        input("Il est incapable de parler.")
-        input("Aucune douleur n'est présente dans son regard fixe tant la haine en occupoe la place.")
-        input("Petit à petit ses yeux tournent et plus aucun mouvement n'est produit par les spasmes du vieux corps.")
-        input("Tu tournes les talons, sain et sauf mais, pour la première fois,  tu te sens un peu coupable à propos ton double homicide...")
+            input("Ton père semble hésiter.. Pourquoi un meurtrier irai-t-il orner la tombe de sa victime ?")
+            input("Les secondes sont longues et pesantes..")
+            input("Il fond en larmes..")
+            input(" 'Viens par là fiston !")
+            input("  Je n'aurais jamais du douter.'")
+            input("Tu es figé sur place.")
+            input("Ton père retire la corde de son cou et descend de son tabouret en manquant de se pendre..")
+            ascii_saisons_fenetre()
+            input("Un an s'est écoulé et tu sembles enfin avoir regagné la confiance de ton père.. ")
+            input("Pauvre homme, tu ne pensais pas tes capacités de mensonges aussi bonnes...")
+            res = 0
+        else :
+            input("Ce ne sont même pas ses fleurs préférées.")
+    if nom_fleurs not in "Camélias" and nom_fleurs not in "camélias" and nom_fleurs not in "camelias" and nom_fleurs not in "Camelias" :
+        input("Un silence. Ton père, ou plutôt ton meurtrier raté, semble pensif.")
+        input(" 'Je me suis peut-être emporté..")
+        input(" Aide moi à descendre.")
+        input("Cela semblait inespéré ! Que veux tu faire ?" \
+        "\n1) Faire confiance aux liens familiaux et lui tendre la main ?" \
+        "\n2) Il essayé de te tuer pendant les dernières heures ! L'achever ?")
+        choix : str = input("Choix : ")
+        choix = choix_invalide(choix,2)
+        if choix == "1" :
+            input("Tu lui tends la main fébrilement..")
+            input("Il la saisit fermement.")
+            input("Avant même que tu puisses réagir, tu te retrouves tiré vers l'avant avec la corde cette fois-ci autour de ton cou !!")
+            input("Ce qui était autrefois ton père se saisi de la corde retombant de l'arbre, tire, te soulève et l'attache au tronc.")
+            input("Et dans un effroyable ricanement il s'exclama :")
+            input(" 'Faire l'armée ça sert toujours !'")
+            input("Il reprend un air grave.")
+            input(" 'Tu iras t'expliquer avec ta mère sur ce que tu as fait.'")
+            input("Puis il tourne les talons et disparaît.")
+            input("Toi tu es là, sans moyen de t'en sortir.")
+            input("Ton cou te fais horriblement mal et le souffle vient petit à petit à te manquer..")
+            input("Ta vision se brouille..")
+            res = 1
+            if gameState['jours'] > 0:
+                ascii_dead()
+                ascii_remonter_temps()
+        if choix == "2" :
+            input("Sans prévenir, tu assènes un violent coup de pied dans le bois pourri du tabouret.")
+            input("Le poids de ton soi-disant père se transfert sur la corde.")
+            input("Il est incapable de parler.")
+            input("Aucune douleur n'est présente dans son regard fixe tant la haine en occupoe la place.")
+            input("Petit à petit ses yeux tournent et plus aucun mouvement n'est produit par les spasmes du vieux corps.")
+            input("Tu tournes les talons, sain et sauf mais, pour la première fois,  tu te sens un peu coupable à propos ton double homicide...")

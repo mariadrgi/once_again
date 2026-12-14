@@ -3,6 +3,7 @@ from OUTILS.afficher_poches import afficher_poches
 from ASCII.ascii_horloge_matin import ascii_horloge
 from ASCII.ascii_dead import ascii_dead
 from ASCII.ascii_remonter_temps import ascii_remonter_temps
+from ASCII.ascii_barre_cereales import jouer_derriere_les_yeux
 import time
 
 
@@ -34,6 +35,7 @@ def page9(gameState: dict) -> int:
             input("Tu passes à la caisse et ne perds pas plus de temps !")
             input("Miaaaammmm !")
             input("Tu sens ta gorge gonfler, l'air commence à te manquer... ")
+            jouer_derriere_les_yeux()
             res = 1
             if gameState["jours"] > 0:
                 ascii_dead()
@@ -49,6 +51,7 @@ def page9(gameState: dict) -> int:
                 input("Miaaaammmm !")
                 input("Tu sens ta gorge gonfler et tu manques d'air..")
                 res = 1
+                jouer_derriere_les_yeux()
                 if gameState["jours"] > 0:
                     ascii_dead()
                     ascii_remonter_temps()

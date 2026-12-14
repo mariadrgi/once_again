@@ -11,10 +11,10 @@ Pour les utiliser dans une page :
 
 def poches_libres(gameState: dict) -> int:
     res=1
-    if gameState ['poches'][1] != "vide" and  gameState ['poches'][2] != "vide" :
+    if gameState ['poches'][0] != "vide" and  gameState ['poches'][1] != "vide" :
         res=0
         print("Tes poches sont pleines !!")
-    elif gameState ['poches'][1] != "vide" and  gameState ['poches'][2] == "vide" :
+    elif gameState ['poches'][0] != "vide" and  gameState ['poches'][1] == "vide" :
         res=2
         print("Tu as de la place pour cet objet dans la poche droite !")
     else :

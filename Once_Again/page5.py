@@ -1,7 +1,7 @@
 from OUTILS.poches_libres import poches_libres
 from OUTILS.choix_invalide import choix_invalide
 from OUTILS.afficher_poches import afficher_poches
-
+from ASCII.ascii_reveil import jouer_reveil_7h07
 
 def page5(gameState: dict) -> int:
     res: int = -2  # par défaut : cas non prévu
@@ -9,7 +9,7 @@ def page5(gameState: dict) -> int:
         "Tu dors profondément... Tu es soudainement pris d'un malaise profond..."
         "Tu te jettes sur ton réveil :"
     )
-    input("7h07 !!!!!!")
+    jouer_reveil_7h07()
 
     ancienne_fatigue: int = gameState["fatigue"]
     gameState["fatigue"] -= 10

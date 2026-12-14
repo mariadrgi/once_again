@@ -1,5 +1,6 @@
 from ASCII.ascii_dead import ascii_dead
 from ASCII.ascii_remonter_temps import ascii_remonter_temps
+from ASCII.ascii_camion import jouer_face_a_face
 
 
 def page3(gameState: dict) -> int:
@@ -11,6 +12,7 @@ def page3(gameState: dict) -> int:
     )
     input("Et ce camion, pourquoi ne reste-t-il pas dans sa voie ??")
     input("Mais que faire , tu dois accélérer? ou freiner? pourquoi ne ralentit-il pas?...")
+    jouer_face_a_face()
     ascii_dead()
     ascii_remonter_temps()
     res = 1
