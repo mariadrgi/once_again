@@ -1,7 +1,7 @@
 
 # fait à la main et aide de l'ia pour coder le redémarrage du jeu en cas d'égalité
 
-from choix_invalide import choix_invalide
+from OUTILS.choix_invalide import choix_invalide
 tictactoe : list = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 etat: list = [0]
 def affichage(tictactoe : list)-> None :
