@@ -32,7 +32,7 @@ def page10(gameState: dict) -> int:
         if choix_1 == "1":
             i = poches_libres(gameState)
             gameState["poches"][i] = "Camélias"
-            input("",end="")
+            input("")
             afficher_poches(gameState)
             
 
@@ -55,8 +55,11 @@ def page10(gameState: dict) -> int:
             "\n Tu tentes de discuter avec le gardien pour qu'il te laisse entrer, et il te propose alors cet accord :"
             "Gardien : Soit, c'est bien pour votre défunte maman que je vais vous aider... A condition que vous me battiez au morpion!"
         )
-
+        
         resultat_ttt: int = jouer_a_ttt()
+        while resultat_ttt== 0:
+           
+            resultat_ttt: int = jouer_a_ttt()
         if resultat_ttt == 2:
             print("Bravo ! Tu pénètres maintenant dans le cimetière suite à cette brillante victoire.")
             res = 15
