@@ -22,7 +22,7 @@ def page10(gameState: dict) -> int:
     if not trouve:
         print(
             "En arrivant, tu as remarqué un stand de vente de fleurs. Tu n'as rien ramené pour orner la tombe de ta mère..."
-            "Peut-être que quelques camélias lui feront plaisir ? Elle les aimait tant..."
+            "Peut-être que quelques camélias lui feront plaisir ? Elle les aimait tant..." 
             "\n1) Tu en achètes quelques uns"
             "\n2) Non, c'est juste une visite rapide, je vendrai orner sa tombe comme il se doit plus tard. "
         )
@@ -41,8 +41,8 @@ def page10(gameState: dict) -> int:
     input("Gardien : Stop ! Le cimetière est fermé aujourd'hui. Je vous prie de bien vouloir faire demi tour. ")
     print("Mince ! Mais, tu avais vraiment envie de passer rendre visite à ta mère...")
     print(
-        "\n1) Tu obéis et te rends chez ton père. De toute manière, as-tu le choix maintenant ?"
-        "\n2) Tu essayes de négocier l'entrée avec le gardien."
+        "1) Tu obéis et te rends chez ton père. De toute manière, as-tu le choix maintenant ?"
+        "2) Tu essayes de négocier l'entrée avec le gardien."
     )
 
     choix_2: str = input("Choix : ")

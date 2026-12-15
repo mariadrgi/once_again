@@ -106,7 +106,7 @@ def is_done(tictactoe : list ) -> bool :
     return win
 
 
-def jouer_a_ttt()-> int :
+def jouer_a_ttt(etat)-> int :
     affichage(tictactoe)
     while not is_done(tictactoe):
         jeu_ttt(tictactoe)
