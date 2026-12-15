@@ -34,6 +34,8 @@ def page10(gameState: dict) -> int:
             gameState["poches"][i-1] = "Camélias"
             input("")
             afficher_poches(gameState)
+            gameState["poches"][i-1] = "Pétale de Camélia"
+
             
 
 

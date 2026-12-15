@@ -17,7 +17,7 @@ def page1(gameState: dict) -> int:
         choix: str = input("\nChoix : ")
         choix = choix_invalide(choix, 2)
 
-        print("Vous en verrez les effets dans quelques minutes... \n\nVoulez vous : \n\n1) aller au travail coûte que coûte ? \n2) chercher un truc à manger ?")
+        print("\nVous en verrez les effets dans quelques minutes... \n\nVoulez vous : \n\n1) aller au travail coûte que coûte ? \n2) chercher un truc à manger ?")
 
         choix_2: str = input("\nChoix : ")
         choix_2 = choix_invalide(choix_2, 2)
@@ -64,4 +64,5 @@ def page1(gameState: dict) -> int:
                 res = 6
         else:
             res = -1
+    res=27
     return res

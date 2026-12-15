@@ -18,7 +18,7 @@ def eviter_voiture() -> bool :
             voie_voiture_texte : str = "gauche" 
         elif voie_voiture == "d" :
             voie_voiture_texte : str = "droite"
-        print(f"Tu entends une voiture arriver à {voie_voiture_texte} !")
+        print(f"\nTu entends une voiture arriver à {voie_voiture_texte} !")
         debut = time.time()
         choix = input(f"\nkm {km}/{km_a_survivre} : Quelle voie choisis-tu (q / d) ? ")
         duree = time.time() - debut

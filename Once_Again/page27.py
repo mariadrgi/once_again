@@ -21,28 +21,27 @@ def page27(gameState: dict) -> int:
     rangées : list = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]
     rangée_montre = random.randint(8,14)
     brin_montre = random.randint(0,29)
-    for j in range (15) :
+    for j in range(15):
         time.sleep(1)
-        if j < 9 :
-            print(rangées[j], end = " " , sep = "")
-        else :
-            print(rangées[j], end ="" , sep="")
-        for i in range (len(herbe)) :
-            print(herbe[i], end = "" , sep = "")
-        print()
-        if j == rangée_montre :
-            if j < 9 :
-                print(rangées[j], end = " " , sep = "")
-            else :
-                print(rangées[j], end ="" , sep="")
+        if j == rangée_montre:
             herbe[brin_montre] = "0"
-            for i in range (len(herbe)) :
-                print(herbe[i], end = "" , sep = "")
+
+        if j < 9:
+            print(rangées[j], end=" ", sep="")
+        else:
+            print(rangées[j], end="", sep="")
+
+        for i in range(len(herbe)):
+            print(herbe[i], end="", sep="")
+        print()
+
+        if j == rangée_montre:
             herbe[brin_montre] = "|"
-            print()
-    reponse :str = input("La voilà !! Rangée de la montre : ")
-    choix_invalide(reponse,15)
-    if (int(reponse)-1)==rangée_montre :
+    reponse_ordonnée : str = input("La voilà !! Ordonnée de la montre : ")
+    reponse_ordonnée = choix_invalide(reponse_ordonnée,15)
+    reponse_abscisse : str = input("Abscisse de la montre : ")
+    reponse_abscisse = choix_invalide(reponse_abscisse,30)
+    if (int(reponse_ordonnée)-1) == rangée_montre and (int(reponse_abscisse)-1) == brin_montre :
         input("Tu récupères ta montre..")
     else : 
         input("Mince ! Tu l'as confondue avec un caillou !")
@@ -63,21 +62,21 @@ def page27(gameState: dict) -> int:
     
     input(" 'VA-T-EN !'")
     
-    input(" 'Mais qu'est-ce que tu fous ??",end ="")
+    input(" 'Mais qu'est-ce que tu fous ??")
     
-    input("  Pourquoi tu n'étais pas à l'aéroport ??",end ="")
+    input("  Pourquoi tu n'étais pas à l'aéroport ??")
     
-    input("  Enfin ça n'a pas d'importance, DESCEND DE LÀ TOUT DE SUITE !",end ="")
+    input("  Enfin ça n'a pas d'importance, DESCEND DE LÀ TOUT DE SUITE !")
     
     input("  J'ai plein de choses à te dire, tu ne vas jamais me croire !'")
     
-    input(" 'DEGAGE !!!",end="")
+    input(" 'DEGAGE !!!")
     
     input("  Espèce d'assassin !!'")
     
     input(" 'Mais papa ! Tu décaroches complètement ??'")
     
-    input(" 'Je sais ce que tu as fait ! Arrête ce jeu d'acteur !",end="")
+    input(" 'Je sais ce que tu as fait ! Arrête ce jeu d'acteur !")
     
     input("  Ma pauvre Anastasia'")
     
@@ -95,7 +94,7 @@ def page27(gameState: dict) -> int:
     
     input(" 'Comment  as-tu pu..'")
     
-    input(" 'COMMENT AI-JE PU ???",end="")
+    input(" 'COMMENT AI-JE PU ???")
     
     input("  HAHAHAHAHA ! Tu mérite la mort fiston.'")
     
@@ -106,14 +105,15 @@ def page27(gameState: dict) -> int:
     input(" 'ARRÊTE ! Je ne l'ai pas noyée !! Tu le sais.")
     
     input("Tu regardes dans tes poches au cas où il te resterait une fleurs, ou du moins un pétale, preuve fragile de l'amour pour ta mère que tu as, plus que jamais, besoin de prouver à ton père.")
-    
-    if gameState["poches"][0] == "fleurs" or gameState["poches"][1] == "fleurs" :
+    page_finie : bool = False
+    if gameState["poches"][0] == "Pétale de Camélia" or gameState["poches"][1] == "Pétale de Camélia" :
         input("Tu sens la fraicheur du doux tissu végétal entre tes doigts.")
         
         input(" 'Regarde !! Je suis même passé au cimetière avant !'")
 
         nom_fleurs : str = input("Souviens-toi vite du nom des fleurs préférées de ta mère : Ce sont les ")
-        if nom_fleurs in "Camélias" or nom_fleurs in "camélias" or nom_fleurs in "camelias" or nom_fleurs in "Camelias" :
+        reponses_valides = ["Camélias", "Camelias", "camélias", "camelias"]
+        if nom_fleurs in reponses_valides :
         
             input("Ton père semble hésiter.. Pourquoi un meurtrier irai-t-il orner la tombe de sa victime ?")
             input("Les secondes sont longues et pesantes..")
@@ -124,14 +124,19 @@ def page27(gameState: dict) -> int:
             input("Ton père retire la corde de son cou et descend de son tabouret en manquant de se pendre..")
             ascii_saisons_fenetre()
             input("Un an s'est écoulé et tu sembles enfin avoir regagné la confiance de ton père.. ")
-            input("Pauvre homme, tu ne pensais pas tes capacités de mensonges aussi bonnes...")
+            input("Pauvre homme, tu ne pensais pas tes capacités de mensonges aussi bonnes..")
+            page_finie = True
             res = 0
         else :
             input("Ce ne sont même pas ses fleurs préférées.")
-    if nom_fleurs not in "Camélias" and nom_fleurs not in "camélias" and nom_fleurs not in "camelias" and nom_fleurs not in "Camelias" :
+    else : 
+        input("Rien.")
+        input("Mince !")
+
+    if not page_finie :
         input("Un silence. Ton père, ou plutôt ton meurtrier raté, semble pensif.")
         input(" 'Je me suis peut-être emporté..")
-        input(" Aide moi à descendre.")
+        input("  Aide moi à descendre.")
         input("Cela semblait inespéré ! Que veux tu faire ?" \
         "\n1) Faire confiance aux liens familiaux et lui tendre la main ?" \
         "\n2) Il essayé de te tuer pendant les dernières heures ! L'achever ?")
@@ -160,4 +165,6 @@ def page27(gameState: dict) -> int:
             input("Il est incapable de parler.")
             input("Aucune douleur n'est présente dans son regard fixe tant la haine en occupoe la place.")
             input("Petit à petit ses yeux tournent et plus aucun mouvement n'est produit par les spasmes du vieux corps.")
-            input("Tu tournes les talons, sain et sauf mais, pour la première fois,  tu te sens un peu coupable à propos ton double homicide...")
+            input("Tu tournes les talons, sain et sauf mais, \npour la première fois, tu te sens un peu coupable à propos ton double homicide...")
+            res = 0
+    return res

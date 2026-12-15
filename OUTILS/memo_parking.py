@@ -47,7 +47,11 @@ def memo_parking () -> int :
     print("\n" * 1000)
     print("As-tu vu la place de parking ??")
     choix_abscisse : str = input("Entre l'abscisse de la place : ")
+    while choix_abscisse not in abscisses :
+        choix_abscisse = input("Vous devez entrer une lettre majuscule : ")
     choix_ordonnée : str = input("Entre l'ordonnée de la place : ")
+    while choix_ordonnée not in ordonnées :
+        choix_ordonnée = input("Vous devez entrer un nombre / chiffre compris entre 1 et 10 : ")
     if choix_abscisse == coordonnées_place[0] and choix_ordonnée == coordonnées_place[1] :
         print("Bien joué !! Tu te gares enfin !")
         succès : int = 1 

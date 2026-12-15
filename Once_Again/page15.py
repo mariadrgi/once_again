@@ -8,15 +8,15 @@ from ASCII.ascii_remonter_temps import ascii_remonter_temps
 def page15(gameState: dict) -> int:
     res: int = -2
     input("Tu es enfin dans le cimetière !")
-    input(" Tu files droit vers la tombe de ta maman. Malgré ton caractère distrait, tu connais la route par coeur...")
-    input("Tu arrives dans cette stèle que tu connais si bien, mais un détail te trouble...")
-    input("Voilà! Tu te rends compte que l'épitaphe est devenue illisible! Mais comment est-ce possible? ")
-    input("Tu t'approches pour  voir cette étrangeté de plus près quand soudain...")
-    input("BAM ! Tu reçois un énorme coup derrière la tête, tu sens la douleur puis tout devient noir...")
-    input("Tu ouvres les yeux, mais tout est noir !! Et tu suffoques !! C'est quoi ce délire?!!")
-    input("Tu tatonnes un peu autour de toi, pour constater que tu rencontres une paroi solide de tous les cotés...")
+    input("Tu files droit vers la tombe de ta maman. Malgré ton caractère distrait, tu connais la route par coeur..")
+    input("Tu arrives dans cette stèle que tu connais si bien, mais un détail te trouble..")
+    input("Voilà! Tu te rends compte que l'épitaphe est devenue illisible ! Mais comment est-ce possible ?")
+    input("Tu t'approches pour regarder cette étrangeté de plus près quand soudain..")
+    input("BAM ! Tu reçois un énorme coup derrière la tête, tu sens la douleur puis tout devient noir..")
+    input("Tu ouvres les yeux, mais tout est noir !! Et tu suffoques !! C'est quoi ce délire ?!!")
+    input("Tu tatonnes un peu autour de toi, pour constater que tu rencontres une paroi solide de tous les cotés..")
     input("On t'a enterré vivant !!")
-    print("Tu fouilles dans tes poches pour essayer de trouver quelque chose qui pourrait te tirer de là...")
+    print("Tu fouilles dans tes poches pour essayer de trouver quelque chose qui pourrait te tirer de là..")
     trouve: bool = False
     i: int = 0
     search: str = "cuillère"
