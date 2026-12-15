@@ -8,13 +8,13 @@ def page4(gameState: dict) -> int:
 
     input(
         "Tu as faim, si faim... \nOh ! Une barre de céréales est posée sur le comptoir de la cuisine. "
-        "Tu la manges à cœur joie, juste pour réaliser qu'elle contient... "
+        "\nTu la manges à cœur joie, juste pour réaliser qu'elle contient... "
     )
-    input("des cacahuètes !!")
+    input("Des cacahuètes !!")
     input("Tu sens ta gorge gonfler, l'air commence à te manquer... ")
     input("Mais,")
-    input("normalement tu avais pris tes antistaminiques ce matin... À moins que ")
-    input("tu te sois trompé de boîte de cachets ??!")
+    input("N'avais-tu pas pris tes anti staminiques ? À moins que..")
+    input("Tu te sois trompé de boîte de cachets ?!")
     jouer_derriere_les_yeux()
     ascii_dead()
     ascii_remonter_temps()

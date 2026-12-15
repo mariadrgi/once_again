@@ -173,12 +173,10 @@ def rendre_scene_matin(
                 col = melanger(asphalte, OS_AUBE, max(0.0, reflet_matin))
 
             # --- 2. LUMIÈRE JAUNE ORANGÉE DU VIEUX LAMPADAIRE ---
-            # Cône + halo chaud autour de la lanterne et sur le sol
             dx_l = (x - lamp_x) * 0.52
             dy_l = (y - lamp_y_tete)
             dist_tete = math.sqrt(dx_l * dx_l + dy_l * dy_l)
 
-            # Cône de lumière descendant vers le sol
             cone = 0.0
             if y >= lamp_y_tete:
                 h_rel = (y - lamp_y_tete) / max(1.0, lamp_y_sol - lamp_y_tete)
@@ -198,21 +196,17 @@ def rendre_scene_matin(
                 col = melanger(col, c_chaud, lum_jaune * 0.88)
 
             # --- 3. STRUCTURE DU VIEUX LAMPADAIRE ---
-            # Mât vertical et potence courbée vers la gauche
             mat_x = int(round(lamp_x + 4.0))
             if mat_x - 1 <= x <= mat_x and int(lamp_y_tete - 2) <= y <= int(lamp_y_sol):
                 col = melanger(BOIS_SOMBRE, LAMPADAIRE_HALO, lum_jaune * 0.45)
 
-            # Bras de potence supérieur
             if int(lamp_y_tete - 2) <= y <= int(lamp_y_tete - 1) and int(lamp_x) <= x <= mat_x:
                 col = BOIS_SOMBRE
 
-            # Lanterne / ampoule jaune orangé
             if abs(x - lamp_x) <= 1.4 and abs(y - (lamp_y_tete + 0.5)) <= 1.2:
                 col = LAMPADAIRE_COEUR if vacillement > 0.78 else LAMPADAIRE_HALO
 
             # --- 4. VUE DEPUIS LA FENÊTRE D'UNE CHAMBRE EFFRAYANTE ---
-            # Cadre de fenêtre épais, croisée (meneaux) et bords intérieurs sombres de la chambre
             bord_g = max(4, int(largeur * 0.08))
             bord_d = largeur - bord_g
             bord_h = max(3, int(h_px * 0.09))
@@ -231,20 +225,16 @@ def rendre_scene_matin(
             )
 
             if est_cadre:
-                # Bois sombre macabre avec léger reflet rouge sang / bordeaux et liseré d'aube
                 onde_bois = 0.5 + 0.5 * math.sin(x * 0.3 + y * 0.25)
                 col = melanger(FOND_ABIME, melanger(BOIS_SOMBRE, BORDEAUX, 0.35), 0.55 + 0.35 * onde_bois)
-                # Bord biseauté éclairé par l'aube froide ou le lampadaire
                 if x == bord_g or x == bord_d - 1 or y == bord_h or y == bord_b - 1:
                     col = melanger(col, OS_AUBE, 0.22)
             else:
-                # Ombre inquiétante projetée sur les coins intérieurs de la chambre
                 d_bord_x = min(x - bord_g, bord_d - 1 - x)
                 d_bord_y = min(y - bord_h, bord_b - 1 - y)
                 d_coin = min(d_bord_x, d_bord_y)
                 if d_coin < 3:
                     ombre_chambre = (3 - d_coin) / 3.0 * 0.55
-                    # Touche macabre rouge sombre dans les coins de la chambre
                     teinte_coin = melanger(FOND_ABIME, ROUGE_PROFOND, 0.45)
                     col = melanger(col, teinte_coin, ombre_chambre)
 
@@ -266,7 +256,6 @@ def rendre_scene_matin(
         if abs(ix - meneau_v) <= 1 or abs(iy - meneau_h) <= 1:
             continue
 
-        # Les feuilles proches du cône du lampadaire brillent davantage en jaune-orangé / rouille
         dx_f = (ix - lamp_x) * 0.52
         dy_f = (iy - (lamp_y_tete + h_px * 0.22))
         proche_lampe = max(0.0, 1.0 - math.sqrt(dx_f * dx_f + dy_f * dy_f) / max(8.0, largeur * 0.26))
@@ -291,55 +280,55 @@ def rendre_scene_matin(
     return lignes
 
 
-def jouer_rue_lampadaire(duree: float = 5.0, fps: float = 18.0) -> None:
-  """
+def jouer_rue_lampadaire(duree: float = 2.5, fps: float = 18.0) -> None:
+    """
     Affiche l'animation continue (sans texte) pendant environ `duree` secondes en temps réel.
     """
-  try:
-    cols, rows = os.get_terminal_size()
-  except OSError:
-    cols, rows = 80, 26
+    try:
+        cols, rows = os.get_terminal_size()
+    except OSError:
+        cols, rows = 80, 26
 
-  largeur = min(84, max(44, cols - 2))
-  hauteur_lignes_ansi = max(12, min(26, rows - 2))
-  h_px = hauteur_lignes_ansi * 2
+    largeur = min(84, max(44, cols - 2))
+    hauteur_lignes_ansi = max(12, min(26, rows - 2))
+    h_px = hauteur_lignes_ansi * 2
 
-  rng = random.Random(42)
-  feuilles = [FeuilleAutomne(largeur, h_px, rng, initial=True) for _ in range(28)]
+    rng = random.Random(42)
+    feuilles = [FeuilleAutomne(largeur, h_px, rng, initial=True) for _ in range(28)]
 
-  cible_frame = 1.0 / max(1.0, fps)
+    cible_frame = 1.0 / max(1.0, fps)
 
-  sys.stdout.write("\033[?25l")
-  effacer_ecran()
-  try:
-    debut = time.perf_counter()
-    dernier = debut
-    while True:
-      maintenant = time.perf_counter()
-      temps = maintenant - debut
-      if temps >= duree:
-        break
+    sys.stdout.write("\033[?25l")
+    effacer_ecran()
+    try:
+        debut = time.perf_counter()
+        dernier = debut
+        while True:
+            maintenant = time.perf_counter()
+            temps = maintenant - debut
+            if temps >= duree:
+                break
 
-      dt = min(0.1, max(0.005, maintenant - dernier))
-      dernier = maintenant
+            dt = min(0.1, max(0.005, maintenant - dernier))
+            dernier = maintenant
 
-      vent = 0.85 + 0.45 * math.sin(temps * 1.4)
-      for f in feuilles:
-        f.avancer(dt, temps, vent, largeur, h_px, rng)
+            vent = 0.85 + 0.45 * math.sin(temps * 1.4)
+            for f in feuilles:
+                f.avancer(dt, temps, vent, largeur, h_px, rng)
 
-      cadre = rendre_scene_matin(temps, feuilles, largeur, hauteur_lignes_ansi)
-      sys.stdout.write("\033[H" + "\n".join(cadre) + "\n")
-      sys.stdout.flush()
+            cadre = rendre_scene_matin(temps, feuilles, largeur, hauteur_lignes_ansi)
+            sys.stdout.write("\033[H" + "\n".join(cadre) + "\n")
+            sys.stdout.flush()
 
-      temps_rendu = time.perf_counter() - maintenant
-      reste = cible_frame - temps_rendu
-      if reste > 0:
-        time.sleep(reste)
-  finally:
-    sys.stdout.write("\033[?25h")
-    sys.stdout.flush()
+            temps_rendu = time.perf_counter() - maintenant
+            reste = cible_frame - temps_rendu
+            if reste > 0:
+                time.sleep(reste)
+    finally:
+        sys.stdout.write("\033[?25h")
+        sys.stdout.flush()
 
 
 if __name__ == "__main__":
-  if couleurs_disponibles():
-    jouer_rue_lampadaire(duree=5.0, fps=18.0)
+    if couleurs_disponibles():
+        jouer_rue_lampadaire(duree=2.5, fps=18.0)

@@ -30,7 +30,7 @@ def page19(gameState: dict) -> int:
     )
     choix: str = input("Choix : ")
     choix = choix_invalide(choix, 2)
-    if choix == 1:
+    if choix == "1":
         input("Au bout de 5 minutes tu soulèves enfin un pot de fleur et trouves enfin ces grosses clés !!")
         empocher_clés_maison(gameState)
         ancienne_fatigue = str(gameState["fatigue"])
@@ -43,6 +43,6 @@ def page19(gameState: dict) -> int:
             f"\nEnergie : {ancienne_energie}% --> {gameState['energie']}%"
         )
         res = 18
-    elif choix == 2:
+    elif choix == "2":
         res = 24
     return res

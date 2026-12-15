@@ -11,6 +11,8 @@ def menu() -> dict:
     input("Pour avancer dans la lecture, appuie sur la touche 'Entrer'.")
     input("Voilà, tu as compris !")
     nom: str = input("Rafraichis-moi la mémoire, tu es ? ")
+    while nom in "" :
+        nom = input("DONNE MOI TON NOM ! - ")
     gameState: dict = {
         "meuble_entrée": [],
         "anti staminique": False,

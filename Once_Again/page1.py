@@ -1,5 +1,6 @@
 from OUTILS.choix_invalide import choix_invalide
 from ASCII.ascii_matin_effrayant import jouer_rue_lampadaire
+from ASCII.ascii_calendrier import jouer_calendrier_1_nov
 import time
 
 
@@ -8,7 +9,8 @@ def page1(gameState: dict) -> int:
 
     if gameState["tuto"] == True:
         jouer_rue_lampadaire()
-        input("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment...")
+        jouer_calendrier_1_nov()
+        input("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. \nTu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment..")
         input(f"Fatigue : {gameState['fatigue']}%\nEnergie : {gameState['energie']}%.")
         print("\nSur votre table de chevet, des cachets : \n\n1) bleus \n2) verts \nL'un est vos vitamines et l'autre est votre dernier cachet d'anti-staminiques.")
 
@@ -34,9 +36,10 @@ def page1(gameState: dict) -> int:
             gameState["anti staminique"] = False
             gameState["poches"][0] = "vide"
             gameState["poches"][1] = "vide"
-            gameState["meuble_entrée"] = "vide"
+            gameState["meuble_entrée"] = []
             gameState["page6"] = False
             jouer_rue_lampadaire()
+            jouer_calendrier_1_nov()
             input("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment..")
             input("Tu as surement fait un mauvais rêve..")
             print("Sur ta table de chevet, des cachets, 1) ton anti-staminique et 2) tes vitamines \nL'un réduit votre fatigue et l'autre est ton dernier cachet contre tes alergies..")
@@ -61,5 +64,4 @@ def page1(gameState: dict) -> int:
                 res = 6
         else:
             res = -1
-    
     return res

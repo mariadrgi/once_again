@@ -25,7 +25,8 @@ def page18(gameState: dict) -> int:
     if choix == "1" or choix == "2":
         numéro_poche: int = int(choix) - 1
         gameState["meuble_entrée"].append(gameState["poches"][numéro_poche])
-        input(f"Le meuble contient {gameState['meuble_entrée']}.")
+        input(f"Le meuble contient {gameState['meuble_entrée'][0]}.")
+        gameState["poches"][numéro_poche] = "vide"
         afficher_poches(gameState)
     else:
         input("Espérons que tu ais de la place si tu veux récupérer un/des objet/s..")

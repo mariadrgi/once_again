@@ -11,7 +11,7 @@ def page11(gameState: dict) -> int:
     res: int = -2
     jouer_maison_bois_jour()
     input("Tu es arivé devant la vieille maison de ton père..")
-    input("Tu ne te souviens plus de où est-ce qu'il avait caché les clés de l'entrée")
+    input("Tu ne te souviens plus de l'endroit où il avait caché les clés de l'entrée")
     print(
         "Veux-tu :"
         "\n1) Consulter tes poches ?"
