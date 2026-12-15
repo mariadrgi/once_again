@@ -38,7 +38,7 @@ def eviter_voiture() -> bool :
     if not mort :
         print("\nTu arrives enfin dans la fôret !")
         return True
-    elif mort :
-        re
+    else :
+        return False
     
 
