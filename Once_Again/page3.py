@@ -11,7 +11,7 @@ def page3(gameState: dict) -> int:
         "Tu roules largement au-delà de la vitesse autorisée, mais tant pis !!"
     )
     input("Et ce camion, pourquoi ne reste-t-il pas dans sa voie ??")
-    input("Mais que faire , tu dois accélérer? ou freiner? pourquoi ne ralentit-il pas?...")
+    input("Mais que faire, tu dois accélérer ? Freiner ? Pourquoi ne ralentit-il pas..")
     jouer_face_a_face()
     ascii_dead()
     ascii_remonter_temps()

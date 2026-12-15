@@ -22,10 +22,10 @@ def page12(gameState: dict) -> int:
     input("\n'Je crains ne pas les avoir.. Laissez moi compter..'")
     input("\nTu ne les as en effet pas. Il va falloir négocier pour repartir avec..")
     input("\n'Bon. Je ne me suis pas trompé : je ne les ai pas.")
-    input(" Monsieur,", end="", flush=True)
+    input(" Monsieur,")
     input(" cela fait maintenant 8 ans que je viens dans cette pharmacie.")
     input(" Êtes vous certain qu'il n'y a aucun moyen de s'arranger ?'")
-    input("\n'Mmmhh,", end="", flush=True)
+    input("\n 'Mmmhh,")
     input(" à vrai dire il me faut exactement 7€46 en petite monnaie pour ma caisse du soir, ")
     input(" sinon je ne peux pas te faire de fleur.'")
     input("Tu comptes tes pièces :")
@@ -44,7 +44,7 @@ def page12(gameState: dict) -> int:
     chronomètre(10)
     debut: float = time.time()
     réponse: str = ""
-    while réponse == "" and time.time() - debut <= 20:
+    while time.time() - debut <= 20:
         réponse = input("Tu as 20 secondes : ").strip()
     temps_ecoule: float = time.time() - debut
 

@@ -21,9 +21,9 @@ def page10(gameState: dict) -> int:
 
     if not trouve:
         print(
-            "En arrivant, tu as remarqué un stand de vente de fleurs. Tu n'as rien ramené pour orner la tombe de ta mère..."
-            "Peut-être que quelques camélias lui feront plaisir ? Elle les aimait tant..." 
-            "\n1) Tu en achètes quelques uns"
+            "En arrivant, tu as remarqué des fleurs mises à disposition. Tu n'as rien ramené pour orner la tombe de ta mère..."
+            "\nPeut-être que quelques camélias lui feront plaisir ? Elle les aimait tant.." 
+            "\n\n1) Tu en achètes quelques unes."
             "\n2) Non, c'est juste une visite rapide, je vendrai orner sa tombe comme il se doit plus tard. "
         )
 
@@ -41,8 +41,8 @@ def page10(gameState: dict) -> int:
     input("Gardien : Stop ! Le cimetière est fermé aujourd'hui. Je vous prie de bien vouloir faire demi tour. ")
     print("Mince ! Mais, tu avais vraiment envie de passer rendre visite à ta mère...")
     print(
-        "1) Tu obéis et te rends chez ton père. De toute manière, as-tu le choix maintenant ?"
-        "2) Tu essayes de négocier l'entrée avec le gardien."
+        "\n\n1) Tu obéis et te rends chez ton père. De toute manière, as-tu le choix maintenant ?"
+        "\n2) Tu essayes de négocier l'entrée avec le gardien."
     )
 
     choix_2: str = input("Choix : ")
@@ -52,8 +52,8 @@ def page10(gameState: dict) -> int:
 
     elif choix_2 == "2":
         input(
-            "\n Tu tentes de discuter avec le gardien pour qu'il te laisse entrer, et il te propose alors cet accord :"
-            "Gardien : Soit, c'est bien pour votre défunte maman que je vais vous aider... A condition que vous me battiez au morpion!"
+            "\nTu tentes de discuter avec le gardien pour qu'il te laisse entrer, \net il te propose alors cet accord :"
+            "\nGardien : 'Soit, c'est bien pour votre défunte maman que je vais vous aider.. \nA condition que vous me battiez au morpion !'"
         )
 
         resultat_ttt: int = jouer_a_ttt()

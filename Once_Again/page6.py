@@ -5,14 +5,15 @@ def page6(gameState: dict) -> int:
     trouve: bool = False
     gameState["page6"] = True
 
-    input(" Les 5 appels manqués te préoccupent énormément...")
-    input(" Tu remarques que suite à une mise à jour, ton téléphone te redemande d'entrer ton code PIN... \nPourquoi fallait-il que ca tombe aujourd'hui??")
-    input(" Mais... Quel est ton code PIN, déjà ?? 1234? Non, trop simple... Arghhhh !!!")
-    input(" Tu sais seulement que les chiffres du code sont compris entre 0 et 5 ! \nMais attention, au bout de 3 tentatives, le téléphone est bloqué !")
+    input("Les 5 appels manqués te préoccupent énormément...")
+    input("Tu remarques que suite à une mise à jour, ton téléphone te redemande d'entrer ton code PIN... \nPourquoi fallait-il que ca tombe aujourd'hui??")
+    input("Mais... Quel est ton code PIN, déjà ?? 1234? Non, trop simple... Arghhhh !!!")
+    input("Tu sais seulement que les chiffres du code sont compris entre 0 et 5 ! \nMais attention, au bout de 3 tentatives, le téléphone est bloqué !")
     input("Tu te rappelles que dans ta coque de téléphone tu avais écris des indices pour t'en souvenir !")
     print(
         "Les voici :"
-        """ +======================================================================+
+        """ 
+        +======================================================================+
         |                              Codes PIN                               |
         | Chiffre 1 : # | Chiffre 2 : ¤ | Chiffre 3 : & | Chiffre 4 : @        |
         +======================================================================+
