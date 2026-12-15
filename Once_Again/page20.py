@@ -54,7 +54,7 @@ def page20(gameState: dict) -> int:
                 ascii_remonter_temps()
         elif choix == "2":
             input("Tu redescends en vitesse les escaliers dans la crainte de te faire poursuivre..")
-            if "clés de voiture" in gameState["meuble_entrée"]:
+            if "les clés de voiture" in gameState["meuble_entrée"]:
                 input("Tu récupères tes clés sur le meuble et cours dans ta voiture, traumatisé et le souffle court.")
             else:
                 input("Tu cours dans ta voiture, traumatisé et le souffle court.")

@@ -7,7 +7,7 @@ def page3(gameState: dict) -> int:
     res: int = -2  # par défaut : cas non prévu
 
     input(
-        "Tu sors de chez toi rapidement et démarres en trombe pour oser espérer arriver à l'heure au travail, mais tu es fatigué.e, si fatigué.e..."
+        "Tu sors de chez toi rapidement et démarres en trombe pour oser espérer arriver à l'heure au travail, \nmais tu es fatigué.e, si fatigué.e..."
         "Tu roules largement au-delà de la vitesse autorisée, mais tant pis !!"
     )
     input("Et ce camion, pourquoi ne reste-t-il pas dans sa voie ??")

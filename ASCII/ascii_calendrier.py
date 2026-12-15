@@ -1,13 +1,12 @@
 """
-ascii_calendrier_1_novembre : animation ANSI demi-blocs "▀" (sans texte extérieur) :
+ascii_calendrier_1_novembre_image : image fixe ANSI demi-blocs "▀" (sans texte extérieur) :
 scène sombre macabre avec un calendrier papier sur la date du "1" novembre
-(feuillets déchirés / cendres, rouge sang, bordeaux, os/cendres), pendant 4 secondes.
+(feuillets déchirés / cendres, rouge sang, bordeaux, os/cendres).
 """
 
 import math
 import os
 import sys
-import time
 
 # Palette macabre sombre : abîme, rouge sang, bordeaux, os/cendres
 FOND_ABIME = (10, 5, 7)
@@ -93,25 +92,16 @@ def melanger(
     )
 
 
-def effacer_ecran() -> None:
-    sys.stdout.write("\033[2J\033[H")
-    sys.stdout.flush()
-
-
 def rendre_calendrier_1_nov(
-    temps: float,
     largeur: int,
     hauteur_lignes_ansi: int,
 ) -> list[str]:
     """
-    Rend un calendrier papier macabre figé sur le 1er novembre, avec légère
-    ondulation, cendres/braises en arrière-plan et pulsation rouge sang.
+    Rend une image fixe d'un calendrier papier macabre sur le 1er novembre,
+    avec cendres/braises en arrière-plan et lueur rouge sang.
     """
     h_px = hauteur_lignes_ansi * 2
     pixels = [[FOND_ABIME for _ in range(largeur)] for _ in range(h_px)]
-
-    pulse = 0.88 + 0.12 * math.sin(temps * 4.2)
-    brise = math.sin(temps * 2.6)
 
     cx = largeur * 0.5
     cy = h_px * 0.52
@@ -147,12 +137,12 @@ def rendre_calendrier_1_nov(
     ux0 = cx - un_dessin_w * 0.5
     uy0 = corps_y0 + (corps_h - un_dessin_h) * 0.5
 
-    # Cendres et braises flottant autour du calendrier (hors du bloc principal)
+    # Cendres et braises fixes autour du calendrier (hors du bloc principal)
     cendres = []
     for i in range(16):
-        phase = (temps * (0.16 + 0.03 * (i % 4)) + i * 0.19) % 1.0
+        phase = (0.14 + i * 0.055) % 1.0
         cote = -1.0 if i % 2 == 0 else 1.0
-        px = cx + cote * (bloc_w * 0.58 + (i % 5) * 2.2 + math.sin(temps * 1.8 + i) * 2.5)
+        px = cx + cote * (bloc_w * 0.58 + (i % 5) * 2.2 + math.sin(i * 1.3) * 2.0)
         py = (h_px * 0.88) - phase * (h_px * 0.76)
         cendres.append((px, py, i % 3 == 0))
 
@@ -168,21 +158,21 @@ def rendre_calendrier_1_nov(
             dist = math.hypot((x - cx) * 0.65, (y - cy) * 0.85)
             rayon = max(9.0, bloc_w * 0.82)
             if dist < rayon:
-                lueur = ((1.0 - dist / rayon) ** 1.8) * 0.28 * pulse
+                lueur = ((1.0 - dist / rayon) ** 1.8) * 0.28
                 col = melanger(col, ROUGE_SANG, lueur)
 
             # Cendres / braises d'arrière-plan
             for cx_p, cy_p, est_braise in cendres:
                 if abs(x - cx_p) < 0.75 and abs(y - cy_p) < 0.75:
                     if est_braise:
-                        col = melanger(ROUGE_SANG, ROUGE_ECLAT, 0.5 * pulse)
+                        col = melanger(ROUGE_SANG, ROUGE_ECLAT, 0.5)
                     else:
                         col = OS_SOMBRE
 
             # Feuillets décalés en arrière-plan pour donner l'épaisseur du bloc
-            for couche, decal, teinte in (
-                (2, 3, PAPIER_USE),
-                (1, 2, OS_SOMBRE),
+            for decal, teinte in (
+                (3, PAPIER_USE),
+                (2, OS_SOMBRE),
             ):
                 if (x0 + decal) <= x <= (x1 + decal) and (y0 + decal) <= y <= (y1 + decal):
                     col = melanger(col, teinte, 0.45)
@@ -219,19 +209,13 @@ def rendre_calendrier_1_nov(
                     if y == by1 + 1:
                         c_page = melanger(c_page, BORDEAUX, 0.65)
 
-                    # Grand chiffre "1" en rouge sang avec légère ondulation verticale
-                    uy_courant = uy0 + brise * 0.35
-                    if ux0 <= x < ux0 + un_dessin_w and uy_courant <= y < uy_courant + un_dessin_h:
+                    # Grand chiffre "1" en rouge sang
+                    if ux0 <= x < ux0 + un_dessin_w and uy0 <= y < uy0 + un_dessin_h:
                         rc = int((x - ux0) / scale_1)
-                        rr = int((y - uy_courant) / scale_1)
+                        rr = int((y - uy0) / scale_1)
                         if 0 <= rr < gh and 0 <= rc < gw:
                             if GLYPHES["1"][rr][rc] == "#":
-                                r_col = melanger(ROUGE_SANG, ROUGE_ECLAT, 0.45)
-                                c_page = (
-                                    min(255, int(r_col[0] * pulse)),
-                                    min(255, int(r_col[1] * pulse)),
-                                    min(255, int(r_col[2] * pulse)),
-                                )
+                                c_page = melanger(ROUGE_SANG, ROUGE_ECLAT, 0.45)
 
                 # Anneaux / reliure sombre en haut du calendrier
                 pas_anneau = max(5, bloc_w // 4)
@@ -252,11 +236,8 @@ def rendre_calendrier_1_nov(
     return lignes
 
 
-def jouer_calendrier_1_nov(duree: float = 4.0, fps: float = 18.0) -> None:
-    """
-    Affiche le calendrier papier sur le 1er novembre pendant environ `duree`
-    secondes (4.0 s par défaut).
-    """
+def afficher_calendrier_1_nov() -> None:
+    """Affiche l'image fixe du calendrier papier sur le 1er novembre."""
     try:
         cols, rows = os.get_terminal_size()
     except OSError:
@@ -264,30 +245,12 @@ def jouer_calendrier_1_nov(duree: float = 4.0, fps: float = 18.0) -> None:
 
     largeur = min(84, max(44, cols - 2))
     hauteur_lignes_ansi = max(12, min(26, rows - 2))
-    cible_frame = 1.0 / max(1.0, fps)
 
-    sys.stdout.write("\033[?25l")
-    effacer_ecran()
-    try:
-        debut = time.perf_counter()
-        while True:
-            maintenant = time.perf_counter()
-            temps = maintenant - debut
-            if temps >= duree:
-                break
-
-            cadre = rendre_calendrier_1_nov(temps, largeur, hauteur_lignes_ansi)
-            sys.stdout.write("\033[H" + "\n".join(cadre) + "\n")
-            sys.stdout.flush()
-
-            reste = cible_frame - (time.perf_counter() - maintenant)
-            if reste > 0:
-                time.sleep(reste)
-    finally:
-        sys.stdout.write("\033[?25h")
-        sys.stdout.flush()
+    cadre = rendre_calendrier_1_nov(largeur, hauteur_lignes_ansi)
+    sys.stdout.write("\n".join(cadre) + "\n")
+    sys.stdout.flush()
 
 
 if __name__ == "__main__":
     if couleurs_disponibles():
-        jouer_calendrier_1_nov(duree=4.0, fps=18.0)
+        afficher_calendrier_1_nov()

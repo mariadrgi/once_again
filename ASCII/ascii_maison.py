@@ -1,7 +1,7 @@
 """
 ascii_maison_bois_jour : animation ANSI demi-blocs "▀" (sans texte) :
-vue de jour devant une grande maison en bois très haute et effrayante,
-avec feuilles d'automne emportées par le vent.
+vue de jour devant une grande maison en bois très haute, biscornue et effrayante,
+entourée d'arbres inquiétants avec feuilles d'automne emportées par le vent.
 
 Palette : abîme, rouge sang, bordeaux, os/cendres + feuilles d'automne.
 """
@@ -73,15 +73,15 @@ class FeuilleAutomne:
         self, largeur: int, h_px: int, rng: random.Random, initial: bool = False
     ) -> None:
         if initial:
-            self.x = rng.uniform(largeur * 0.05, largeur * 0.95)
-            self.y = rng.uniform(h_px * 0.10, h_px * 0.92)
+            self.x = rng.uniform(largeur * 0.04, largeur * 0.96)
+            self.y = rng.uniform(h_px * 0.08, h_px * 0.92)
         else:
-            self.x = rng.uniform(2.0, largeur * 0.28)
-            self.y = rng.uniform(h_px * 0.14, h_px * 0.88)
-        self.vx = rng.uniform(8.5, 19.5)
-        self.vy = rng.uniform(-5.0, 4.0)
+            self.x = rng.uniform(1.0, largeur * 0.25)
+            self.y = rng.uniform(h_px * 0.12, h_px * 0.88)
+        self.vx = rng.uniform(9.0, 21.0)
+        self.vy = rng.uniform(-5.5, 4.0)
         self.phase = rng.uniform(0.0, math.tau)
-        self.v_tournoi = rng.uniform(5.2, 11.8)
+        self.v_tournoi = rng.uniform(5.4, 12.2)
         self.claire = rng.random() < 0.65
 
     def avancer(
@@ -94,47 +94,147 @@ class FeuilleAutomne:
         rng: random.Random,
     ) -> None:
         rafale = vent * (0.75 + 0.45 * math.sin(temps * 2.2 + self.phase))
-        self.x += (self.vx * rafale + 3.2 * math.cos(temps * 4.8 + self.phase)) * dt
+        self.x += (self.vx * rafale + 3.4 * math.cos(temps * 4.8 + self.phase)) * dt
         self.y += (
             self.vy
-            + 6.8 * math.sin(temps * self.v_tournoi + self.phase)
-            - 1.8 * rafale
+            + 7.0 * math.sin(temps * self.v_tournoi + self.phase)
+            - 1.9 * rafale
         ) * dt
 
-        if self.x > largeur - 2 or self.y < 2 or self.y > h_px - 2:
+        if self.x > largeur - 1 or self.y < 1 or self.y > h_px - 1:
             self.reset(largeur, h_px, rng, initial=False)
 
 
-def dessiner_fenetre(
+def decalage_facade(y: int, corniche_y: int, maison_base_y: int, temps: float) -> float:
+    """Affaissement et dévers biscornu de la façade en bois selon la hauteur."""
+    h = max(1.0, maison_base_y - corniche_y)
+    t = max(0.0, min(1.2, (y - corniche_y) / h))
+    # Le haut penche légèrement vers la droite et se tord comme une vieille charpente
+    penchent = (0.55 - t) * 4.2
+    affaissement = math.sin(t * math.pi * 1.35 + 0.4) * 1.5
+    fremissement = 0.25 * math.sin(temps * 1.7 + y * 0.12) * (1.0 - t * 0.5)
+    return penchent + affaissement + fremissement
+
+
+def dessiner_fenetre_biscornue(
     pixels: list[list[tuple[int, int, int]]],
-    x0: int,
-    y0: int,
-    x1: int,
-    y1: int,
+    cx_f: float,
+    cy_f: float,
+    demi_w: float,
+    demi_h: float,
+    inclinaison: float,
     lueur_rouge: float = 0.25,
 ) -> None:
-    """Dessine une fenêtre haute et inquiétante avec encadrement et croisillons."""
+    """Dessine une fenêtre de travers / légèrement bancale avec croisillons."""
     largeur_px = len(pixels[0])
     hauteur_px = len(pixels)
-    cx_f = (x0 + x1) * 0.5
-    cy_f = (y0 + y1) * 0.5
 
-    for y in range(max(1, y0), min(hauteur_px, y1 + 1)):
-        for x in range(max(1, x0), min(largeur_px, x1 + 1)):
-            est_bord = x in (x0, x1) or y in (y0, y1)
-            est_croisillon = (
-                abs(x - cx_f) < 0.75
-                or abs(y - cy_f) < 0.75
-                or abs(y - (y0 + (y1 - y0) * 0.35)) < 0.65
-            )
-            if est_bord or est_croisillon:
-                c_fen = melanger(BOIS_NOIR, OS_SOMBRE, 0.32 if est_bord else 0.18)
-            else:
-                # Vitre sombre / profonde avec léger reflet rouge sang inquiétant
-                c_fen = melanger(FOND_ABIME, ROUGE_SANG, lueur_rouge)
-                if (x + y) % 5 == 0:
-                    c_fen = melanger(c_fen, OS_SOMBRE, 0.15)
-            pixels[y][x] = c_fen
+    x_min = max(1, int(math.floor(cx_f - demi_w - abs(inclinaison) * demi_h - 2)))
+    x_max = min(largeur_px - 1, int(math.ceil(cx_f + demi_w + abs(inclinaison) * demi_h + 2)))
+    y_min = max(1, int(math.floor(cy_f - demi_h - 2)))
+    y_max = min(hauteur_px - 1, int(math.ceil(cy_f + demi_h + 2)))
+
+    for y in range(y_min, y_max + 1):
+        dy = y - cy_f
+        # Légère courbure du cadre de bois
+        courbe_x = inclinaison * dy + 0.18 * math.sin(dy * 0.9)
+        for x in range(x_min, x_max + 1):
+            dx = (x - cx_f) - courbe_x
+            if abs(dx) <= demi_w + 0.45 and abs(dy) <= demi_h + 0.45:
+                est_bord = abs(abs(dx) - demi_w) < 0.75 or abs(abs(dy) - demi_h) < 0.75
+                est_croisillon = (
+                    abs(dx) < 0.65
+                    or abs(dy + demi_h * 0.22) < 0.60
+                )
+                if est_bord or est_croisillon:
+                    c_fen = melanger(BOIS_NOIR, OS_SOMBRE, 0.34 if est_bord else 0.18)
+                else:
+                    c_fen = melanger(FOND_ABIME, ROUGE_SANG, lueur_rouge)
+                    if (x * 3 + y * 5) % 7 == 0:
+                        c_fen = melanger(c_fen, OS_SOMBRE, 0.16)
+                pixels[y][x] = c_fen
+
+
+def dessiner_arbre_horreur(
+    pixels: list[list[tuple[int, int, int]]],
+    base_x: float,
+    base_y: int,
+    hauteur: float,
+    penchant_x: float,
+    temps: float,
+    sens: float = 1.0,
+) -> None:
+    """Dessine un arbre tordu et noueux d'horreur avec quelques feuilles d'automne accrochées."""
+    largeur_px = len(pixels[0])
+    hauteur_px = len(pixels)
+    vent_arbre = math.sin(temps * 1.5 + base_x * 0.08) * 1.4
+
+    # Tronc sinueux qui monte vers le ciel
+    pas = max(1, int(hauteur))
+    points_tronc: list[tuple[int, float, float]] = []
+    for i in range(pas + 1):
+        t = i / pas
+        y = int(round(base_y - t * hauteur))
+        if y < 1 or y >= hauteur_px:
+            continue
+        # Courbe biscornue en S
+        x = (
+            base_x
+            + penchant_x * (t ** 1.3)
+            + math.sin(t * math.pi * 2.1 + sens) * (2.6 * t)
+            + vent_arbre * (t ** 1.6)
+        )
+        epaisseur = max(0.8, (1.0 - t * 0.78) * 2.1)
+        points_tronc.append((y, x, epaisseur))
+
+        x0 = max(1, int(math.floor(x - epaisseur)))
+        x1 = min(largeur_px - 2, int(math.ceil(x + epaisseur)))
+        for ix in range(x0, x1 + 1):
+            dist = abs(ix - x)
+            if dist <= epaisseur:
+                c_tr = melanger(BOIS_NOIR, BORDEAUX, 0.25 if dist < epaisseur * 0.4 else 0.08)
+                if dist > epaisseur * 0.75:
+                    c_tr = melanger(c_tr, OS_SOMBRE, 0.22)
+                pixels[y][ix] = c_tr
+
+    # Branches tordues et effrayantes
+    niveaux_branches = [0.42, 0.60, 0.76, 0.89]
+    for idx, frac in enumerate(niveaux_branches):
+        y_depart = base_y - frac * hauteur
+        x_depart = (
+            base_x
+            + penchant_x * (frac ** 1.3)
+            + math.sin(frac * math.pi * 2.1 + sens) * (2.6 * frac)
+            + vent_arbre * (frac ** 1.6)
+        )
+        for dir_b in (-1.0, 1.0):
+            if idx == 3 and dir_b * sens < 0:
+                continue
+            longueur_b = hauteur * (0.24 - idx * 0.03) * (1.15 if dir_b * sens > 0 else 0.85)
+            angle_b = dir_b * (0.52 + 0.14 * ((idx + (1 if dir_b > 0 else 0)) % 3))
+            longueur_b = max(3.0, longueur_b)
+            etapes = max(4, int(longueur_b * 1.4))
+
+            for s in range(1, etapes + 1):
+                u = s / etapes
+                # Branche qui plonge un peu puis se relève en griffe
+                courbe_b = math.sin(u * math.pi) * 1.2 - (u ** 1.6) * 2.2
+                bx = x_depart + math.sin(angle_b) * longueur_b * u + vent_arbre * (u ** 1.4) * 0.7
+                by = y_depart - math.cos(angle_b) * longueur_b * u + courbe_b
+
+                ix = int(round(bx))
+                iy = int(round(by))
+                if 1 <= ix < largeur_px - 1 and 1 <= iy < hauteur_px:
+                    c_br = melanger(BOIS_NOIR, OS_SOMBRE, 0.14 if u > 0.6 else 0.06)
+                    pixels[iy][ix] = c_br
+                    # Touffe de feuilles d'automne clairsemée au bout de certaines branches
+                    if u > 0.72 and (idx + int(dir_b)) % 2 == 0:
+                        for ox, oy in ((0, 0), (1, 0), (0, -1)):
+                            fx, fy = ix + ox, iy + oy
+                            if 1 <= fx < largeur_px - 1 and 1 <= fy < hauteur_px:
+                                if (fx + fy + idx) % 3 != 0:
+                                    c_f = FEUILLE_CLAIRE if (fx + fy) % 2 == 0 else FEUILLE_FONCEE
+                                    pixels[fy][fx] = melanger(c_f, BORDEAUX, 0.25)
 
 
 def rendre_maison_bois_jour(
@@ -144,11 +244,8 @@ def rendre_maison_bois_jour(
     hauteur_lignes_ansi: int,
 ) -> list[str]:
     """
-    Rend une vue de jour devant une grande maison en bois très haute et effrayante :
-    - ciel diurne dans les tons os / cendres claires
-    - façade en bois haute, étroite et menaçante avec planches verticales,
-      pignon pointu, multiples étages de fenêtres et porche/porte sombre
-    - allée et sol d'automne avec feuilles sèches dans le vent
+    Rend une vue de jour devant une grande maison en bois très haute, biscornue
+    et effrayante, entourée d'arbres et de feuilles d'automne emportées par le vent.
     """
     h_px = hauteur_lignes_ansi * 2
     pixels = [[FOND_ABIME for _ in range(largeur)] for _ in range(h_px)]
@@ -157,14 +254,12 @@ def rendre_maison_bois_jour(
     cx = largeur * 0.5
     vent = 0.85 + 0.45 * math.sin(temps * 1.5)
 
-    # Grande maison en bois très haute (monte presque jusqu'en haut du cadre)
-    maison_w = max(18.0, min(largeur * 0.56, sol_y * 0.72))
-    maison_x0 = int(round(cx - maison_w * 0.5))
-    maison_x1 = int(round(cx + maison_w * 0.5))
+    # Grande maison en bois très haute et légèrement excentrée / biscornue
+    maison_w = max(18.0, min(largeur * 0.50, sol_y * 0.66))
     maison_base_y = sol_y + 1
 
-    toit_pointe_y = max(1, int(round(h_px * 0.04)))
-    corniche_y = max(toit_pointe_y + 4, int(round(h_px * 0.20)))
+    toit_pointe_y = max(1, int(round(h_px * 0.03)))
+    corniche_y = max(toit_pointe_y + 5, int(round(h_px * 0.21)))
 
     # 1. Ciel de jour et sol d'automne
     for y in range(h_px):
@@ -173,19 +268,22 @@ def rendre_maison_bois_jour(
             nx = x / max(1, largeur - 1)
 
             if y < sol_y:
-                # Jour : ciel lumineux os / cendres claires
                 t_ciel = y / max(1, sol_y)
                 ciel = melanger(OS_CLAIR, OS_DOUX, t_ciel * 0.65)
                 nuage = 0.5 + 0.5 * math.sin(nx * 6.0 + temps * 0.12) * math.cos(y * 0.14)
                 ciel = melanger(ciel, OS_SOMBRE, nuage * 0.22)
                 col = ciel
             else:
-                # Sol / cour devant la maison en plein jour
                 prof = (y - sol_y) / max(1, h_px - sol_y)
-                sol = melanger(OS_SOMBRE, melanger(BORDEAUX, FOND_ABIME, 0.55), 0.35 + 0.45 * prof)
-                # Allée menant à l'entrée haute de la maison
-                if abs(x - cx) < (maison_w * 0.18 + prof * maison_w * 0.16):
-                    sol = melanger(sol, OS_DOUX, 0.30)
+                sol = melanger(
+                    OS_SOMBRE,
+                    melanger(BORDEAUX, FOND_ABIME, 0.55),
+                    0.35 + 0.45 * prof,
+                )
+                # Allée tortueuse menant à l'entrée haute
+                centre_allee = cx + math.sin(prof * math.pi * 1.4) * (maison_w * 0.08)
+                if abs(x - centre_allee) < (maison_w * 0.17 + prof * maison_w * 0.16):
+                    sol = melanger(sol, OS_DOUX, 0.28)
                 motif_sol = math.sin(x * 0.72 + y * 1.1) * math.cos(x * 0.36 - y * 0.85)
                 if motif_sol > 0.68:
                     sol = melanger(sol, FEUILLE_FONCEE, 0.65)
@@ -193,30 +291,97 @@ def rendre_maison_bois_jour(
 
             pixels[y][x] = col
 
-    # 2. Toit très pentu / pignon pointu de la maison haute
+    # 2. Arbres d'arrière-plan / flancs de la maison (avant la façade ou autour)
+    dessiner_arbre_horreur(
+        pixels,
+        base_x=max(3.0, cx - maison_w * 0.76),
+        base_y=sol_y + 1,
+        hauteur=h_px * 0.68,
+        penchant_x=3.5,
+        temps=temps,
+        sens=-1.0,
+    )
+    dessiner_arbre_horreur(
+        pixels,
+        base_x=min(largeur - 4.0, cx + maison_w * 0.78),
+        base_y=sol_y + 1,
+        hauteur=h_px * 0.72,
+        penchant_x=-3.2,
+        temps=temps,
+        sens=1.0,
+    )
+    if largeur >= 56:
+        dessiner_arbre_horreur(
+            pixels,
+            base_x=max(2.0, cx - maison_w * 1.05),
+            base_y=sol_y + 2,
+            hauteur=h_px * 0.54,
+            penchant_x=2.2,
+            temps=temps,
+            sens=-1.0,
+        )
+        dessiner_arbre_horreur(
+            pixels,
+            base_x=min(largeur - 3.0, cx + maison_w * 1.06),
+            base_y=sol_y + 2,
+            hauteur=h_px * 0.56,
+            penchant_x=-2.5,
+            temps=temps,
+            sens=1.0,
+        )
+
+    # 3. Cheminée haute et bancale sur le toit
+    chem_cx = cx + maison_w * 0.24
+    chem_bas_y = corniche_y + 2
+    chem_haut_y = max(1, toit_pointe_y - 1)
+    for y in range(chem_haut_y, min(h_px, chem_bas_y + 1)):
+        t_ch = (y - chem_haut_y) / max(1.0, chem_bas_y - chem_haut_y)
+        pench_ch = (0.5 - t_ch) * 2.2
+        demi_ch = max(1.2, maison_w * 0.065)
+        for x in range(max(1, int(chem_cx + pench_ch - demi_ch - 1)), min(largeur - 1, int(chem_cx + pench_ch + demi_ch + 2))):
+            if abs(x - (chem_cx + pench_ch)) <= demi_ch:
+                c_ch = melanger(BOIS_NOIR, OS_SOMBRE, 0.25 if y == chem_haut_y else 0.12)
+                if y % 2 == 0:
+                    c_ch = melanger(c_ch, BORDEAUX, 0.25)
+                pixels[y][x] = c_ch
+
+    # 4. Toit très pentu, pointu et légèrement affaissé / biscornu
     for y in range(toit_pointe_y, min(h_px, corniche_y + 1)):
         t_toit = (y - toit_pointe_y) / max(1.0, corniche_y - toit_pointe_y)
-        demi_w = (maison_w * 0.58) * (t_toit ** 0.92)
-        for x in range(max(1, int(round(cx - demi_w)) - 1), min(largeur - 1, int(round(cx + demi_w)) + 2)):
-            dx = x - cx
+        # Pointe légèrement décalée et creux au milieu du toit
+        creux_toit = math.sin(t_toit * math.pi) * 1.4
+        cx_toit = cx + 1.8 * (1.0 - t_toit) + 0.2 * math.sin(temps * 1.6 + y * 0.2)
+        demi_w = (maison_w * 0.58) * (t_toit ** 0.90) + creux_toit * 0.35
+        for x in range(
+            max(1, int(round(cx_toit - demi_w)) - 1),
+            min(largeur - 1, int(round(cx_toit + demi_w)) + 2),
+        ):
+            dx = x - cx_toit
+            vague_y = y + (abs(dx) / max(1.0, demi_w)) * 1.1 - creux_toit * 0.4
             if abs(dx) <= demi_w:
                 c_toit = melanger(BOIS_NOIR, BORDEAUX, 0.35)
-                # Tuiles / bardeaux horizontaux
-                if y % 2 == 0:
+                if int(round(vague_y)) % 2 == 0:
                     c_toit = melanger(c_toit, OS_SOMBRE, 0.16)
-                # Arête vive du toit éclairée de jour
-                if abs(abs(dx) - demi_w) < 1.1:
+                if abs(abs(dx) - demi_w) < 1.15:
                     c_toit = melanger(c_toit, OS_CLAIR, 0.40)
                 pixels[y][x] = c_toit
 
-    # 3. Façade en bois très haute avec planches verticales et liserés sombres/bordeaux
+    # 5. Façade en bois très haute et biscornue avec planches irrégulières
+    etage_1_y = corniche_y + int((maison_base_y - corniche_y) * 0.33)
+    etage_2_y = corniche_y + int((maison_base_y - corniche_y) * 0.66)
+
     for y in range(corniche_y, min(h_px, maison_base_y + 1)):
-        for x in range(max(1, maison_x0), min(largeur - 1, maison_x1 + 1)):
-            rel_x = (x - maison_x0) / max(1.0, maison_x1 - maison_x0)
+        dec = decalage_facade(y, corniche_y, maison_base_y, temps)
+        # Rétrécissement subtil vers le haut ou évasement inquiétant
+        elarg = math.sin(((y - corniche_y) / max(1.0, maison_base_y - corniche_y)) * math.pi) * 1.3
+        x0 = int(round(cx - maison_w * 0.5 + dec - elarg))
+        x1 = int(round(cx + maison_w * 0.5 + dec + elarg))
+
+        for x in range(max(1, x0), min(largeur - 1, x1 + 1)):
+            rel_x = (x - x0) / max(1.0, x1 - x0)
             rel_y = (y - corniche_y) / max(1.0, maison_base_y - corniche_y)
 
-            # Planches de bois verticales + légère irrégularité effrayante
-            ondulation = math.sin(y * 0.18 + rel_x * 4.0) * 0.35
+            ondulation = math.sin(y * 0.22 + rel_x * 5.0) * 0.55 + math.cos(rel_x * 9.0) * 0.25
             planche_joint = (int(round(x + ondulation)) % 3) == 0
 
             c_bois = melanger(BORDEAUX, BOIS_NOIR, 0.58 + 0.22 * rel_y)
@@ -227,69 +392,99 @@ def rendre_maison_bois_jour(
             elif rel_x > 0.92:
                 c_bois = melanger(c_bois, FOND_ABIME, 0.35)
 
-            # Séparations horizontales d'étages (maison à 3 niveaux)
-            if y in (
-                corniche_y + int((maison_base_y - corniche_y) * 0.33),
-                corniche_y + int((maison_base_y - corniche_y) * 0.66),
-            ):
-                c_bois = melanger(BOIS_NOIR, OS_SOMBRE, 0.32)
+            # Linteaux / séparations d'étages légèrement affaissés
+            aff_etage = int(round(math.sin(rel_x * math.pi) * 1.2))
+            if y in (etage_1_y + aff_etage, etage_2_y + aff_etage):
+                c_bois = melanger(BOIS_NOIR, OS_SOMBRE, 0.34)
 
             pixels[y][x] = c_bois
 
-    # 4. Fenêtres sur 3 étages + haute porte d'entrée sombre
+    # 6. Fenêtres biscornues sur 3 étages + haute porte sombre de travers
     h_facade = max(9, maison_base_y - corniche_y)
-    fen_w = max(3, int(round(maison_w * 0.16)))
-    fen_h = max(3, int(round(h_facade * 0.18)))
+    demi_fw = max(1.5, maison_w * 0.085)
+    demi_fh = max(1.5, h_facade * 0.092)
 
-    gauche_fx0 = maison_x0 + max(2, int(round(maison_w * 0.16)))
-    gauche_fx1 = gauche_fx0 + fen_w
-    droite_fx1 = maison_x1 - max(2, int(round(maison_w * 0.16)))
-    droite_fx0 = droite_fx1 - fen_w
-
-    # Étage 1 (haut) et Étage 2 (milieu) : 2 fenêtres par étage
-    for frac_y in (0.14, 0.44):
-        fy0 = corniche_y + int(round(h_facade * frac_y))
-        fy1 = fy0 + fen_h
+    for idx_et, frac_y in enumerate((0.14, 0.44)):
+        cy_et = corniche_y + h_facade * frac_y
+        dec_et = decalage_facade(int(round(cy_et)), corniche_y, maison_base_y, temps)
         lueur = 0.22 + 0.08 * math.sin(temps * 2.4 + frac_y * 10.0)
-        dessiner_fenetre(pixels, gauche_fx0, fy0, gauche_fx1, fy1, lueur)
-        dessiner_fenetre(pixels, droite_fx0, fy0, droite_fx1, fy1, lueur)
+
+        # Fenêtre gauche (légèrement inclinée dans un sens)
+        dessiner_fenetre_biscornue(
+            pixels,
+            cx_f=cx - maison_w * 0.25 + dec_et - 0.5,
+            cy_f=cy_et + (0.6 if idx_et == 0 else -0.5),
+            demi_w=demi_fw,
+            demi_h=demi_fh,
+            inclinaison=0.14 if idx_et == 0 else -0.11,
+            lueur_rouge=lueur,
+        )
+        # Fenêtre droite (inclinée en sens inverse pour accentuer l'effet biscornu)
+        dessiner_fenetre_biscornue(
+            pixels,
+            cx_f=cx + maison_w * 0.25 + dec_et + 0.6,
+            cy_f=cy_et - (0.5 if idx_et == 0 else 0.7),
+            demi_w=demi_fw * 0.95,
+            demi_h=demi_fh * 1.04,
+            inclinaison=-0.16 if idx_et == 0 else 0.13,
+            lueur_rouge=lueur,
+        )
 
     # Fenêtre étroite sous le pignon (3e niveau très haut)
-    pignon_fy0 = max(toit_pointe_y + 2, corniche_y - max(3, int(round((corniche_y - toit_pointe_y) * 0.52))))
-    pignon_fy1 = corniche_y - 1
-    pignon_fw = max(2, fen_w - 1)
-    dessiner_fenetre(
+    pignon_cy = (toit_pointe_y + corniche_y) * 0.5 + 1.0
+    dessiner_fenetre_biscornue(
         pixels,
-        int(round(cx - pignon_fw * 0.5)),
-        pignon_fy0,
-        int(round(cx + pignon_fw * 0.5)),
-        pignon_fy1,
-        0.30,
+        cx_f=cx + 1.1,
+        cy_f=pignon_cy,
+        demi_w=max(1.1, demi_fw * 0.72),
+        demi_h=max(1.3, (corniche_y - toit_pointe_y) * 0.22),
+        inclinaison=0.12,
+        lueur_rouge=0.30,
     )
 
-    # Rez-de-chaussée : haute porte sombre au centre + deux fenêtres basses
-    porte_w = max(4, int(round(maison_w * 0.20)))
+    # Rez-de-chaussée : deux fenêtres basses + haute porte sombre bancale
+    cy_bas = corniche_y + h_facade * 0.75
+    dec_bas = decalage_facade(int(round(cy_bas)), corniche_y, maison_base_y, temps)
+    dessiner_fenetre_biscornue(
+        pixels,
+        cx_f=cx - maison_w * 0.27 + dec_bas,
+        cy_f=cy_bas + 0.4,
+        demi_w=demi_fw * 0.92,
+        demi_h=demi_fh * 0.92,
+        inclinaison=-0.09,
+        lueur_rouge=0.20,
+    )
+    dessiner_fenetre_biscornue(
+        pixels,
+        cx_f=cx + maison_w * 0.27 + dec_bas,
+        cy_f=cy_bas - 0.4,
+        demi_w=demi_fw * 0.92,
+        demi_h=demi_fh * 0.92,
+        inclinaison=0.10,
+        lueur_rouge=0.20,
+    )
+
+    porte_w = max(4, int(round(maison_w * 0.19)))
     porte_h = max(4, int(round(h_facade * 0.26)))
-    porte_x0 = int(round(cx - porte_w * 0.5))
-    porte_x1 = porte_x0 + porte_w
+    dec_porte = decalage_facade(maison_base_y, corniche_y, maison_base_y, temps)
+    porte_cx = cx + dec_porte
     porte_y1 = maison_base_y
     porte_y0 = porte_y1 - porte_h
 
-    bas_fy0 = corniche_y + int(round(h_facade * 0.72))
-    bas_fy1 = bas_fy0 + fen_h
-    dessiner_fenetre(pixels, gauche_fx0, bas_fy0, gauche_fx1, bas_fy1, 0.20)
-    dessiner_fenetre(pixels, droite_fx0, bas_fy0, droite_fx1, bas_fy1, 0.20)
-
     for y in range(max(1, porte_y0), min(h_px, porte_y1 + 1)):
-        for x in range(max(1, porte_x0), min(largeur - 1, porte_x1 + 1)):
+        rel_p = (y - porte_y0) / max(1.0, porte_y1 - porte_y0)
+        pench_p = (0.5 - rel_p) * 1.4
+        px0 = int(round(porte_cx + pench_p - porte_w * 0.5))
+        px1 = int(round(porte_cx + pench_p + porte_w * 0.5))
+        for x in range(max(1, px0), min(largeur - 1, px1 + 1)):
             c_porte = melanger(FOND_ABIME, ROUGE_PROFOND, 0.35)
-            if x in (porte_x0, porte_x1) or y == porte_y0:
+            if x in (px0, px1) or y == porte_y0:
                 c_porte = melanger(BOIS_NOIR, OS_SOMBRE, 0.35)
-            elif abs(x - cx) < 0.65:
+            elif abs(x - (porte_cx + pench_p)) < 0.65:
                 c_porte = BOIS_NOIR
             pixels[y][x] = c_porte
 
-    # 5. Feuilles d'automne emportées par le vent
+    # 7. Feuilles d'automne emportées par le vent
     for f in feuilles:
         ix = int(round(f.x))
         iy = int(round(f.y))
@@ -313,8 +508,8 @@ def rendre_maison_bois_jour(
 
 def jouer_maison_bois_jour(duree: float = 5.0, fps: float = 18.0) -> None:
     """
-    Joue l'animation de jour devant une grande maison en bois très haute et effrayante
-    avec des feuilles d'automne emportées par le vent.
+    Joue l'animation de jour devant une grande maison en bois très haute, biscornue
+    et effrayante entourée d'arbres, avec feuilles d'automne emportées par le vent.
     """
     try:
         cols, rows = os.get_terminal_size()
@@ -326,7 +521,7 @@ def jouer_maison_bois_jour(duree: float = 5.0, fps: float = 18.0) -> None:
     h_px = hauteur_lignes_ansi * 2
 
     rng = random.Random(91)
-    feuilles = [FeuilleAutomne(largeur, h_px, rng, initial=True) for _ in range(28)]
+    feuilles = [FeuilleAutomne(largeur, h_px, rng, initial=True) for _ in range(30)]
 
     cible_frame = 1.0 / max(1.0, fps)
 

@@ -9,7 +9,7 @@ import time
 def page22(gameState: dict) -> int:
     res: int = -2
     input("Tu roules depuis une trentaine de minutes mais..")
-    input("Cela fais bien aussi une vingtaine de minutes qu'un pickup rouge ce colle le pare-choc arrière..")
+    input("Cela fais bien aussi une vingtaine de minutes qu'un pickup rouge te colle le pare-choc arrière..")
     input("Avec toute cette histoire tu commences à devenir très parano.. Surtout quand tu es incapable de voir le conducteur à cause du pare-brise teinté..")
     input("N'est-ce pas illégal ??")
     input("Bref, au moment où tu commences à paniquer, le pickup ralentit enfin et te laisse de l'espace !")

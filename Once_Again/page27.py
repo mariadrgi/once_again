@@ -101,46 +101,48 @@ def page27(gameState: dict) -> int:
     input("Sa voix tremble et sa gorge semble se serrer..")
     
     input("Tu en aurais presque de la peine..")
-    
-    input(" 'ARRÊTE ! Je ne l'ai pas noyée !! Tu le sais.")
-    
-    input("Tu regardes dans tes poches au cas où il te resterait une fleurs, ou du moins un pétale, preuve fragile de l'amour pour ta mère que tu as, plus que jamais, besoin de prouver à ton père.")
     page_finie : bool = False
-    if gameState["poches"][0] == "Pétale de Camélia" or gameState["poches"][1] == "Pétale de Camélia" :
-        input("Tu sens la fraicheur du doux tissu végétal entre tes doigts.")
+    input(" 'ARRÊTE ! Je ne l'ai pas noyée !! Tu le sais.")
+    if gameState["page10"] :
+        input("Tu regardes dans tes poches au cas où il te resterait une fleurs, ou du moins un pétale, preuve fragile de l'amour pour ta mère que tu as, plus que jamais, besoin de prouver à ton père.")
+    
         
-        input(" 'Regarde !! Je suis même passé au cimetière avant !'")
+        if gameState["poches"][0] == "pétale de Camélia" or gameState["poches"][1] == "pétale de Camélia" :
+            input("Tu sens la fraicheur du doux tissu végétal entre tes doigts.")
+            
+            input(" 'Regarde !! Je suis même passé au cimetière avant !'")
 
-        nom_fleurs : str = input("Souviens-toi vite du nom des fleurs préférées de ta mère : Ce sont les ")
-        reponses_valides = ["Camélias", "Camelias", "camélias", "camelias"]
-        if nom_fleurs in reponses_valides :
-        
-            input("Ton père semble hésiter.. Pourquoi un meurtrier irai-t-il orner la tombe de sa victime ?")
-            input("Les secondes sont longues et pesantes..")
-            input("Il fond en larmes..")
-            input(" 'Viens par là fiston !")
-            input("  Je n'aurais jamais du douter.'")
-            input("Tu es figé sur place.")
-            input("Ton père retire la corde de son cou et descend de son tabouret en manquant de se pendre..")
-            ascii_saisons_fenetre()
-            input("Un an s'est écoulé et tu sembles enfin avoir regagné la confiance de ton père.. ")
-            input("Pauvre homme, tu ne pensais pas tes capacités de mensonges aussi bonnes..")
-            page_finie = True
-            res = 0
-        else :
-            input("Ce ne sont même pas ses fleurs préférées.")
-    else : 
-        input("Rien.")
-        input("Mince !")
+            nom_fleurs : str = input("Souviens-toi vite du nom des fleurs préférées de ta mère : Ce sont les ")
+            reponses_valides = ["Camélias", "Camelias", "camélias", "camelias"]
+            if nom_fleurs in reponses_valides :
+            
+                input("Ton père semble hésiter.. Pourquoi un meurtrier irai-t-il orner la tombe de sa victime ?")
+                input("Les secondes sont longues et pesantes..")
+                input("Il fond en larmes..")
+                input(" 'Viens par là fiston !")
+                input("  Je n'aurais jamais du douter.'")
+                input("Tu es figé sur place.")
+                input("Ton père retire la corde de son cou et descend de son tabouret en manquant de se pendre..")
+                ascii_saisons_fenetre()
+                input("Un an s'est écoulé et tu sembles enfin avoir regagné la confiance de ton père.. ")
+                input("Pauvre homme, tu ne pensais pas tes capacités de mensonges aussi bonnes..")
+                page_finie = True
+                res = 0
+            else :
+                input("Ce ne sont même pas ses fleurs préférées.")
+        else : 
+            input("Rien.")
+            input("Mince !")
 
     if not page_finie :
         input("Un silence. Ton père, ou plutôt ton meurtrier raté, semble pensif.")
         input(" 'Je me suis peut-être emporté..")
         input("  Aide moi à descendre.")
-        input("Cela semblait inespéré ! Que veux tu faire ?" \
+        choix : str = input("Cela semblait inespéré ! Que veux tu faire ?" \
         "\n1) Faire confiance aux liens familiaux et lui tendre la main ?" \
-        "\n2) Il essayé de te tuer pendant les dernières heures ! L'achever ?")
-        choix : str = input("Choix : ")
+        "\n2) Il essayé de te tuer pendant les dernières heures ! L'achever ?" \
+        "\nChoix : ")
+        
         choix = choix_invalide(choix,2)
         if choix == "1" :
             input("Tu lui tends la main fébrilement..")

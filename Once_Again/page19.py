@@ -1,11 +1,8 @@
 from OUTILS.choix_invalide import choix_invalide
 from OUTILS.empocher_clés_maison import empocher_clés_maison
 from ASCII.ascii_horloge_aprem import ascii_horloge
-from ASCII.ascii_dead import ascii_dead
-from ASCII.ascii_remonter_temps import ascii_remonter_temps
 
 # Recherche de la clé
-
 
 def page19(gameState: dict) -> int:
     res: int = -2
@@ -16,7 +13,7 @@ def page19(gameState: dict) -> int:
     gameState["energie"] -= 20
     input(
         "Cela fait maintenant 1h que tu cherches dans relâche et tu commences à fatiguer.. "
-        "Quand tu te souviens que ton père laissait toujours une échelle derrière la maison pour passer par la fenêtre de l'étage qui ne ferme pas, au cas où.."
+        "\nQuand tu te souviens que ton père laissait toujours une échelle derrière la maison pour passer par la fenêtre de l'étage qui ne ferme pas, au cas où.."
     )
     input(
         "Tu te sens ainsi :"
@@ -26,7 +23,7 @@ def page19(gameState: dict) -> int:
     print(
         "Veux-tu :"
         "\n1) Continuer à chercher la clé ?"
-        "\n2) Rentrer en prenant l'échelle ?"
+        "\n2) Essayer de rentrer en prenant l'échelle ?"
     )
     choix: str = input("Choix : ")
     choix = choix_invalide(choix, 2)

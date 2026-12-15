@@ -3,6 +3,7 @@ from OUTILS.jeu_serrure import jeu_serrure
 from ASCII.ascii_horloge_aprem import ascii_horloge
 from ASCII.ascii_dead import ascii_dead
 from ASCII.ascii_remonter_temps import ascii_remonter_temps
+from ASCII.ascii_tiroir import jouer_tiroir
 import random
 
 # Cuisine
@@ -10,10 +11,11 @@ import random
 
 def page21(gameState: dict) -> int:
     res: int = -2
+    page_finie : bool = False
     input("Tu t'avances vers la cuisine qui se situe en face de l'entrée.")
     input("Tous les souvenirs des moments avec ta mère te prennent à la gorge d'un seul coup.")
     input("Tu parcours les plans de travail de la pièce avec nostalgie..")
-    input("Ton regard se pause sur la vielle machine à café.")
+    input("Ton regard se pause sur la vieille machine à café.")
     print(
         "Veux-tu prendre un café ? \n(en sachant que vu l'âge de la cafetière il y a au moins une chance sur deux qu'elle crée un cours circuit..)"
         "\n\n1) Oui"
@@ -25,6 +27,7 @@ def page21(gameState: dict) -> int:
         incendie: int = random.randint(1, 2)
         if incendie == 1:
             res = 23
+            page_finie = True
         elif incendie == 2:
             input("Tout semble bien se passer..")
             ancienne_fatigue: int = gameState["fatigue"]
@@ -34,24 +37,26 @@ def page21(gameState: dict) -> int:
                 f"\n\nFatigue : {ancienne_fatigue}% --> {gameState['fatigue']}%"
             )
             input("Tout en sirotant ton café tu te rappelles que si tu étais venu ici, c'est bien parceque que quelque chose clochait.")
-    elif choix == "2":
+
+    if choix == "2" or not page_finie :
         input("Bon. Tu prends le temps de réfléchir.")
         input("Ton père n'est pas là et cela est normal, mais tu as bien entendu un bruit à l'étage..")
         input("Et cela te glace le sang..")
         input("Tu n'as pas de visuel sur l'entrée, dont le bas des escaliers..")
         input("Soudain tu entends un bruit dans cette direction !!")
-        input("Tu cherches de quoi te défendre donc tu ouvres le tiroià couverts..")
+        input("Tu cherches de quoi te défendre donc tu ouvres le tiroir à couverts..")
         input("Mais ! Il ne veux pas s'ouvrir !")
-        input("Tu souviens que la clé se trouve au dessus du meuble !")
+        input("Tu te souviens que la clé se trouve au dessus du meuble !")
         input("Tu la saisis et essai de la faire rentrer dans la petite serrure..")
         input("Mais avec la panique ta main tremble !!")
         tiroir_ouvert: bool = jeu_serrure()
         if tiroir_ouvert:
+            jouer_tiroir()
             input("Tu te saisis d'un couteau et hurle :")
             input(" 'JE SUIS ARMÉ !!'")
             input("Tu entends alors la porte de l'entrée claquer !")
             input("Tu cours par peur que l'intru t'ai enfermé.e !!")
-            if "clés de la maison" in gameState["meuble_entréé"]:
+            if "les clés de la maison" in gameState["meuble_entréé"]:
                 input("NOOOONNN !!")
                 input("Tu en entends le cliquetis de la serrure et te voilà bloqué.e à l'intérieur !!")
                 input("Dans la panique tu cherches par tous les moyens une possibilité de t'échapper !")
@@ -62,7 +67,7 @@ def page21(gameState: dict) -> int:
                 input("L'échelle est bien là !")
                 res = 24
             else:
-                input(f"Tu récupères en vitesse {gameState['meuble_entréé'][0]} et sors par la porte d'entrée avec ton couteau à la main !")
+                input(f"Tu récupères en vitesse {gameState['meuble_entrée'][0]} et sors par la porte d'entrée avec ton couteau à la main !")
                 input("Personne.")
                 input("C'en est presque paranormal !")
                 input("Soudain, ton téléphone vibre : un message !")
@@ -73,7 +78,7 @@ def page21(gameState: dict) -> int:
                     "\n J'aurais vraiment besoin de ton aide !'"
                 )
                 input("Tu te dépêche de monter dans ta voiture !")
-                if "clés de voiture" in gameState["meuble_entréé"][0]:
+                if "les clés de voiture" in gameState["meuble_entréé"][0]:
                     input("Tu enfonces les clés dans le contact, démarres et fonces vers l'aéroport tout raconter à ton père que tu n'as pas vu depuis si longtemps ..")
                 else:
                     input("Les clés étant restées sur le contact, tu n'as plus qu'à les tourner et foncer vers l'aéroport tout raconter à ton père que tu n'as pas vu depuis si longtemps ..")
