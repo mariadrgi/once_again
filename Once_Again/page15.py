@@ -30,6 +30,8 @@ def page15(gameState: dict) -> int:
         afficher_poches(gameState)
         input("Quelle chance ! Tu vas pouvoir utiliser la cuillère pour creuser un tunnel et sortir d'ici !")
         input("Après quelques efforts, te voilà dehors !!")
+        energie : int = gameState["energie"]-20
+        input(f"Ton énergie en a pris un coup : elle est maintenant à {gameState['energie']} %.")
         input("Veux tu conserver la cuillère au cas où quelqu'un re tente de t'emmurer vivant?")
         print("1) Oui  2)Non")
         choix: str = input("Choix >")

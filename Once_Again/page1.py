@@ -61,5 +61,5 @@ def page1(gameState: dict) -> int:
                 res = 6
         else:
             res = -1
-    res=10
+    
     return res
