@@ -1,9 +1,7 @@
 """
-ascii_reveil_7h07 : animation ANSI demi-blocs "▀" (sans texte extérieur) :
-scène sombre macabre avec un réveil digital affichant "7:07" en écriture rouge
-et les deux points séparant les heures des minutes qui clignotent, pendant 4 secondes.
-
-Palette : abîme sombre, rouge sang, bordeaux, os/cendres.
+ascii_horloge_14_15h : horloge analogique et numérique animée (couleurs ANSI 24-bit)
+dans une ambiance sombre et macabre.
+Les aiguilles tournent de 14h00 à 15h00 en ~3 secondes.
 """
 
 import math
@@ -11,47 +9,15 @@ import os
 import sys
 import time
 
-# Palette macabre sombre précédente : abîme, rouge sang, bordeaux, os blanc cassé
+# Palette macabre sombre : abîme, rouge sang, bordeaux, os blanc cassé
 FOND_ABIME = (10, 5, 7)
 ROUGE_SANG = (220, 28, 42)
-ROUGE_ECLAT = (242, 235, 224)
-ROUGE_ETEINT = (42, 6, 10)
 BORDEAUX = (105, 12, 20)
 ROUGE_PROFOND = (80, 10, 16)
 OS_CLAIR = (225, 215, 205)
-OS_SOMBRE = (148, 132, 118)
+OS_DOUX = (185, 172, 158)
+OS_SOMBRE = (135, 118, 108)
 BOITIER_SOMBRE = (22, 10, 14)
-
-# Glyphes digitaux 5x7 pour '7', ':' et '0'
-GLYPHES_DIGITAIS = {
-    "7": [
-        "#####",
-        "....#",
-        "...#.",
-        "..#..",
-        "..#..",
-        "..#..",
-        "..#..",
-    ],
-    ":": [
-        ".....",
-        "..#..",
-        "..#..",
-        ".....",
-        "..#..",
-        "..#..",
-        ".....",
-    ],
-    "0": [
-        ".###.",
-        "#...#",
-        "#..##",
-        "#.#.#",
-        "##..#",
-        "#...#",
-        ".###.",
-    ],
-}
 
 
 def couleurs_disponibles() -> bool:
@@ -74,15 +40,23 @@ def bg(c: tuple[int, int, int]) -> str:
 RESET = "\033[0m"
 
 
-def melanger(
+def lerp(a: float, b: float, t: float) -> float:
+    return a + (b - a) * t
+
+
+def lerp_couleur(
     c1: tuple[int, int, int], c2: tuple[int, int, int], t: float
 ) -> tuple[int, int, int]:
     t = max(0.0, min(1.0, t))
     return (
-        int(c1[0] + (c2[0] - c1[0]) * t),
-        int(c1[1] + (c2[1] - c1[1]) * t),
-        int(c1[2] + (c2[2] - c1[2]) * t),
+        int(lerp(c1[0], c2[0], t)),
+        int(lerp(c1[1], c2[1], t)),
+        int(lerp(c1[2], c2[2], t)),
     )
+
+
+def ease_in_out(t: float) -> float:
+    return t * t * (3.0 - 2.0 * t)
 
 
 def effacer_ecran() -> None:
@@ -90,162 +64,167 @@ def effacer_ecran() -> None:
     sys.stdout.flush()
 
 
-def rendre_reveil_7h07(
-    temps: float,
+def tracer_segment(
+    pixels: list[list[tuple[int, int, int]]],
+    x0: float,
+    y0: float,
+    x1: float,
+    y1: float,
+    couleur: tuple[int, int, int],
     largeur: int,
-    hauteur_lignes_ansi: int,
-) -> list[str]:
-    """
-    Rend un réveil digital sombre affichant "7:07" en rouge avec les deux points
-    qui clignotent, dans une ambiance sombre et macabre.
-    """
-    h_px = hauteur_lignes_ansi * 2
-    pixels = [[FOND_ABIME for _ in range(largeur)] for _ in range(h_px)]
+    hauteur_px: int,
+    epaisseur: float = 0.85,
+) -> None:
+    """Trace un segment anti-aliasé sur la grille de pixels."""
+    dx = x1 - x0
+    dy = y1 - y0
+    longueur = max(1.0, math.hypot(dx, dy))
+    nb_pas = int(longueur * 3) + 1
+    for i in range(nb_pas + 1):
+        t = i / nb_pas
+        px = x0 + dx * t
+        py = y0 + dy * t
+        for oy in range(-1, 2):
+            for ox in range(-1, 2):
+                ix = int(round(px + ox))
+                iy = int(round(py + oy))
+                if 0 <= ix < largeur and 0 <= iy < hauteur_px:
+                    dist = math.hypot((px + ox) - px, (py + oy) - py)
+                    if dist <= epaisseur:
+                        force = max(0.0, 1.0 - (dist / (epaisseur + 0.35)))
+                        pixels[iy][ix] = lerp_couleur(pixels[iy][ix], couleur, force)
 
-    # Clignotement régulier des deux points (1 Hz : 0.5 s allumé, 0.5 s éteint)
-    points_allumes = (int(temps * 2.0) % 2) == 0
-    # Légère pulsation rouge sur les chiffres
-    pulse = 0.88 + 0.12 * math.sin(temps * 4.5)
+
+def dessiner_horloge(heures_dec: float, largeur: int, hauteur_px: int) -> list[str]:
+    """
+    Dessine l'horloge macabre pour une heure décimale entre 14.0 et 15.0.
+    12h est en haut (-pi/2 en coordonnées écran).
+    """
+    cadre_externe = BORDEAUX
+    cadre_interne = BOITIER_SOMBRE
+    cadran_centre = FOND_ABIME
+    marque_heure = OS_CLAIR
+    marque_minute = ROUGE_PROFOND
+    aiguille_h = OS_DOUX
+    aiguille_m = ROUGE_SANG
+    aiguille_s = ROUGE_SANG
+    pivot = OS_CLAIR
+
+    pixels = [[FOND_ABIME for _ in range(largeur)] for _ in range(hauteur_px)]
 
     cx = largeur * 0.5
-    cy = h_px * 0.50
+    cy = hauteur_px * 0.5
+    ry = max(8.0, hauteur_px * 0.40)
+    rx = min(largeur * 0.42, ry * 1.52)
 
-    # Dimensions du boîtier du réveil
-    cadre_w = max(24, min(largeur - 8, int(largeur * 0.56)))
-    cadre_h = max(12, min(h_px - 6, int(h_px * 0.44)))
-    x0 = int(cx - cadre_w * 0.5)
-    x1 = x0 + cadre_w
-    y0 = int(cy - cadre_h * 0.5)
-    y1 = y0 + cadre_h
-
-    # Écran intérieur du réveil
-    ecran_w = max(16, cadre_w - 6)
-    ecran_h = max(8, cadre_h - 4)
-    ex0 = int(cx - ecran_w * 0.5)
-    ex1 = ex0 + ecran_w
-    ey0 = int(cy - ecran_h * 0.5)
-    ey1 = ey0 + ecran_h
-
-    # Grille des caractères "7:07" (4 glyphes de 5x7 + 1 px d'espacement entre chacun)
-    # Largeur en pixels de glyphe : 5*4 + 1*3 = 23 colonnes, hauteur : 7 lignes
-    suite = ["7", ":", "0", "7"]
-    glyphe_w = 5
-    glyphe_h = 7
-    esp_x = 1
-    total_glyphes_w = len(suite) * glyphe_w + (len(suite) - 1) * esp_x  # 23
-
-    scale_x = max(1.0, (ecran_w - 4) / total_glyphes_w)
-    scale_y = max(1.0, (ecran_h - 2) / glyphe_h)
-    scale = max(1.0, min(scale_x * 0.85, scale_y))
-
-    dessin_w = total_glyphes_w * scale
-    dessin_h = glyphe_h * scale
-    gx0 = cx - dessin_w * 0.5
-    gy0 = cy - dessin_h * 0.5
-
-    # Pré-calcule la position des deux points pour le halo local lorsqu'ils clignotent
-    colon_x = gx0 + (1 * (glyphe_w + esp_x) + glyphe_w * 0.5) * scale
-    colon_y = cy
-
-    for y in range(h_px):
-        ny = y / max(1, h_px - 1)
+    # 1. Disque de l'horloge avec léger dégradé radial sombre
+    for y in range(hauteur_px):
         for x in range(largeur):
-            nx = x / max(1, largeur - 1)
+            nx = (x - cx) / max(1.0, rx)
+            ny = (y - cy) / max(1.0, ry)
+            d = math.hypot(nx, ny)
+            if d <= 1.08:
+                pixels[y][x] = lerp_couleur(cadre_externe, ROUGE_SANG, 0.25)
+            elif d <= 1.0:
+                pixels[y][x] = cadre_interne
+            if d < 0.95:
+                pixels[y][x] = lerp_couleur(cadran_centre, ROUGE_PROFOND, d * 0.55)
 
-            # Fond sombre / table de nuit inquiétante
-            col = melanger(FOND_ABIME, ROUGE_PROFOND, 0.22 + 0.28 * ny)
-            if y > int(h_px * 0.72):
-                # Surface sombre sous le réveil
-                col = melanger(col, BORDEAUX, 0.28)
+    # 2. Graduations des 60 minutes et 12 heures
+    for m in range(60):
+        ang = -math.pi / 2.0 + (m / 60.0) * 2.0 * math.pi
+        est_heure = m % 5 == 0
+        r_ext = 0.91
+        r_int = 0.78 if est_heure else 0.86
+        x_out = cx + rx * r_ext * math.cos(ang)
+        y_out = cy + ry * r_ext * math.sin(ang)
+        x_in = cx + rx * r_int * math.cos(ang)
+        y_in = cy + ry * r_int * math.sin(ang)
+        tracer_segment(
+            pixels,
+            x_in,
+            y_in,
+            x_out,
+            y_out,
+            marque_heure if est_heure else marque_minute,
+            largeur,
+            hauteur_px,
+            epaisseur=0.8 if est_heure else 0.45,
+        )
 
-            # Lueur rouge diffuse projetée autour du réveil
-            dist_reveil = math.hypot((x - cx) * 0.55, y - cy)
-            rayon_lueur = max(8.0, cadre_w * 0.72)
-            if dist_reveil < rayon_lueur:
-                lueur = ((1.0 - dist_reveil / rayon_lueur) ** 1.8) * 0.35 * pulse
-                col = melanger(col, ROUGE_SANG, lueur)
+    # 3. Calcul des angles des aiguilles
+    angle_h = -math.pi / 2.0 + ((heures_dec % 12.0) / 12.0) * 2.0 * math.pi
+    angle_m = -math.pi / 2.0 + ((heures_dec * 60.0 % 60.0) / 60.0) * 2.0 * math.pi
+    angle_s = -math.pi / 2.0 + ((heures_dec * 3600.0 % 60.0) / 60.0) * 2.0 * math.pi
 
-            # Boîtier extérieur du réveil
-            if x0 <= x <= x1 and y0 <= y <= y1:
-                c_boit = melanger(FOND_ABIME, BOITIER_SOMBRE, 0.85)
-                # Liseré discret os / bordeaux sur l'arête supérieure
-                if y == y0 and x0 < x < x1:
-                    c_boit = melanger(c_boit, OS_SOMBRE, 0.25)
-                elif x in (x0, x1) or y in (y0, y1):
-                    c_boit = melanger(c_boit, BORDEAUX, 0.45)
+    # Aiguille des heures (courte et épaisse)
+    hx = cx + rx * 0.46 * math.cos(angle_h)
+    hy = cy + ry * 0.46 * math.sin(angle_h)
+    tracer_segment(pixels, cx, cy, hx, hy, aiguille_h, largeur, hauteur_px, epaisseur=1.05)
 
-                # Écran digital encastré
-                if ex0 <= x <= ex1 and ey0 <= y <= ey1:
-                    c_ecran = melanger((6, 3, 4), ROUGE_ETEINT, 0.35)
+    # Aiguille des minutes (longue et vive)
+    mx = cx + rx * 0.72 * math.cos(angle_m)
+    my = cy + ry * 0.72 * math.sin(angle_m)
+    tracer_segment(pixels, cx, cy, mx, my, aiguille_m, largeur, hauteur_px, epaisseur=0.75)
 
-                    # Vérifie si (x, y) tombe sur un pixel allumé d'un glyphe
-                    allume = False
-                    est_deux_points = False
+    # Aiguille fine de balayage
+    sx = cx + rx * 0.78 * math.cos(angle_s)
+    sy = cy + ry * 0.78 * math.sin(angle_s)
+    tracer_segment(pixels, cx, cy, sx, sy, aiguille_s, largeur, hauteur_px, epaisseur=0.45)
 
-                    if gx0 <= x < gx0 + dessin_w and gy0 <= y < gy0 + dessin_h:
-                        rel_col_float = (x - gx0) / scale
-                        rel_row = int((y - gy0) / scale)
-                        if 0 <= rel_row < glyphe_h:
-                            stride = glyphe_w + esp_x
-                            idx_g = int(rel_col_float // stride)
-                            pos_in_g = int(rel_col_float % stride)
-                            if 0 <= idx_g < len(suite) and pos_in_g < glyphe_w:
-                                ch = suite[idx_g]
-                                if GLYPHES_DIGITAIS[ch][rel_row][pos_in_g] == "#":
-                                    if ch == ":":
-                                        est_deux_points = True
-                                        allume = points_allumes
-                                    else:
-                                        allume = True
+    # Centre de l'horloge
+    for oy in range(-1, 2):
+        for ox in range(-1, 2):
+            ix, iy = int(round(cx + ox)), int(round(cy + oy))
+            if 0 <= ix < largeur and 0 <= iy < hauteur_px:
+                if ox * ox + oy * oy <= 1:
+                    pixels[iy][ix] = pivot
 
-                    if allume:
-                        c_chiffre = melanger(ROUGE_SANG, ROUGE_ECLAT, 0.22)
-                        c_chiffre = (
-                            min(255, int(c_chiffre[0] * pulse)),
-                            min(255, int(c_chiffre[1] * pulse)),
-                            min(255, int(c_chiffre[2] * pulse)),
-                        )
-                        c_ecran = c_chiffre
-                    elif est_deux_points and not points_allumes:
-                        # Deux points éteints : reste discret sur le fond sombre de l'écran
-                        c_ecran = melanger((6, 3, 4), ROUGE_ETEINT, 0.45)
-                    else:
-                        # Petit halo rouge autour des deux points quand ils s'allument
-                        if points_allumes:
-                            d_col = math.hypot((x - colon_x) * 0.7, y - colon_y)
-                            if d_col < max(2.2, scale * 1.4):
-                                h_col = (1.0 - d_col / max(2.2, scale * 1.4)) ** 1.5
-                                c_ecran = melanger(c_ecran, ROUGE_SANG, h_col * 0.45)
-
-                    c_boit = c_ecran
-
-                col = c_boit
-
-            pixels[y][x] = col
-
+    # Conversion en lignes demi-blocs "▀"
     lignes = []
-    for y in range(0, h_px - 1, 2):
+    for y in range(0, hauteur_px - 1, 2):
         haut = pixels[y]
         bas = pixels[y + 1]
-        lignes.append(
-            "".join(fg(haut[x]) + bg(bas[x]) + "▀" for x in range(largeur)) + RESET
-        )
+        ligne = "".join(fg(haut[x]) + bg(bas[x]) + "▀" for x in range(largeur))
+        lignes.append(ligne + RESET)
+
+    # Bandeau numérique 14:00 -> 15:00
+    total_minutes = int(round(heures_dec * 60.0))
+    hh = (total_minutes // 60) % 24
+    mm = total_minutes % 60
+    legende = f"14:00  >>>  {hh:02d}:{mm:02d}  >>>  15:00"
+    marge = max(0, (largeur - len(legende)) // 2)
+    bandeau = (
+        bg(FOND_ABIME)
+        + " " * marge
+        + fg(ROUGE_SANG)
+        + legende
+        + " " * max(0, largeur - marge - len(legende))
+        + RESET
+    )
+    lignes.append(bandeau)
     return lignes
 
 
-def jouer_reveil_7h07(duree: float = 4.0, fps: float = 18.0) -> None:
-    """
-    Affiche le réveil digital "7:07" en rouge avec les deux points clignotants
-    pendant environ `duree` secondes (4.0 s par défaut).
-    """
+def ascii_horloge(duree_totale: float = 3.0) -> None:
+    """Fait tourner les aiguilles de 14h00 à 15h00 en ~3 secondes."""
+    if not couleurs_disponibles():
+        print("14:00 -> 15:00")
+        time.sleep(duree_totale)
+        return
+
     try:
         cols, rows = os.get_terminal_size()
     except OSError:
-        cols, rows = 80, 26
+        cols, rows = 80, 24
 
     largeur = min(84, max(44, cols - 2))
-    hauteur_lignes_ansi = max(12, min(26, rows - 2))
-    cible_frame = 1.0 / max(1.0, fps)
+    hauteur_lignes_ansi = max(10, min(22, rows - 2))
+    hauteur_px = hauteur_lignes_ansi * 2
+
+    heure_debut = 14.0
+    heure_fin = 15.0
+    cible_frame = 1.0 / 24.0
 
     sys.stdout.write("\033[?25l")
     effacer_ecran()
@@ -253,22 +232,28 @@ def jouer_reveil_7h07(duree: float = 4.0, fps: float = 18.0) -> None:
         debut = time.perf_counter()
         while True:
             maintenant = time.perf_counter()
-            temps = maintenant - debut
-            if temps >= duree:
+            ecoule = maintenant - debut
+            if ecoule >= duree_totale:
                 break
 
-            cadre = rendre_reveil_7h07(temps, largeur, hauteur_lignes_ansi)
-            sys.stdout.write("\033[H" + "\n".join(cadre) + "\n")
+            prog = ease_in_out(min(1.0, ecoule / max(0.001, duree_totale)))
+            heure_actuelle = lerp(heure_debut, heure_fin, prog)
+            lignes = dessiner_horloge(heure_actuelle, largeur, hauteur_px)
+            sys.stdout.write("\033[H" + "\n".join(lignes) + "\n")
             sys.stdout.flush()
 
             reste = cible_frame - (time.perf_counter() - maintenant)
             if reste > 0:
                 time.sleep(reste)
+
+        # Frame finale exacte à 15:00
+        lignes_fin = dessiner_horloge(heure_fin, largeur, hauteur_px)
+        sys.stdout.write("\033[H" + "\n".join(lignes_fin) + "\n")
+        sys.stdout.flush()
     finally:
         sys.stdout.write("\033[?25h")
         sys.stdout.flush()
 
 
 if __name__ == "__main__":
-    if couleurs_disponibles():
-        jouer_reveil_7h07(duree=4.0, fps=18.0)
+    ascii_horloge()

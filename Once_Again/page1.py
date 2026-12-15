@@ -34,7 +34,7 @@ def page1(gameState: dict) -> int:
             gameState["anti staminique"] = False
             gameState["poches"][0] = "vide"
             gameState["poches"][1] = "vide"
-            gameState["meuble_entrée"] = "vide"
+            gameState["meuble_entrée"] = []
             gameState["page6"] = False
             jouer_rue_lampadaire()
             input("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment..")
@@ -61,5 +61,5 @@ def page1(gameState: dict) -> int:
                 res = 6
         else:
             res = -1
-
+    res = 11
     return res

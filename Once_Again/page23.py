@@ -39,7 +39,8 @@ def page23(gameState: dict) -> int:
                 ascii_dead()
                 ascii_remonter_temps()
         else:
-            input(f"Tu récupères en vitesse {gameState['meuble_entrée'][0]}, et tu cours dehors !!")
+            if gameState["meuble_entrée"][0] != "vide" :
+                input(f"Tu récupères en vitesse {gameState['meuble_entrée'][0]}, et tu cours dehors !!")
             input("Tu appelles le 18 et juste après avoir été autorisé à raccrocher, tu reçois un message !")
             input(
                 " 'Coucou fiston ! J'ai décidé de rentrer enfin !!"

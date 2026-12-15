@@ -23,16 +23,16 @@ def page10(gameState: dict) -> int:
         print(
             "En arrivant, tu as remarqué un stand de vente de fleurs. Tu n'as rien ramené pour orner la tombe de ta mère..."
             "Peut-être que quelques camélias lui feront plaisir ? Elle les aimait tant..."
-            "1) Tu en achètes quelques uns"
-            "2) Non, c'est juste une visite rapide, je vendrai orner sa tombe comme il se doit plus tard. "
+            "\n1) Tu en achètes quelques uns"
+            "\n2) Non, c'est juste une visite rapide, je vendrai orner sa tombe comme il se doit plus tard. "
         )
 
         choix_1: str = input("Choix : ")
         choix_1 = choix_invalide(choix_1, 2)
         if choix_1 == "1":
             i = poches_libres(gameState)
-            gameState["poches"][i] = "Camélias"
-            input("",end="")
+            gameState["poches"][i-1] = "Camélias"
+            input("")
             afficher_poches(gameState)
             
 
