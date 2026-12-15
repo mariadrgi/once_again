@@ -3,7 +3,7 @@
 
 from OUTILS.choix_invalide import choix_invalide
 tictactoe : list = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
-etat: list = [0]
+
 def affichage(tictactoe : list)-> None :
     for l in range (len(tictactoe)) :
         for c in range(len(tictactoe[l])):
@@ -46,9 +46,9 @@ def jeu_ttt(tictactoe : list )-> list :
 # if i same et y diff et "X " ou "O" -> victoire 
 
 
-def is_done(tictactoe : list ) -> bool :
+def is_done(tictactoe : list ) -> int :
     cases_vides : int = 0
-    win: bool =False 
+    etat : int =0
     gagnant : str = ""
    
     for l in range (len(tictactoe)):
@@ -75,14 +75,14 @@ def is_done(tictactoe : list ) -> bool :
                 cases_vides = cases_vides + 1
     
     if gagnant == "X":
-        etat[0] = 1
+        etat = 1
         print ("perdu")
-        win = True 
+        
 
     elif gagnant == "O":
-        etat[0] = 2
+        etat= 2
         print ("gagné")
-        win = True 
+        
     
   
 
@@ -92,7 +92,7 @@ def is_done(tictactoe : list ) -> bool :
         choix : str =input("Choix >")
         choix_invalide(choix, 2)
         if choix == "1":
-            win = False 
+            
             compteur: int = 1
             for l in range(3):
                 for c in range(3):
@@ -100,18 +100,20 @@ def is_done(tictactoe : list ) -> bool :
                     compteur = compteur + 1
             affichage(tictactoe)
         elif choix == "2":
-            etat[0] = 1
-            win = True 
+            etat = 1
+        
             print ("Dommage ! Tu n'auras donc pas accès au cimetière...")
-    return win
+    return etat
 
 
-def jouer_a_ttt(etat)-> int :
+def jouer_a_ttt()-> int :
     affichage(tictactoe)
-    while not is_done(tictactoe):
+    result : int = is_done(tictactoe)
+    while result ==0 :
         jeu_ttt(tictactoe)
         affichage(tictactoe)
-    return is_done
+        result : int =is_done(tictactoe)
+    return result
     
 
 

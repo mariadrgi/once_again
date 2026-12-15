@@ -57,8 +57,11 @@ def page10(gameState: dict) -> int:
             "\nTu tentes de discuter avec le gardien pour qu'il te laisse entrer, \net il te propose alors cet accord :"
             "\nGardien : 'Soit, c'est bien pour votre défunte maman que je vais vous aider.. \nA condition que vous me battiez au morpion !'"
         )
-
+        
         resultat_ttt: int = jouer_a_ttt()
+        while resultat_ttt== 0:
+           
+            resultat_ttt: int = jouer_a_ttt()
         if resultat_ttt == 2:
             print("Bravo ! Tu pénètres maintenant dans le cimetière suite à cette brillante victoire.")
             res = 15
