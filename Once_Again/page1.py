@@ -7,7 +7,7 @@ import time
 
 def page1(gameState: dict) -> int:
     res: int = -2  # par défaut : cas non prévu
-
+    
     if gameState["tuto"] == True: # Mène vers une mort obligatoire. 
         jouer_rue_lampadaire()
         afficher_calendrier_1_nov()
@@ -68,5 +68,5 @@ def page1(gameState: dict) -> int:
                 res = 6
         else:
             res = -1
-    
+   
     return res

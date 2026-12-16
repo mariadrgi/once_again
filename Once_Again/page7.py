@@ -1,7 +1,8 @@
 from OUTILS.choix_invalide import choix_invalide
 from OUTILS.poches_libres import poches_libres
 from OUTILS.afficher_poches import afficher_poches
-
+from OUTILS.fils import fils 
+import random
 # Démarrage de la voiture.
 
 def page7(gameState: dict) -> int:
@@ -33,8 +34,20 @@ def page7(gameState: dict) -> int:
   |        +---x  x----+    |
   +-------------------------+
     (O)               (O)
-""")
+    """)
     input(" Les fils ont été sectionnés !!! Comment est-ce possible???")
     input(" Bon, peu importe... Tu tentes de les reconnecter. Pour cela, relie le bout d'un fil à l'autre morceau correspondant.")
-    input(" A toi de jouer ! Mais attention, tu n'as pas beaucoup de temps, le moteur est capricieux...")
+    input(" A toi de jouer ! Mais attention,tu n'as pas tes lunettes, donc même si tu as réussi, il y a une chance sur 4 que tu aies fait n'importe quoi...")
+    fils()
+    pb = random.randint(1,4)
+    if pb == 1 :
+        input("Dommage ! Tu avais l'impression d'avoir réussi, mais il semblerait que le moteur ne veuille pas fonctionner...")
+        input("Tu es vraiment bigleux !")
+        input("Tu décides alors de te rendre à pied chez le fleuriste et de retenter ta chance avec la voiture plus tard.")
+        res = 14
+
+    elif pb != 1 :
+        input("Bravo ! Tu as réussi à faire démarrer le moteur !")
+        input(" Tu prends donc la voiture afin de te rendre à la pharmacie pour refaire le plein d'anti-staminiques. Ca serait bête de mourir à cause de quelques cacahuètes...")
+        res = 12
     return res
