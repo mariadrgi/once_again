@@ -4,6 +4,8 @@ from OUTILS.afficher_poches import afficher_poches
 from OUTILS.fils import fils 
 from OUTILS.fils import affichage_fils
 import random
+from ASCII.ascii_voiture import jouer_garage_et_capot
+
 # Démarrage de la voiture.
 
 def page7(gameState: dict) -> int:
@@ -21,6 +23,8 @@ def page7(gameState: dict) -> int:
     input("C'est étrange, tu n'es pas retourné dans cette maison depuis le décès de ta maman.. Et ton père non plus normalement. ")
     input("Quoique, vous avez à peine échangé 2 mots depuis ce tragique évènement.. Peut-être juste qu'il ne te l'avait pas dit..")
     input("Tu es déjà en retard pour le travail : autant ne pas y aller, tu diras que tu étais malade.")
+    input("Tu te diriges vers le garage.")
+    jouer_garage_et_capot()
     input("Tu montes dans ta voiture pour partir mais.. Mais elle ne démarre pas.")
     input("Tu soulèves le capot pour voir si il y a un problème..")
     input(""" 

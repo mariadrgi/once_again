@@ -167,6 +167,6 @@ def page27(gameState: dict) -> int:
             input("Il est incapable de parler.")
             input("Aucune douleur n'est présente dans son regard fixe tant la haine en occupoe la place.")
             input("Petit à petit ses yeux tournent et plus aucun mouvement n'est produit par les spasmes du vieux corps.")
-            input("Tu tournes les talons, sain et sauf mais, \npour la première fois, tu te sens un peu coupable à propos ton double homicide...")
+            input("Tu tournes les talons, sain et sauf mais, \npour la première fois, tu te sens un peu coupable à propos de ton double homicide...")
             res = 0
     return res
