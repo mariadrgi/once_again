@@ -1,6 +1,7 @@
 from OUTILS.choix_invalide import choix_invalide
 from ASCII.ascii_dead import ascii_dead
 from ASCII.ascii_remonter_temps import ascii_remonter_temps
+from ASCII.ascii_escaliers import afficher_escaliers_sombres
 import time
 
 # Chasse à l'homme à l'étage
@@ -8,6 +9,7 @@ import time
 
 def page20(gameState: dict) -> int:
     res: int = -2
+    afficher_escaliers_sombres()
     input("Tu commences ton ascension prudemment.")
     input("La tension augmente à chacun de tes pas sur le bois sombre.")
     input("Chaque forme dans l'obscurité ressemble à une silhouette..")
