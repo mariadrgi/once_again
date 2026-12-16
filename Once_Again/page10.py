@@ -14,7 +14,7 @@ def page10(gameState: dict) -> int:
     gameState["page10"] = True
     trouve: bool = False
     i: int = 0
-    search: str = "fleurs"
+    search: str = "des Camélias"
     while i < len(gameState["poches"]) and not trouve:
         element: str = gameState["poches"][i]
         i += 1
