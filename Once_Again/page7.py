@@ -28,13 +28,13 @@ def page7(gameState: dict) -> int:
   | [BATTERIE]     [MOTEUR] |
   |   +    -         | |    |
   |   |    |         | |    |
-  |   +----+----X----+ |    |
+  |   +----+---x  x--+ |    |
   |        |           |    |
-  |        +----X------+    |
+  |        +---x  x----+    |
   +-------------------------+
     (O)               (O)
 """)
     input(" Les fils ont été sectionnés !!! Comment est-ce possible???")
     input(" Bon, peu importe... Tu tentes de les reconnecter. Pour cela, relie le bout d'un fil à l'autre morceau correspondant.")
-    input(" A toi de jouer ! Mais attention, tu n'as que 3 essais, sinon le risque que le moteur prennes feu est très élevé... Bon courage!")
+    input(" A toi de jouer ! Mais attention, tu n'as pas beaucoup de temps, le moteur est capricieux...")
     return res
