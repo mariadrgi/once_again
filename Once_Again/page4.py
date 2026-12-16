@@ -2,6 +2,7 @@ from ASCII.ascii_dead import ascii_dead
 from ASCII.ascii_remonter_temps import ascii_remonter_temps
 from ASCII.ascii_barre_cereales import jouer_derriere_les_yeux
 
+# Tuto : mort par intoxication.
 
 def page4(gameState: dict) -> int:
     res: int = -2  # par défaut : cas non prévu

@@ -1,11 +1,13 @@
 from OUTILS.choix_invalide import choix_invalide
 from OUTILS.poches_libres import poches_libres
-from OUTILS.afficher_poches import afficher_poches
 from OUTILS.remplacer_contenu_poches import remplacer_contenu_poches
+from ASCII.ascii_horloge_matin import ascii_horloge
 
+# Pause du midi avec plat.
 
 def page8(gameState: dict) -> int:
     res: int = -2  # par défaut : cas non prévu
+    ascii_horloge()
     input("Tu as bien travaillé, et après une dure matinée tu te prépares à engloutir ton repas quand soudain..")
     input("Un nouveau mail !! De... expéditeur inconnu??? Mais que cela peut-il bien être ??")
 

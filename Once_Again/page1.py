@@ -3,11 +3,12 @@ from ASCII.ascii_matin_effrayant import jouer_rue_lampadaire
 from ASCII.ascii_calendrier import afficher_calendrier_1_nov
 import time
 
+# Tuto puis début de partie classique.
 
 def page1(gameState: dict) -> int:
     res: int = -2  # par défaut : cas non prévu
 
-    if gameState["tuto"] == True:
+    if gameState["tuto"] == True: # Mène vers une mort obligatoire. 
         jouer_rue_lampadaire()
         afficher_calendrier_1_nov()
         input("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. \nTu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment..")
@@ -28,7 +29,7 @@ def page1(gameState: dict) -> int:
             res = 4
             gameState["tuto"] = False
 
-    else:
+    else: # Démarre une vraie partie.
         if gameState["jours"] != 0:
             gameState["jours"] -= 1
             gameState["energie"] = 50
@@ -41,7 +42,9 @@ def page1(gameState: dict) -> int:
             gameState["page10"] = False
             jouer_rue_lampadaire()
             afficher_calendrier_1_nov()
+            
             input("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment..")
+            input(f"Sur ton plancher : {gameState['jours']} bâtons à la craie...")
             input("Tu as surement fait un mauvais rêve..")
             print("Sur ta table de chevet, des cachets, \n1) ton anti-staminique \n2) tes vitamines \nL'un réduit votre fatigue et l'autre est ton dernier cachet contre tes alergies..")
 
@@ -53,9 +56,9 @@ def page1(gameState: dict) -> int:
             if choix == "2":
                 gameState["fatigue"] -= 20
                 input(f"Fatigue : {gameState['fatigue']}%\nEnergie : {gameState['energie']}%")
-            print("\nMaintenant :\n1--Tu te recouches 5 minutes, que cela va-t-il bien changer…")
+            print("\nMaintenant :\n1) Tu te recouches 5 minutes, que cela va-t-il bien changer..")
             time.sleep(0.5)
-            print("2--Tu voies que tu as 5 appels manqués de Papa sur ton pc. Depuis quand a-t-il décidé de prendre des nouvelles ? Tu le rappelles…")
+            print("2) Tu voies que tu as 5 appels manqués de Papa sur ton pc. Depuis quand a-t-il décidé de prendre des nouvelles ? Tu le rappelles..")
 
             choix_2 = input("Choix : ")
             choix_2 = choix_invalide(choix_2, 2)

@@ -2,6 +2,7 @@ from ASCII.ascii_dead import ascii_dead
 from ASCII.ascii_remonter_temps import ascii_remonter_temps
 from ASCII.ascii_camion import jouer_face_a_face
 
+# Tuto : mort accident de la route 
 
 def page3(gameState: dict) -> int:
     res: int = -2  # par défaut : cas non prévu

@@ -1,6 +1,7 @@
 import random
 import time
 
+# Demande à l'IA d'explication concernant l'utilisation de la bibliothèque time pour chronométrer le temps de réponde du joueur.
 
 def eviter_voiture() -> bool :
     print("\nTu vas devoir éviter les voitures..")

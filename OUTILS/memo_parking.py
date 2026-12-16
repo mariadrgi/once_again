@@ -1,7 +1,7 @@
 import random
 from OUTILS.chronomètre import chronomètre
 
-# Mini-jeu entièrement codé à la main (sans IA) en s'inspirant de la fonction jeu_tt dans le fichier tictactoe.py, notemment pour l'affichage des liste..
+# Mini-jeu entièrement codé à la main (sans IA) en s'inspirant de la fonction jeu_ttt dans le fichier tictactoe.py, notemment pour l'affichage des listes..
 
 def memo_parking () -> int :
     abscisses : list = ["A","B","C","D","E","F","G","H","I","J"]

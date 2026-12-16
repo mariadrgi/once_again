@@ -1,4 +1,7 @@
 import time
+
+# L'IA nous à juste aidés à comprendre le mécanisme du \r pour retourner au début de la ligne et écrire par dessus le texte actuel.
+
 def chronomètre (sec : int) -> None: 
     for i in range(sec, 0, -1):
         temps : str = str(i)

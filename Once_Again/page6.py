@@ -1,3 +1,6 @@
+
+# Dévérouillage du téléphone après mise à jour.
+
 def page6(gameState: dict) -> int:
     res: int = -2  # par défaut : cas non prévu
     essais: int = 0
@@ -26,7 +29,7 @@ def page6(gameState: dict) -> int:
         +------+-------------------+-------------------------------------------+
         | AIDE RAPIDE :                                                        |
         |  Somme = 6 => au - 2 chiffres égaux à 1 ex : {3,1,1,1} / {2,2,1,1}   |
-        +======================================================================+"""
+        +======================================================================+""" # Exemple de Turing Machine.
     )
 
     while essais < 3 and not trouve:

@@ -17,18 +17,18 @@ def page21(gameState: dict) -> int:
     input("Tu parcours les plans de travail de la pièce avec nostalgie..")
     input("Ton regard se pause sur la vieille machine à café.")
     print(
-        "Veux-tu prendre un café ? \n(en sachant que vu l'âge de la cafetière il y a au moins une chance sur deux qu'elle crée un cours circuit..)"
+        "Veux-tu prendre un café ? \n(en sachant que vu l'âge de la cafetière il y a au moins une chance sur trois qu'elle crée un cours circuit..)"
         "\n\n1) Oui"
         "\n2) Non"
     )
     choix: str = input("Choix : ")
     choix = choix_invalide(choix, 2)
     if choix == "1":
-        incendie: int = random.randint(1, 2)
+        incendie: int = random.randint(1, 3) # Recherche sur internet de la manière dont fonctionne la bibliothèque random. 
         if incendie == 1:
             res = 23
             page_finie = True
-        elif incendie == 2:
+        elif incendie == 2 or incendie == 3 :
             input("Tout semble bien se passer..")
             ancienne_fatigue: int = gameState["fatigue"]
             gameState["fatigue"] -= 20

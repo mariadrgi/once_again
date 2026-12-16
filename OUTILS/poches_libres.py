@@ -1,13 +1,5 @@
-"""
-Fonctions annexes pour les combats.
 
-Ces fonctions ne décident JAMAIS de la page suivante : elles retournent
-une information (ici True / False) et c'est la page qui choisit la suite.
-
-Pour les utiliser dans une page :
-    from OUTILS.combat import poches_libres
-"""
-
+# Permets de savoir l'état des poches.
 
 def poches_libres(gameState: dict) -> int:
     res=1

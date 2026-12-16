@@ -5,7 +5,7 @@ from OUTILS.poches_libres import poches_libres
 from OUTILS.remplacer_contenu_poches import remplacer_contenu_poches
 from ASCII.ascii_cimetiere import jouer_cimetiere_jour
 
-
+# Devant le cimetière.
 
 def page10(gameState: dict) -> int:
     res: int = -2  # par défaut : cas non prévu

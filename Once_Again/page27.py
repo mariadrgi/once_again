@@ -4,7 +4,7 @@ from ASCII.ascii_remonter_temps import ascii_remonter_temps
 from ASCII.ascii_saisons_fenetre import ascii_saisons_fenetre
 import random
 import time
-# Fôret
+# Fôret et fin du jeu.
 
 def page27(gameState: dict) -> int:
     res: int = -2

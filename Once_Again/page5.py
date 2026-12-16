@@ -4,6 +4,8 @@ from OUTILS.afficher_poches import afficher_poches
 from ASCII.ascii_reveil import jouer_reveil_7h07
 from ASCII.ascii_horloge_matin import ascii_horloge
 
+# Réveil après s'être rendormi.
+
 def page5(gameState: dict) -> int:
     res: int = -2  # par défaut : cas non prévu
     input(

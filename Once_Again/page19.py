@@ -2,7 +2,7 @@ from OUTILS.choix_invalide import choix_invalide
 from OUTILS.empocher_clés_maison import empocher_clés_maison
 from ASCII.ascii_horloge_aprem import ascii_horloge
 
-# Recherche de la clé
+# Recherche de la clé dans le jardin.
 
 def page19(gameState: dict) -> int:
     res: int = -2

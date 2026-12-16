@@ -5,7 +5,7 @@ from OUTILS.poches_libres import poches_libres
 from ASCII.ascii_parchemin_manuscrit import ascii_parchemin_manuscrit
 from ASCII.ascii_maison import jouer_maison_bois_jour
 
-# Devant le maison du père
+# Devant la maison du père.
 
 
 def page11(gameState: dict) -> int:

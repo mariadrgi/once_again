@@ -1,7 +1,7 @@
-from OUTILS.choix_invalide import choix_invalide
 from ASCII.ascii_dead import ascii_dead
 from ASCII.ascii_remonter_temps import ascii_remonter_temps
 
+# Accident de la route.
 
 def page16(gameState: dict) -> int:
     res: int = -2  # par défaut : cas non prévu

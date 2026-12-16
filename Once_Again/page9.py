@@ -6,6 +6,7 @@ from ASCII.ascii_remonter_temps import ascii_remonter_temps
 from ASCII.ascii_barre_cereales import jouer_derriere_les_yeux
 import time
 
+# Pause du midi sans avoir de plat.
 
 def page9(gameState: dict) -> int:
     res: int = -2
