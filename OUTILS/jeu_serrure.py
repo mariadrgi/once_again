@@ -16,7 +16,7 @@ def jeu_serrure () -> bool :
         ligne[serrure] = "(S)"
         for i in range (len(ligne)) :
             print(ligne[i],sep="",end="",flush = True)
-        tremblement = random.choice([1,-1])
+        tremblement = random.choice([1,-1,0])
         direction : str = input("\nDroite : 'd'\nGauche : 'q'\nChoix : ")
         while direction not in ["q","d"] :
             direction = input("Entre bien uniquement 'q' ou 'd' !!\nChoix : ")

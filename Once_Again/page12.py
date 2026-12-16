@@ -31,7 +31,7 @@ def page12(gameState: dict) -> int:
     input(" sinon je ne peux pas te faire de fleur.'")
     input("Tu comptes tes pièces :")
     animer_pieces_euro()
-    input("\nLe pharmacien s'impatiente.. Tu as désormais 10 secondes de réflexion pour former les 7€45 avec 7 pièces seulement, par ordre décroissant de valeur !")
+    input("\nLe pharmacien s'impatiente.. Tu as désormais 10 secondes de réflexion pour former les 7€45 avec 7 pièces seulement, par ordre décroissant de valeur ! \n(Tu es chronométré, ça ne sert à rien d'appuyer sur entrer..)")
     time.sleep(5)
     print("\nPour écrire votre réponse rapidement, suivez le schéma suivant : 2€ + 2€ + 50c --> 2,2,0.5")
     time.sleep(5)
@@ -44,7 +44,16 @@ def page12(gameState: dict) -> int:
 
     chronomètre(10)
     debut: float = time.time()
-    réponse: str = input("Tu as 20 secondes : ").strip()
+    réponse = ""
+    appui_entrer : int = 0
+    while réponse == "":
+        
+        if appui_entrer == 1:
+            print("Je t'avais dit de ne pas appuyer sur entrer :/")
+        elif appui_entrer > 1 :
+            print(f"Pour la {appui_entrer}ème fois, IL FAUT APPRENDRE À LIRE LES CONSIGNES !")
+        réponse = input("Tu as 20 secondes : ").strip()
+        appui_entrer += 1
     temps_ecoule: float = time.time() - debut
 
     solution_attendue: str = "2,2,2,1,0.2,0.2,0.05"

@@ -1,6 +1,7 @@
 from ASCII.ascii_camélias import jouer_bouquet_camelias
 from OUTILS.poches_libres import poches_libres
 from OUTILS.remplacer_contenu_poches import remplacer_contenu_poches
+from OUTILS.afficher_poches import afficher_poches
 
 # Fleuriste
 
@@ -29,9 +30,16 @@ def page14(gameState: dict) -> int:
                 input("Bien joué!! Tu en achètes un bouquet.")
                 jouer_bouquet_camelias()
                 
-                poches_libres(gameState)
-                remplacer_contenu_poches(gameState, "des Camélias")
-                res =10
+                place : int = poches_libres(gameState)
+                if place == 0 :
+                    remplacer_contenu_poches(gameState, "des Camélias")
+                elif place == 1 :
+                    gameState['poches'][0] = "des Camélias"
+                elif place == 2 :
+                    gameState['poches'][1] = "des Camélias"
+                afficher_poches(gameState)
+                input("Direction le cimetière, maintenant !")
+                res = 10
             elif fleur not in secret and essais <3:
                 print ("Raté ! Voici un indice pour t'aider :")
                 if essais == 1 :
@@ -41,8 +49,8 @@ def page14(gameState: dict) -> int:
                      print ("Indice 2 : Le nom de la fleur finit par la lettre A. ")
 
     if  not trouve :
-        input("Raté ! Bon, tu ne vas pas aller  rendre visite à maman les mains vides... Autant aller directement chez ton père!")
-        print("Tu passes chez toi pour récupérer ta voiture et te mets en route sans plus tarder. ")
+        input("Raté ! Bon, tu ne vas pas aller rendre visite à maman les mains vides.. Tu reviendras mais en attendant : la vieille maison de ton père !")
+        print("Tu passes chez toi pour récupérer ta voiture qui démarre enfin ! \n(peut-être un faux contact ?) \nEt tu te mets en route sans plus tarder..")
         res =11      
     
     return res

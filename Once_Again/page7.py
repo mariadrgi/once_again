@@ -50,7 +50,7 @@ def page7(gameState: dict) -> int:
         pb = 2
     if pb == 1 :
         input("Dommage ! Tu avais l'impression d'avoir réussi, mais il semblerait que le moteur ne veuille pas fonctionner...")
-        input("Tu es vraiment bigleux !")
+        input("Tu es vraiment bigleux sans tes lunettes !")
         input("Tu décides alors de te rendre à pied chez le fleuriste et de retenter ta chance avec la voiture plus tard.")
         res = 14
 
@@ -60,7 +60,8 @@ def page7(gameState: dict) -> int:
             input("Tu ranges tes lunettes.")
         choix : str = input("Veux-tu, à présent :" \
         "\n1) te rendre directement chez ton père ?" \
-        "\n2) passer à la pharmacie pour reprendre des anti-staminiques ? Il en vaut mieux trop que pas assez !")
+        "\n2) passer à la pharmacie pour reprendre des anti-staminiques ? Il en vaut mieux trop que pas assez !" \
+        "\nChoix : ")
         choix = choix_invalide(choix,2)
         if choix == "1" :
             res = 11
