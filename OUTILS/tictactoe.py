@@ -1,5 +1,5 @@
 
-# fait à la main et aide de l'ia pour coder le redémarrage du jeu en cas d'égalité
+# fait à la main et aide de l'ia seulement pour coder le redémarrage du jeu en cas d'égalité
 # fruit d'un long travail et de beaucoup d'efforts 
 
 from OUTILS.choix_invalide import choix_invalide
