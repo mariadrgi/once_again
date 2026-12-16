@@ -14,7 +14,7 @@ def page13(gameState: dict) -> int:
         input("Ouf, tu te rappelles avoir pris tes antistaminiques ce matin, donc la mort, c'est pas pour tout de suite !")
         input(" Malgré tout, ça t'a coupé l'appétit... Tu as besoin de te changer les idées...")
         input("Tu constates que ton énergie en a pris un coup:")
-        gameState["energie"] -= 20
+        gameState["energie"] -= 10
         input(f"Ton énergie est maintenant à {gameState['energie']} %. Veux tu tenter d'en récupérer un peu en allant checher une boisson énergétique ?")
 
         print("1) Oui  2) Non")
