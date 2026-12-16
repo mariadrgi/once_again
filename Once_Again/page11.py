@@ -1,6 +1,5 @@
 from OUTILS.choix_invalide import choix_invalide
 from OUTILS.afficher_poches import afficher_poches
-from OUTILS.empocher_clés_maison import empocher_clés_maison
 from OUTILS.poches_libres import poches_libres
 from ASCII.ascii_parchemin_manuscrit import ascii_parchemin_manuscrit
 from ASCII.ascii_maison import jouer_maison_bois_jour

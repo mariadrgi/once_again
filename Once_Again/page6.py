@@ -29,7 +29,7 @@ def page6(gameState: dict) -> int:
         +------+-------------------+-------------------------------------------+
         | AIDE RAPIDE :                                                        |
         |  Somme = 6 => au - 2 chiffres égaux à 1 ex : {3,1,1,1} / {2,2,1,1}   |
-        +======================================================================+""" # Exemple de Turing Machine.
+        +======================================================================+""" # Exemple de Turing Machine donné par l'IA et modifié à notre guise.
     )
 
     while essais < 3 and not trouve:

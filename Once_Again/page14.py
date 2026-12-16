@@ -1,8 +1,8 @@
 from ASCII.ascii_camélias import jouer_bouquet_camelias
 from OUTILS.poches_libres import poches_libres
-from OUTILS.afficher_poches import afficher_poches
 from OUTILS.remplacer_contenu_poches import remplacer_contenu_poches
 
+# Fleuriste
 
 def page14(gameState: dict) -> int:
     res: int = -2
@@ -10,9 +10,10 @@ def page14(gameState: dict) -> int:
     input("A travers la vitrine tu vois des tas et des tas de bouquets tous plus superbes les uns que les autres.")
     input("Pourquoi pas acheter un bouquet ? Tu pourras ainsi rendre visite à ta mère au cimetière.")
     input("Mais maman avait une fleur préférée... C'était quoi déjà?")
-    input("Voici un énigme à résoudre pour trouver le nom de cette fleur : \n Je m'ouvre quand le gel s'installe, sans parfum ni épine pour me défendre,"
-    "\n Portant des pétales nets d'un rouge ou d'un blanc glacé —"
-    "\n Et mon nom rappelle une héroïne de roman que la nuit réclamait.")
+    input("Voici une énigme à résoudre pour trouver le nom de cette fleur : " \
+    "\n Mon premier est un synonyme de désastre,"
+    "\n Mon deuxième a soi-disant été découvert par Chrichris Colomb,"
+    "\n Mon 3ème va remplacer tous les métiers y compris le vôtre..")
     input(" A toi de jouer ! Tu as 3 essais pour deviner le nom de la fleur.")
     input("Veille à bien taper le nom sans déterminant devant.")
     secret : list = ["camélia", "camélias", "camelia", "Camélia", "Camelia", "Camélias", ]

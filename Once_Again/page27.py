@@ -2,6 +2,7 @@ from OUTILS.choix_invalide import choix_invalide
 from ASCII.ascii_dead import ascii_dead
 from ASCII.ascii_remonter_temps import ascii_remonter_temps
 from ASCII.ascii_saisons_fenetre import ascii_saisons_fenetre
+from ASCII.ascii_ecran_de_fin import afficher_victoire
 import random
 import time
 # Fôret et fin du jeu.
@@ -128,6 +129,7 @@ def page27(gameState: dict) -> int:
                 input("Pauvre homme, tu ne pensais pas tes capacités de mensonges aussi bonnes..")
                 page_finie = True
                 res = 0
+                afficher_victoire()
             else :
                 input("Ce ne sont même pas ses fleurs préférées.")
         else : 
@@ -169,4 +171,5 @@ def page27(gameState: dict) -> int:
             input("Petit à petit ses yeux tournent et plus aucun mouvement n'est produit par les spasmes du vieux corps.")
             input("Tu tournes les talons, sain et sauf mais, \npour la première fois, tu te sens un peu coupable à propos de ton double homicide...")
             res = 0
+            afficher_victoire()
     return res

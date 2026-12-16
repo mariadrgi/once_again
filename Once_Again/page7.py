@@ -1,8 +1,5 @@
 from OUTILS.choix_invalide import choix_invalide
-from OUTILS.poches_libres import poches_libres
-from OUTILS.afficher_poches import afficher_poches
 from OUTILS.fils import fils 
-from OUTILS.fils import affichage_fils
 import random
 from ASCII.ascii_voiture import jouer_garage_et_capot
 
