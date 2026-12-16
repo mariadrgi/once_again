@@ -8,8 +8,8 @@ import os
 import sys
 import time
 
-LARGEUR = 74
-HAUTEUR_PX = 34  # 17 lignes demi-blocs "▀" -> parchemin compact et fluide
+LARGEUR = 78
+HAUTEUR_PX = 38  # 19 lignes demi-blocs "▀"
 
 TEXTE_NOTE = "La clé est sous le pot de fleur."
 
@@ -59,7 +59,7 @@ def hash_2d(x: int, y: int) -> float:
 
 
 # Glyphes manuscrits sur grille (largeur variable par lettre, hauteur 9 px)
-# '.' = vide, '#' = trait d'encre plein, ':' = plein/léger, '+' = délié/fin de plume
+# '.' = léger, '#' = trait d'encre plein, '+' = délié/fin de plume
 GLYPHES: dict[str, list[str]] = {
     "L": [
         "  ##   ",
@@ -240,45 +240,57 @@ GLYPHES: dict[str, list[str]] = {
 }
 
 
+def _largeur_brute_ligne(phrase: str, espacement_lettre: int = 1) -> int:
+    total = 0
+    for ch in phrase:
+        g = GLYPHES.get(ch, GLYPHES[" "])
+        total += len(g[0]) + espacement_lettre
+    return max(0, total - espacement_lettre)
+
+
 def densite_encre_texte(px: int, py: int, largeur_parchemin: int) -> float:
     """
     Retourne une intensité d'encre [0.0 .. 1.0] pour un pixel (px, py)
     dans le repère du parchemin déroulé.
-    Répartit la phrase sur deux lignes manuscrites centrées.
+    Adapte automatiquement la taille des glyphes pour tenir sans rognage.
     """
     lignes_texte = ["La clé est sous", "le pot de fleur."]
-    h_glyphe = 9
-    interligne = 3
-    bloc_h = len(lignes_texte) * h_glyphe + interligne
-    top_y = (HAUTEUR_PX - bloc_h) // 2 + 1
+    h_glyphe_base = 9
+    espacement_base = 1
+
+    max_brut_w = max(_largeur_brute_ligne(p, espacement_base) for p in lignes_texte)
+    largeur_dispo = max(12.0, largeur_parchemin - 12.0)
+    hauteur_dispo = max(10.0, HAUTEUR_PX - 12.0)
+
+    # Échelle uniforme pour éviter toute déformation et garantir qu'aucune lettre ne déborde
+    echelle_w = largeur_dispo / max(1.0, float(max_brut_w))
+    echelle_h = hauteur_dispo / float(len(lignes_texte) * h_glyphe_base + 3)
+    echelle = min(1.0, echelle_w, echelle_h)
+
+    h_ligne = h_glyphe_base * echelle
+    interligne = 2.5 * echelle
+    bloc_h = len(lignes_texte) * h_ligne + interligne
+    top_y = (HAUTEUR_PX - bloc_h) * 0.5
 
     for idx_ligne, phrase in enumerate(lignes_texte):
-        y0 = top_y + idx_ligne * (h_glyphe + interligne)
-        if not (y0 <= py < y0 + h_glyphe):
+        y0 = top_y + idx_ligne * (h_ligne + interligne)
+        if not (y0 <= py < y0 + h_ligne):
             continue
 
-        # Calcul de la largeur totale de la ligne en pixels
-        espacement_lettre = 1
-        largeur_ligne = 0
-        for ch in phrase:
-            g = GLYPHES.get(ch, GLYPHES[" "])
-            largeur_ligne += len(g[0]) + espacement_lettre
-        largeur_ligne -= espacement_lettre
-
-        start_x = (largeur_parchemin - largeur_ligne) // 2
+        largeur_ligne = _largeur_brute_ligne(phrase, espacement_base) * echelle
+        start_x = (largeur_parchemin - largeur_ligne) * 0.5
         if not (start_x <= px < start_x + largeur_ligne):
             continue
 
         cur_x = start_x
         for ch in phrase:
             g = GLYPHES.get(ch, GLYPHES[" "])
-            w_ch = len(g[0])
+            w_ch = len(g[0]) * echelle
             if cur_x <= px < cur_x + w_ch:
-                # Légère ondulation manuscrite sur la ligne de base
-                ondulation = math.sin(px * 0.14 + idx_ligne * 1.7) * 0.45
-                gy = int(round((py - y0) - ondulation))
-                gx = px - cur_x
-                if 0 <= gy < h_glyphe and 0 <= gx < w_ch:
+                ondulation = math.sin(px * 0.14 + idx_ligne * 1.7) * 0.35 * echelle
+                gy = int((py - y0 - ondulation) / echelle)
+                gx = int((px - cur_x) / echelle)
+                if 0 <= gy < h_glyphe_base and 0 <= gx < len(g[0]):
                     sym = g[gy][gx]
                     if sym == "#":
                         return 0.94
@@ -286,12 +298,12 @@ def densite_encre_texte(px: int, py: int, largeur_parchemin: int) -> float:
                         return 0.62
                     if sym == ".":
                         return 0.42
-            cur_x += w_ch + espacement_lettre
+            cur_x += (len(g[0]) + espacement_base) * echelle
 
     return 0.0
 
 
-def dessiner_parchemin(deroule: float, legende: str) -> list[str]:
+def dessiner_parchemin(deroule: float, legende: str = "") -> list[str]:
     """
     Dessine un parchemin qui se déroule de gauche à droite :
     - deroule dans [0.0 .. 1.0] contrôle l'avancée du rouleau
@@ -301,12 +313,10 @@ def dessiner_parchemin(deroule: float, legende: str) -> list[str]:
     fond_table = (22, 17, 14)
     ombre_table = (12, 9, 7)
 
-    # Marge gauche fixe où s'accroche le bord du parchemin
     marge_gauche = 4
     marge_droite = 3
     zone_utile = LARGEUR - marge_gauche - marge_droite
 
-    # Position x du rouleau qui se déroule
     x_rouleau = marge_gauche + int(round(deroule * zone_utile))
     x_rouleau = max(marge_gauche + 2, min(LARGEUR - marge_droite - 1, x_rouleau))
 
@@ -316,53 +326,50 @@ def dessiner_parchemin(deroule: float, legende: str) -> list[str]:
     for y in range(HAUTEUR_PX):
         for x in range(marge_gauche + 1, x_rouleau + 3):
             if 0 <= x < LARGEUR and 0 <= y < HAUTEUR_PX:
-                # Bord supérieur et inférieur irréguliers
-                bord_haut = 2 + int(round(1.2 * math.sin(x * 0.27) + 0.8 * hash_2d(x, 11)))
+                bord_haut = 2 + int(
+                    round(1.2 * math.sin(x * 0.27) + 0.8 * hash_2d(x, 11))
+                )
                 bord_bas = (
                     HAUTEUR_PX
                     - 3
-                    - int(round(1.2 * math.cos(x * 0.23 + 0.9) + 0.8 * hash_2d(x, 29)))
+                    - int(
+                        round(1.2 * math.cos(x * 0.23 + 0.9) + 0.8 * hash_2d(x, 29))
+                    )
                 )
                 if bord_haut + 1 <= y <= bord_bas + 2:
                     pixels[y][x] = ombre_table
 
     # 2. Surface du parchemin déroulé
     for x in range(marge_gauche, x_rouleau):
-        # Ondulation naturelle des bords haut et bas
         vague_h = 1.15 * math.sin(x * 0.27) + 0.75 * math.cos(x * 0.61 + 0.4)
         vague_b = 1.15 * math.cos(x * 0.23 + 0.9) + 0.75 * math.sin(x * 0.53 - 0.5)
         y_haut = max(2, int(round(2.3 + vague_h)))
         y_bas = min(HAUTEUR_PX - 3, int(round(HAUTEUR_PX - 3.3 + vague_b)))
 
-        # Légère courbure verticale du papier (plus clair au centre, plus chaud sur les bords)
         for y in range(y_haut, y_bas + 1):
-            norm_y = (y - y_haut) / max(1, y_bas - y_haut)  # 0 en haut, 1 en bas
-            dist_bord_y = min(norm_y, 1.0 - norm_y) * 2.0  # 0 sur le bord, 1 au centre
+            norm_y = (y - y_haut) / max(1, y_bas - y_haut)
+            dist_bord_y = min(norm_y, 1.0 - norm_y) * 2.0
 
-            # Distance au bord gauche (vieillissement / roussi) et au rouleau
             dist_gauche = max(0, x - marge_gauche)
             dist_rouleau = max(0, x_rouleau - 1 - x)
             bord_roussi = 1.0 - min(
                 1.0, min(dist_bord_y * 1.35, dist_gauche / 4.0, dist_rouleau / 3.0)
             )
 
-            # Grain fin + fibres + taches d'âge
             grain = hash_2d(x, y)
             fibre = 0.5 + 0.5 * math.sin(x * 0.8 + y * 2.3 + grain * 4.0)
-            tache_ambrée = max(0.0, (hash_2d(x // 4, y // 3) - 0.68) * 3.1)
+            tache_ambree = max(0.0, (hash_2d(x // 4, y // 3) - 0.68) * 3.1)
             tache_sombre = max(0.0, (hash_2d(x // 2 + 19, y // 2 + 7) - 0.86) * 6.5)
 
-            # Palette parchemin vieilli (ivoire chaud -> parchemin doré -> bord roussi brun)
             ivoire_clair = (232, 212, 172)
             parchemin_moyen = (206, 178, 132)
             bord_fonce = (138, 98, 58)
 
             base = lerp_couleur(parchemin_moyen, ivoire_clair, 0.35 + 0.65 * dist_bord_y)
             base = lerp_couleur(base, bord_fonce, bord_roussi * 0.78)
-            base = lerp_couleur(base, (162, 118, 66), tache_ambrée * 0.45)
+            base = lerp_couleur(base, (162, 118, 66), tache_ambree * 0.45)
             base = lerp_couleur(base, (104, 74, 46), tache_sombre * 0.55)
 
-            # Micro-variation du grain et des fibres
             delta = (grain - 0.5) * 18.0 + (fibre - 0.5) * 7.0
             c_papier = (
                 max(0, min(255, int(base[0] + delta))),
@@ -370,10 +377,9 @@ def dessiner_parchemin(deroule: float, legende: str) -> list[str]:
                 max(0, min(255, int(base[2] + delta * 0.75))),
             )
 
-            # 3. Écriture manuscrite (encre brune / ferrogallique légèrement usée)
+            # 3. Écriture manuscrite
             encre = densite_encre_texte(x - marge_gauche, y, zone_utile)
             if encre > 0.0:
-                # Légère irrégularité d'encrage pour un rendu plume/calame authentique
                 tremble_encre = 0.78 + 0.28 * hash_2d(x * 3, y * 5)
                 intensite = min(1.0, encre * tremble_encre)
                 encre_foncee = (36, 22, 14)
@@ -383,16 +389,17 @@ def dessiner_parchemin(deroule: float, legende: str) -> list[str]:
 
             pixels[y][x] = c_papier
 
-    # 4. Rouleau enroulé sur le bord droit (cylindre de papier qui tourne pendant le déroulé)
+    # 4. Rouleau enroulé sur le bord droit
     y_haut_r = max(1, int(round(2.0 + 0.8 * math.sin(x_rouleau * 0.25))))
-    y_bas_r = min(HAUTEUR_PX - 2, int(round(HAUTEUR_PX - 3.0 + 0.8 * math.cos(x_rouleau * 0.25))))
+    y_bas_r = min(
+        HAUTEUR_PX - 2, int(round(HAUTEUR_PX - 3.0 + 0.8 * math.cos(x_rouleau * 0.25)))
+    )
     epaisseur_rouleau = 3
     for y in range(y_haut_r, y_bas_r + 1):
         for dx in range(epaisseur_rouleau):
             rx = x_rouleau + dx
             if 0 <= rx < LARGEUR:
-                # Shading cylindrique + stries de rotation
-                phase_cyl = (dx / max(1, epaisseur_rouleau - 1))
+                phase_cyl = dx / max(1, epaisseur_rouleau - 1)
                 striation = 0.5 + 0.5 * math.sin(y * 1.4 - deroule * 18.0 + dx)
                 c_cyl = lerp_couleur((224, 198, 152), (116, 78, 44), phase_cyl * 0.82)
                 c_cyl = lerp_couleur(c_cyl, (168, 132, 88), striation * 0.28)
@@ -445,12 +452,8 @@ def ascii_parchemin_manuscrit(duree_totale: float = 3.6) -> None:
 
     for i in range(frames + 1):
         prog = ease_parchemin(i / frames)
-        # Démarre avec un tout petit bord déjà roulé (0.08) jusqu'à 1.0
         deroule = 0.08 + 0.92 * prog
-        if i < frames:
-            legende = "déroulage du parchemin..."
-        else:
-            legende = f'« {TEXTE_NOTE} »'
+        legende = f"« {TEXTE_NOTE} »" if i == frames else ""
 
         lignes = dessiner_parchemin(deroule, legende)
         if i > 0:

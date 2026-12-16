@@ -5,7 +5,7 @@ Ces fonctions ne décident JAMAIS de la page suivante : elles retournent
 une information (ici True / False) et c'est la page qui choisit la suite.
 
 Pour les utiliser dans une page :
-    from OUTILS.combat import empocher
+    from OUTILS.combat import poches_libres
 """
 
 

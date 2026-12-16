@@ -9,10 +9,10 @@ from ASCII.ascii_remonter_temps import ascii_remonter_temps
 
 def page18(gameState: dict) -> int:
     res: int = -2
-    input("Tu entres et directement l'odeur de ton enfance te rempli les poumons.")
+    input("Tu entres et directement l'odeur de ton enfance te remplit les poumons.")
     input("Ça faisait si longtemps !")
     input("Mais malgré tout, une tension pesante reigne dans la vieille demeure.")
-    input("Tu remarques un petit pot sur le meuble de l'entrée")
+    input("Tu remarques un petit pot sur le meuble de l'entrée.")
     afficher_poches(gameState)
     print(
         "Veux-tu :"
@@ -34,7 +34,7 @@ def page18(gameState: dict) -> int:
     input("Il est soudain rompu par un léger grincement..")
     input(
         "Exactement le même grincement que celui que tu faisais dans le couloir à l'étage, "
-        "en haut des escaliers, quand tu allais discrètement aux toilettes."
+        "\nen haut des escaliers, quand tu allais discrètement aux toilettes la nuit."
     )
     input("Un frisson glaçant te parcours le dos.. Des cambrioleurs ?")
     print(

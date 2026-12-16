@@ -24,10 +24,11 @@ def page25(gameState: dict) -> int:
         input("Tu fermes ta voiture et remontes le parking jusqu'au hall de l'aéroport le coeur tambourinant dans la poitrine à l'idée de revoir ton père après toutes ces années !!")
     input("Et dire que la dernière fois que tu l'as vu c'était à l'enterrement de maman..")
     input("Il avait eu une permission ce jour là pour venir et il ne t'avait même pas accordé un mot..")
-    input("Alors que tu n'avais que 8 ans !")
     print("Tu fermes ta voiture à clé.")
-    gameState["poches"][poches_libres - 1] = "clés de voiture"
-    afficher_poches(gameState)
+    place = poches_libres(gameState)
+    if place != 0 :
+        gameState["poches"][place - 1] = "les clés de voiture"
+        afficher_poches(gameState)
     input("Tu cherches ton père littéralement partout mais il reste introuvable !")
     input("Tu jettes un coup d'oeil à ta montre connectée..")
     input("MAIS ??")

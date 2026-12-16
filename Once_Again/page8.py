@@ -1,97 +1,92 @@
 from OUTILS.choix_invalide import choix_invalide
 from OUTILS.poches_libres import poches_libres
 from OUTILS.afficher_poches import afficher_poches
+from OUTILS.remplacer_contenu_poches import remplacer_contenu_poches
 
 
 def page8(gameState: dict) -> int:
     res: int = -2  # par défaut : cas non prévu
-    input("Tu arrives au travail, et après une dure matinée tu te prépares à engloutir ton repas quand soudain...")
-    input(" Un nouveau mail !! De... expéditeur inconnu??? Mais que cela peut-il bien être??")
+    input("Tu as bien travaillé, et après une dure matinée tu te prépares à engloutir ton repas quand soudain..")
+    input("Un nouveau mail !! De... expéditeur inconnu??? Mais que cela peut-il bien être ??")
 
-    print(
-        " Tu hésites entre :"
-        "1) Ouvrir ce mystérieux mail..."
-        "2) Le supprimer, c'est sûrement un scam... Bon appétit !"
+    choix: str = input(
+        "Tu hésites entre :"
+        "\n1) Ouvrir ce mystérieux mail..."
+        "\n2) Le supprimer, c'est sûrement un scam... Bon appétit !" \
+        "\nChoix : "
     )
-    choix: str = input("Choix > ")
+    
     choix = choix_invalide(choix, 2)
 
     if choix == "1":
-        input(" Tu ouvres le mail mystérieux et ce message s'affiche : ")
+        input("Tu ouvres le mail mystérieux et ce message s'affiche : ")
         input(
-            "Tu crois que l'univers est en train de te punir par hasard."
-            "Regarde autour de toi : le même café froid, le même trajet, la même fin."
-            "Tu oublies à chaque réveil, mais moi je compte chaque seconde."
-            "Ce jour-là, c'est toi qui as tout fait basculer."
-            "Tu as eu droit à des centaines de matins."
-            "Elle, elle n'a eu qu'une seule fin."
+            "\n 'Tu crois que l'univers est en train de te punir par hasard."
+            "\n Regarde autour de toi : le même café froid, le même trajet, la même fin."
+            "\n Tu oublies à chaque réveil, mais moi je compte chaque seconde."
+            "\n Ce jour-là, c'est toi qui as tout fait basculer."
+            "\n Tu as eu droit à des centaines de matins."
+            "\n Elle, elle n'a eu qu'une seule fin."
         )
 
         input(
-            "Trouve la réponse à cette énigme pour lire la suite du message. "
-            "Tu n'as que 3 essais."
+            "\n Trouve la réponse à cette énigme pour lire la suite du message. "
+            "\n Tu n'as que 3 essais."
         )
         print(
-            " Je n'ai ni voix ni visage, mais j'accompagne chaque départ."
-            "Je ne suis pas un lieu, pourtant tout le monde finit par m'atteindre."
-            "Pour toi, je suis une porte qui se referme toujours trop tôt ;"
-            "pour elle, j'ai été un silence sans lendemain."
-            "Qui suis-je ? "
+            "\n Je n'ai ni voix ni visage, mais j'accompagne chaque départ."
+            "\n Je ne suis pas un lieu, pourtant tout le monde finit par m'atteindre."
+            "\n Pour toi, je suis une porte qui se referme toujours trop tôt ;"
+            "\n pour elle, j'ai été un silence sans lendemain."
+            "\n Qui suis-je ?'"
         )
 
-        reponse: str = "la mort"
+        reponse: list = ["la mort","La mort","La Mort","LA MORT","la Mort"]
         essais: int = 0
         trouve: bool = False
 
-        while essais < 3 and not trouve:
-            mdp: str = input("Entrez votre réponse : ")
+        while essais < 3 and not trouve :
+            mdp: str = input("Entre ta réponse : ")
             essais += 1
-            if mdp == reponse:
+            if mdp in reponse :
                 trouve = True
             else:
                 input(" Mauvaise réponse")
 
         if trouve:
             input(
-                "Tu as trouvé ! Qui l'aurait cru... Tu as toujours été si tête en l'air... "
-                "Tu devrais te dépêcher d'aller vérifier que tout va bien chez ton père..."
-                "N'oublie pas que pour entrer tu auras besoin de la clé, sous le pot de fleurs à l'entrée. "
-                "A très vite..."
+                "\nTu as trouvé ! Qui l'aurait cru... Tu as toujours été si tête en l'air... "
+                "\nTu devrais te dépêcher d'aller vérifier que tout va bien chez ton père..."
+                "\nN'oublie pas que pour entrer tu auras besoin de la clé, sous le pot de fleurs à l'entrée. "
+                "\nA très vite..."
             )
-            print(
-                " Mais qu'est ce que c'est que cette histoire ??? "
-                "Tu devrais peut -être aller vérifier que ton père va bien... Ou alors, c'est peut-être un piège ??!!"
-                "Que faire ?"
-                "1) Tu t'empresses de rejoindre la maison de ton père"
-                "2) C'est n'importe quoi ! Tu ferais mieux d'aller faire un tour au cimetière pour rendre visite à ta mère pour la Toussaint..."
-            )
-
-            choix_2: str = input(" Choix > ")
+            input("Mais qu'est ce que c'est que cette histoire ??? ")
+            input("\nTu devrais peut-être aller vérifier que ton père va bien.. Mais il n'habite plus ici depuis longtemps ! Ou alors, c'est peut-être un piège ??!!")
+            input("\nQue faire ?")
+            choix_2: str = input("\n1) Tu t'empresses de rejoindre la maison de ton père."
+                "\n2) C'est n'importe quoi ! Tu ferais mieux d'aller faire un tour au cimetière pour rendre visite à ta mère pour la Toussaint.." \
+                "\nChoix : ")
+            
             choix_2 = choix_invalide(choix_2, 2)
 
             if choix_2 == "1":
                 res = 11
-                input(" Tu te connais; tu vas oublier l'emplacement de la clé")
 
-                input("Peut-être serait-il judicieux de noter l'emplacement de la clé pour ne pas oublier ?? Attention, tu perds une place dans tes poches.")
+                input("Peut-être serait-il judicieux de noter l'emplacement de la clé pour ne pas oublier ?? \nAttention, tu perds une place dans tes poches.")
                 print(
-                    "1) Oui"
-                    "2) Non"
+                    "\n1) Oui"
+                    "\n2) Non"
                 )
-                choix_3: str = input(" Choix > ")
+                choix_3: str = input("Choix : ")
                 choix_3 = choix_invalide(choix_3, 2)
                 if choix_3 == "1":
-                    poches_libres(gameState)
-                    afficher_poches(gameState)
-                    print(
-                        "ajouter la note dans votre poche gauche? "
-                        "1)Oui"
-                        "2)Non "
-                    )
-                    choix_4: str = input("Choix >")
-                    choix_4 = choix_invalide(choix_4, 2)
-                    if choix_4 == "1":
-                        gameState["poches"][1] = "note"
+                    poche_libre : int = poches_libres(gameState)
+                    if poche_libre == 0 :
+                        remplacer_contenu_poches(gameState,"tes notes")
+                    else :
+                        gameState["poches"][poche_libre-1]= "tes notes"
+                elif choix_3 == "2" :
+                    input("Tu pars vers la maison de ton enfance sans plus attendre..")
             elif choix_2 == "2":
                 res = 16
 

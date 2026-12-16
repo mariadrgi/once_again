@@ -1,6 +1,6 @@
 from OUTILS.choix_invalide import choix_invalide
 from ASCII.ascii_matin_effrayant import jouer_rue_lampadaire
-from ASCII.ascii_calendrier import jouer_calendrier_1_nov
+from ASCII.ascii_calendrier import afficher_calendrier_1_nov
 import time
 
 
@@ -9,15 +9,15 @@ def page1(gameState: dict) -> int:
 
     if gameState["tuto"] == True:
         jouer_rue_lampadaire()
-        jouer_calendrier_1_nov()
+        afficher_calendrier_1_nov()
         input("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. \nTu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment..")
-        input(f"Fatigue : {gameState['fatigue']}%\nEnergie : {gameState['energie']}%.")
+        input(f"Fatigue : {gameState['fatigue']}%\nEnergie : {gameState['energie']}%")
         print("\nSur votre table de chevet, des cachets : \n\n1) bleus \n2) verts \nL'un est vos vitamines et l'autre est votre dernier cachet d'anti-staminiques.")
 
         choix: str = input("\nChoix : ")
         choix = choix_invalide(choix, 2)
 
-        print("Vous en verrez les effets dans quelques minutes... \n\nVoulez vous : \n\n1) aller au travail coûte que coûte ? \n2) chercher un truc à manger ?")
+        print("\nVous en verrez les effets dans quelques minutes... \n\nVoulez vous : \n\n1) aller au travail coûte que coûte ? \n2) chercher un truc à manger ?")
 
         choix_2: str = input("\nChoix : ")
         choix_2 = choix_invalide(choix_2, 2)
@@ -38,11 +38,12 @@ def page1(gameState: dict) -> int:
             gameState["poches"][1] = "vide"
             gameState["meuble_entrée"] = []
             gameState["page6"] = False
+            gameState["page10"] = False
             jouer_rue_lampadaire()
-            jouer_calendrier_1_nov()
+            afficher_calendrier_1_nov()
             input("Tu ouvres les yeux, tu as froid, le frigo fait du bruit, il y a du brouillard dehors, il fait noir. Tu regardes l'heure : il est 6h06, sans savoir pourquoi, tu es envahi par un mauvais présentiment..")
             input("Tu as surement fait un mauvais rêve..")
-            print("Sur ta table de chevet, des cachets, 1) ton anti-staminique et 2) tes vitamines \nL'un réduit votre fatigue et l'autre est ton dernier cachet contre tes alergies..")
+            print("Sur ta table de chevet, des cachets, \n1) ton anti-staminique \n2) tes vitamines \nL'un réduit votre fatigue et l'autre est ton dernier cachet contre tes alergies..")
 
             choix = input("Choix : ")
             choix = choix_invalide(choix, 2)
@@ -51,8 +52,8 @@ def page1(gameState: dict) -> int:
                 input("Vous avalez cela rapidement")
             if choix == "2":
                 gameState["fatigue"] -= 20
-                input(f"Fatigue : {gameState['fatigue']}%\nEnergie : {gameState['energie']}%.")
-            print("Maintenant :\n1--Tu te recouches 5 minutes, que cela va-t-il bien changer…")
+                input(f"Fatigue : {gameState['fatigue']}%\nEnergie : {gameState['energie']}%")
+            print("\nMaintenant :\n1--Tu te recouches 5 minutes, que cela va-t-il bien changer…")
             time.sleep(0.5)
             print("2--Tu voies que tu as 5 appels manqués de Papa sur ton pc. Depuis quand a-t-il décidé de prendre des nouvelles ? Tu le rappelles…")
 
@@ -64,6 +65,5 @@ def page1(gameState: dict) -> int:
                 res = 6
         else:
             res = -1
-    res =7
     
     return res

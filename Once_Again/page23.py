@@ -28,10 +28,10 @@ def page23(gameState: dict) -> int:
             ascii_remonter_temps()
     elif choix == "2":
         input("Tu te précipite vers l'entrée dans la fumée en respirant dans ton t-shirt !")
-        if "clés de la maison" in gameState["meuble_entrée"]:
+        if "les clés de la maison" in gameState["meuble_entrée"]:
             input("Mais au moment où tu te diriges vers l'entrée, tu entends le cliqueti de la porte !")
             input("NOOONN !")
-            input("Tu n'aurais jamais dû poser les clés de la maison sur le meuble !")
+            input("Tu n'aurais jamais dû poser les les clés de la maison sur le meuble !")
             input("Te voilà enfermé dans ce piège mortel !!")
             input("Tu perds conscience et tu commences à dégager une odeur de barbecue..")
             res = 1
@@ -49,7 +49,7 @@ def page23(gameState: dict) -> int:
                 "\n J'aurais vraiment besoin de ton aide !'"
             )
             input("Mais qu'est-ce que c'est que ce bazard ! Cela fait tellement longtemps !")
-            if "clés de voiture" in gameState["meuble_entrée"]:
+            if "les clés de voiture" in gameState["meuble_entrée"]:
                 input("Tu montes en voiture, enfonces la clé et démarres en trombe.")
             else:
                 input("Tu montes en voiture, tournes la clé qui est heureusement toujours là, et démarres en trombe.")

@@ -2,6 +2,7 @@ from OUTILS.choix_invalide import choix_invalide
 from OUTILS.afficher_poches import afficher_poches
 from OUTILS.chronomètre import chronomètre
 from OUTILS.poches_libres import poches_libres
+from OUTILS.remplacer_contenu_poches import remplacer_contenu_poches
 from ASCII.ascii_dead import ascii_dead
 from ASCII.ascii_remonter_temps import ascii_remonter_temps
 from ASCII.ascii_pieces import animer_pieces_euro
@@ -26,11 +27,11 @@ def page12(gameState: dict) -> int:
     input(" cela fait maintenant 8 ans que je viens dans cette pharmacie.")
     input(" Êtes vous certain qu'il n'y a aucun moyen de s'arranger ?'")
     input("\n 'Mmmhh,")
-    input(" à vrai dire il me faut exactement 7€46 en petite monnaie pour ma caisse du soir, ")
+    input(" à vrai dire il me faut exactement 7€45 en petite monnaie pour ma caisse du soir, ")
     input(" sinon je ne peux pas te faire de fleur.'")
     input("Tu comptes tes pièces :")
     animer_pieces_euro()
-    input("\nLe pharmacien s'impatiente.. Tu as désormais 10 secondes de réflexion pour former les 7€45 avec 7 pièces seulement, par ordre croissant de valeur !")
+    input("\nLe pharmacien s'impatiente.. Tu as désormais 10 secondes de réflexion pour former les 7€45 avec 7 pièces seulement, par ordre décroissant de valeur !")
     time.sleep(5)
     print("\nPour écrire votre réponse rapidement, suivez le schéma suivant : 2€ + 2€ + 50c --> 2,2,0.5")
     time.sleep(5)
@@ -43,9 +44,7 @@ def page12(gameState: dict) -> int:
 
     chronomètre(10)
     debut: float = time.time()
-    réponse: str = ""
-    while time.time() - debut <= 20:
-        réponse = input("Tu as 20 secondes : ").strip()
+    réponse: str = input("Tu as 20 secondes : ").strip()
     temps_ecoule: float = time.time() - debut
 
     solution_attendue: str = "2,2,2,1,0.2,0.2,0.05"
@@ -92,9 +91,11 @@ def page12(gameState: dict) -> int:
         else:
             gameState["anti staminique"] = True
             place = poches_libres(gameState)
-            if place in ("1", "2"):
+            if place == 1 or place == 2:
                 gameState["poches"][int(place) - 1] = "anti-staminiques"
                 afficher_poches(gameState)
+            else :
+                remplacer_contenu_poches(gameState,"anti-staminiques")
             input("Et en reprenant la route pour te rendre au cimetière, tu vois une barre de céréals sans doute laissée par ton père entre les sièges avants.")
             print("La manger ? \n1) Oui \n2) Non")
             choix: str = input("Choix : ")

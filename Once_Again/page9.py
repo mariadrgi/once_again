@@ -11,8 +11,8 @@ def page9(gameState: dict) -> int:
     res: int = -2
     ascii_horloge()
     print(
-        "Tu as travaillé toute la matinée... Ton ventre te harcèle."
-        "\nTu devrais regarder tes mails mais tu dois aussi rendre visite à ta mère au cimetière avant qu'il ferme alors avant tu hésites entre : \n1) aller t'acheter à manger, \n2) aller à la pharmacie pour racheter des anti-staminiques\n\n(En tapant 3, tu peux mettre tes mains dans tes poches pour savoir ce qu'il y a dedans !)"
+        "Tu as travaillé toute la matinée.. Ton ventre te harcèle."
+        "\nTu devrais regarder tes mails mais tu dois aussi rendre visite à ta mère au cimetière avant qu'il ferme. \nAlors avant tu hésites entre : \n1) aller t'acheter à manger, \n2) aller à la pharmacie pour racheter des anti-staminiques\n\n(En tapant 3, tu peux mettre tes mains dans tes poches pour savoir ce qu'il y a dedans !)"
     )
     time.sleep(2)
     print("Pour rappel tu te sens ainsi :")
