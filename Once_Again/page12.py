@@ -80,7 +80,7 @@ def page12(gameState: dict) -> int:
     else:
         input("'Je te remercie ! Voici votre boite de Tukrevpa ! Bonne dernière journée !'")
         input("'Aurevoir !'")
-        input("Attendez ? Pourquoi a-t-il dit cela ? Bref, cela n'a pas d'importance.. Hop les cachets sont avalés")
+        input("Attendez ? Pourquoi a-t-il dit cela ? Bref, cela n'a pas d'importance.. Hop ! les cachets sont avalés.")
         if gameState["anti staminique"] == True:
             res = 1
             input("A peine arrivé sur le trottoir, tu sens ton coeur s'emballer et une douleur horrible dans la poitrine..")

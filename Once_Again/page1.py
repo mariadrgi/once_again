@@ -1,6 +1,8 @@
 from OUTILS.choix_invalide import choix_invalide
+from OUTILS.afficher_poches import afficher_poches
 from ASCII.ascii_matin_effrayant import jouer_rue_lampadaire
 from ASCII.ascii_calendrier import afficher_calendrier_1_nov
+
 import time
 
 # Tuto puis début de partie classique.
@@ -48,15 +50,29 @@ def page1(gameState: dict) -> int:
             input("Tu as surement fait un mauvais rêve..")
             print("Sur ta table de chevet, des cachets, \n1) ton anti-staminique \n2) tes vitamines \nL'un réduit votre fatigue et l'autre est ton dernier cachet contre tes alergies..")
 
-            choix = input("Choix : ")
+            choix : str = input("Choix : ")
             choix = choix_invalide(choix, 2)
             if choix == "1":
                 gameState["anti staminique"] = True
-                input("Vous avalez cela rapidement")
+                input("Vous avalez cela rapidement.")
             if choix == "2":
                 gameState["fatigue"] -= 20
                 input(f"Fatigue : {gameState['fatigue']}%\nEnergie : {gameState['energie']}%")
-            print("\nMaintenant :\n1) Tu te recouches 5 minutes, que cela va-t-il bien changer..")
+            
+            choix = input("Tu es légèrement daltonien, et tu as des lunettes te permettant de retrouver une vision claire des couleurs.." \
+            "\nSeulement, tu ne peux les porter qu'occasionnelement sinon tu as la gerbe, veux-tu :" \
+            "\n1) les emporter dans tes poches ?" \
+            "\n2) les laisser ici ? Tu gardes tes poches libres !" \
+            "\nChoix : ")
+            choix = choix_invalide(choix,2)
+            if choix == "1" :
+                input("Tu les glisses dans leur boite puis dans ta poche.")
+                gameState["poches"][0] = "tes lunettes"
+            elif choix =="2" :
+                input("Chacun ses décisions..")
+            afficher_poches(gameState)
+            
+            print("\nMaintenant tu es assez fatigué :\n1) Tu te recouches 5 minutes, que cela va-t-il bien changer..")
             time.sleep(0.5)
             print("2) Tu voies que tu as 5 appels manqués de Papa sur ton pc. Depuis quand a-t-il décidé de prendre des nouvelles ? Tu le rappelles..")
 

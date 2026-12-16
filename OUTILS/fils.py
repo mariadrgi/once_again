@@ -57,7 +57,6 @@ def fils()-> None :
     ord_b2 =random.choice(libre2)
 
     print ("Relie chaque fil à celui qui lui correspond !")
-    print("Pour cela, entre le numéro du fil à déplacer puis fais le monter ou descendre en choisissant soit haut (h) ou bas (b).")
 
    
     print("Commence par t'occuper du fil numéro 1. Déplace le avec 1(haut) ou 2(bas).")
@@ -69,10 +68,8 @@ def fils()-> None :
         if choix == "1":
             if ord_a1 > 0:
                 if ord_a1 - 1 == ord_a2:
-                    if ord_a1 - 2 >= 0:
-                        ord_a1 -= 2
-                    else:
-                        print("Tu ne peux pas sauter au-dessus du fil 2, tu es trop haut !")
+                    ord_a1 -=1
+                    ord_a2 +=1
                 else:
                     ord_a1 -= 1
             else:
@@ -81,10 +78,8 @@ def fils()-> None :
         if choix == "2":
             if ord_a1 < 4:
                 if ord_a1 + 1 == ord_a2:
-                    if ord_a1 + 2 <= 4:
-                        ord_a1 += 2
-                    else:
-                        print("Tu ne peux pas sauter en dessous du fil 2, tu es trop bas !")
+                    ord_a1 +=1
+                    ord_a2 -=1
                 else:
                     ord_a1 += 1
             else:
@@ -96,8 +91,8 @@ def fils()-> None :
             choix = choix_invalide(choix, 2)
 
       
-
-    print("Maintenant, au tour du fil numéro 2. Déplace le avec 1(haut) ou 2(bas).")
+    if ord_a2 != ord_b2:
+        print("Maintenant, au tour du fil numéro 2. Déplace le avec 1(haut) ou 2(bas).")
     affichage_fils(ord_a1, ord_a2, ord_b1, ord_b2)
     choix_2: str = input("Choix :  ")
     choix_2 = choix_invalide(choix_2, 2)
@@ -106,10 +101,9 @@ def fils()-> None :
         if choix_2 == "1":
             if ord_a2 > 0:
                 if ord_a2 - 1 == ord_a1:
-                    if ord_a2 - 2 >= 0:
-                        ord_a2 -= 2
-                    else:
-                        print("Tu ne peux pas sauter au-dessus du fil 1, tu es trop haut !")
+                    ord_a1 +=1
+                    ord_a2 -=1
+                    
                 else:
                     ord_a2 -= 1
             else:
@@ -118,10 +112,8 @@ def fils()-> None :
         if choix_2 == "2":
             if ord_a2 < 4:
                 if ord_a2 + 1 == ord_a1:
-                    if ord_a2 + 2 <= 4:
-                        ord_a2 += 2
-                    else:
-                        print("Tu ne peux pas sauter en dessous du fil 1, tu es trop bas !")
+                    ord_a1-= 1
+                    ord_a2+= 1
                 else:
                     ord_a2 += 1
             else:
@@ -134,11 +126,4 @@ def fils()-> None :
 
    
     return None
-fils()
-    
-        
-        
-
-
-
 
