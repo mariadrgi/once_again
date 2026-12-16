@@ -22,10 +22,18 @@ def page13(gameState: dict) -> int:
         if c == "1":
             input("Tu te dirige vers le bureau de tout collègue : Il travaille toujours avec une Monster sur son bureau..")
             input("Tu arrives devant son frigo : un cadena.")
-            cadenas()
-            # finir cadenas
+            cadenas_debloque : bool = cadenas()
+            if cadenas_debloque :
+                input("Tu ne t'es pas trompé.e : une vraie caverne d'Alibaba !")
+                ancienne_energie = gameState["energie"]
+                input("Tu saisis la canette et la bois cul sec.")
+                input(f"Ton énergie passe de {ancienne_energie} à {gameState["energie"]} !")
+            else :
+                input("Tampis ! Ne restes pas là, il ne faudrait pas se faire prendre..")
+        else :
+            input("Bon, toujours aussi courageux..")
 
-        input(" Tu hésites entre rendre visite à ta maman ou aller voir que tout se passe bien chez papa pendant son absence...")
+        input("À présent tu hésites entre rendre visite à ta maman ou aller voir que tout se passe bien chez papa pendant son absence...")
         print("1) cimetière  2) maison de ton père")
         choix: str = input("Choix : ")
         choix = choix_invalide(choix, 2)
@@ -36,7 +44,7 @@ def page13(gameState: dict) -> int:
 
     else:
         input("Aie aie aie, on a oublié ses antistaminiques ?? ")
-        input("Il faut maintenant que tu en assumes les conséquences ...")
+        input("Il faut maintenant que tu en assumes les conséquences..")
         print("Mais, pendant que ta gorge gonfle et que ta vision se trouble, tu essayes de comprendre comment des cacahuètes ont bien pu atterir ici...")
         res = 1
         if gameState["jours"] > 0:
