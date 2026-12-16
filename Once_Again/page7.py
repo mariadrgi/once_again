@@ -16,8 +16,8 @@ def page7(gameState: dict) -> int:
     input("  J'ose au moins espérer que ta pauvre mère te manque...'")
     input("  Enfin bref, j'ai un service à te demander : '")
     input("  Peux -tu passer à la maison afin de t'assurer que tout est en bon état?? Normalement je m'en occupe, mais je serai absent quelques jours...'")
-    input(" Je compte sur toi !'")
-    input(" *Biiip... Fin du message*")
+    input("  Je compte sur toi !'")
+    input("  *Biiip... Fin du message*")
     input("C'est étrange, tu n'es pas retourné dans cette maison depuis le décès de ta maman.. Et ton père non plus normalement. ")
     input("Quoique, vous avez à peine échangé 2 mots depuis ce tragique évènement.. Peut-être juste qu'il ne te l'avait pas dit..")
     input("Tu es déjà en retard pour le travail : autant ne pas y aller, tu diras que tu étais malade.")
@@ -37,7 +37,7 @@ def page7(gameState: dict) -> int:
     """)
     input(" Les fils ont été sectionnés !!! Comment est-ce possible???")
     input(" Bon, peu importe... Tu tentes de les reconnecter. Pour cela, relie le bout d'un fil à l'autre morceau correspondant.")
-    input(" A toi de jouer ! Mais attention,tu n'as pas tes lunettes, donc même si tu as réussi, il y a une chance sur 4 que tu aies fait n'importe quoi...")
+    input(" A toi de jouer ! Mais attention, tu n'as pas tes lunettes, donc même si tu as réussi, il y a une chance sur 4 que tu aies fait n'importe quoi...")
     fils()
     pb = random.randint(1,4)
     if pb == 1 :
@@ -48,6 +48,6 @@ def page7(gameState: dict) -> int:
 
     elif pb != 1 :
         input("Bravo ! Tu as réussi à faire démarrer le moteur !")
-        input(" Tu prends donc la voiture afin de te rendre à la pharmacie pour refaire le plein d'anti-staminiques. Ca serait bête de mourir à cause de quelques cacahuètes...")
+        input("Tu prends donc la voiture afin de te rendre à la pharmacie pour refaire le plein d'anti-staminiques. Ca serait bête de mourir à cause de quelques cacahuètes...")
         res = 12
     return res
