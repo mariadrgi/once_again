@@ -108,7 +108,7 @@ def page27(gameState: dict) -> int:
         input("Tu regardes dans tes poches au cas où il te resterait une fleurs, ou du moins un pétale, preuve fragile de l'amour pour ta mère que tu as, plus que jamais, besoin de prouver à ton père.")
     
         
-        if gameState["poches"][0] == "pétale de Camélia" or gameState["poches"][1] == "pétale de Camélia" :
+        if gameState["poches"][0] == "pétale de Camélia" or gameState["poches"][0] == "des Camélias" or gameState["poches"][1] == "pétale de Camélia" or gameState["poches"][1] == "des Camélias" :
             input("Tu sens la fraicheur du doux tissu végétal entre tes doigts.")
             
             input(" 'Regarde !! Je suis même passé au cimetière avant !'")
