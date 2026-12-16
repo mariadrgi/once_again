@@ -1,3 +1,5 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
 """
 ascii_calendrier_1_novembre_image : image fixe ANSI demi-blocs "▀" (sans texte extérieur) :
 scène sombre macabre avec un calendrier papier sur la date du "1" novembre

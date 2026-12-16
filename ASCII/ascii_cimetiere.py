@@ -1,3 +1,5 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
 """
 ascii_cimetiere_jour : animation ANSI demi-blocs "▀" (sans texte) :
 entrée d'un cimetière en plein jour avec un beau portail noir, des tombes

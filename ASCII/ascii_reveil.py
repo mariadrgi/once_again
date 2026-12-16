@@ -1,3 +1,6 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
+
 """
 ascii_reveil_7h07 : animation ANSI demi-blocs "▀" (sans texte extérieur) :
 scène sombre macabre avec un réveil digital affichant "7:07" en écriture rouge

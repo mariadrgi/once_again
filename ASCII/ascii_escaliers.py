@@ -1,3 +1,5 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
 """
 escaliers_sombres_1_nov_ansi : image fixe ANSI demi-blocs "▀" (sans texte extérieur) :
 escalier menaçant montant vers un abîme sombre (rouge sang, bordeaux, os/cendres).

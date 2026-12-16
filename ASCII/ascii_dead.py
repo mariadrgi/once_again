@@ -1,3 +1,5 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
 """
 ascii_gameover : écran GAME OVER du moteur : crâne 3D allongé et effrayant
 qui ricane (ouverture/fermeture de la mâchoire + lueur dans les orbites)

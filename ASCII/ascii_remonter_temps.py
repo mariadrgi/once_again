@@ -1,3 +1,5 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
 """
 ascii_remonter_temps : vue depuis une fenêtre en accéléré (couleurs ANSI 24-bit).
 Démarre et s'arrête la nuit : soleil et lune tournent dans le sens horaire,

@@ -1,3 +1,5 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
 """
 ascii_horloge : horloge analogique et numérique animée (couleurs ANSI 24-bit)
 dans une ambiance sombre et macabre.

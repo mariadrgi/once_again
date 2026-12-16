@@ -1,3 +1,6 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
+
 """
 ascii_maison_bois_jour : animation ANSI demi-blocs "▀" (sans texte) :
 vue de jour devant une grande maison en bois très haute, biscornue et effrayante,
