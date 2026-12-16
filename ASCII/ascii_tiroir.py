@@ -1,3 +1,6 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
+
 """
 ascii_tiroir_qui_souvre : animation ANSI demi-blocs "▀" (sans texte) :
 un meuble sombre dans une pénombre inquiétante dont un tiroir glisse vers l'avant,

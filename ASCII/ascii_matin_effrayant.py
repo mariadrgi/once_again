@@ -1,3 +1,6 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
+
 """
 ascii_matin_effrayant : animation ANSI demi-blocs "▀" (sans texte) :
 vue depuis la fenêtre d'une chambre effrayante à l'aube blafarde/sombre,

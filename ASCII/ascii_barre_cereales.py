@@ -1,3 +1,6 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
+
 """
 ascii_derriere_les_yeux : animation ANSI demi-blocs "▀" (sans texte) :
 POV depuis la tête d'une personne, comme derrière ses yeux ; elle tient dans sa main

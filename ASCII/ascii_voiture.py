@@ -1,3 +1,6 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
+
 """
 ascii_garage_capot : animation ANSI demi-blocs "▀" (sans texte) :
 1) une voiture détaillée vue de profil dans un garage (avant à gauche,

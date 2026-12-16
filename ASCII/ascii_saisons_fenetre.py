@@ -1,3 +1,6 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
+
 """
 ascii_saisons_fenetre : vue depuis une fenêtre en accéléré (couleurs ANSI 24-bit).
 Rotation horaire continue du soleil et de la lune derrière la montagne,

@@ -1,3 +1,5 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
 """
 ascii_face_a_face : animation ANSI demi-blocs "▀" (sans texte) :
 POV du conducteur d'une voiture sur une route sombre effrayante ;

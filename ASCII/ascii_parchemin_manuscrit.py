@@ -1,3 +1,6 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
+
 """
 ascii_parchemin_manuscrit : vieux parchemin qui se déroule progressivement
 avec grain vieilli, bords roulés et écriture manuscrite (couleurs ANSI 24-bit).

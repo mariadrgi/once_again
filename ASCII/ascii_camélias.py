@@ -1,3 +1,6 @@
+""" ATTENTION : 100 % FAIT PAR IA """
+
+
 """
 ascii_bouquet_camelias : animation ANSI demi-blocs "▀" (sans texte) :
 Un bouquet de fleurs de camélias clairement lisible dans le thème du projet

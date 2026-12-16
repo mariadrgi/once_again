@@ -5,7 +5,8 @@
 from OUTILS.choix_invalide import choix_invalide
 tictactoe : list = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 
-def affichage(tictactoe : list)-> None :
+def affichage(tictactoe : list)-> None : 
+    # affiche la grille
     for l in range (len(tictactoe)) :
         for c in range(len(tictactoe[l])):
             if c < len(tictactoe[l])-1  :
@@ -22,6 +23,7 @@ def affichage(tictactoe : list)-> None :
 
 import random
 def jeu_ttt(tictactoe : list )-> list :
+    # permet de jouer contre l'ordi qui choisit une case au hasard 
     i = int(input ("jouer la case n°... "))
     while i < 1 or i > 9 or tictactoe[(i - 1) // 3][(i - 1) % 3] in ("X", "O"):
         print("Case invalide ou déjà prise.")
@@ -44,10 +46,11 @@ def jeu_ttt(tictactoe : list )-> list :
 
     return tictactoe
 
-# if i same et y diff et "X " ou "O" -> victoire 
+ 
 
 
 def is_done(tictactoe : list ) -> int :
+    # vérifie les conditions pour qu'il y ait un gagnant et permet de redémarrer le jeu en cas d'égalité
     cases_vides : int = 0
     etat : int =0
     gagnant : str = ""
